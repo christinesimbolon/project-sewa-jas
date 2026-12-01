@@ -17,7 +17,7 @@
                 <ul class="auth-benefits">
                     <li>Koleksi jas bersih dan siap pakai</li>
                     <li>Pesan online, ambil di toko</li>
-                    <li>Pembayaran transfer, QRIS, atau cash</li>
+                    <li>Pembayaran QRIS atau cash</li>
                 </ul>
             </div>
 
@@ -48,6 +48,7 @@
                         <button class="btn btn-primary btn-block" type="submit">Masuk</button>
                     </form>
 
+                    <p class="auth-switch"><a href="{{ route('password.request') }}">Lupa kata sandi?</a></p>
                     <p class="auth-switch">Belum punya akun? <button type="button" class="link-button" data-tab-target="daftar">Daftar sekarang</button></p>
                 </div>
 

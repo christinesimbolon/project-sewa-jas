@@ -4,6 +4,10 @@
 @section('subjudul', 'Periksa bukti pembayaran dan setujui pesanan customer.')
 
 @section('isi')
+<div class="toolbar">
+    <a class="btn btn-outline btn-sm" href="{{ route('admin.ekspor.pembayaran', array_filter(request()->only('metode'))) }}">Ekspor Excel</a>
+</div>
+
 <div class="chips-filter chips-admin">
     <a href="{{ route('admin.verifikasi.index') }}" class="{{ request('metode') ? '' : 'active' }}">Semua</a>
     @foreach(\App\Enums\MetodePembayaran::cases() as $metode)

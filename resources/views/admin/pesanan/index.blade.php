@@ -18,6 +18,8 @@
             <a class="text-link" href="{{ route('admin.pesanan.index') }}">Reset</a>
         @endif
     </form>
+
+    <a class="btn btn-outline btn-sm" href="{{ route('admin.ekspor.pesanan', array_filter(request()->only(['q', 'status']))) }}">Ekspor Excel</a>
 </div>
 
 <div class="chips-filter chips-admin">

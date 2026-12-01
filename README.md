@@ -1,6 +1,6 @@
 # SewaJas — Website Penyewaan Jas
 
-Aplikasi web penyewaan jas untuk **PW Sewa Jas Tanjungpinang**. Pelanggan dapat melihat katalog, memilih ukuran dan tanggal sewa, melakukan checkout, membayar (transfer, QRIS, atau cash), lalu memantau pesanannya. Admin mengelola produk, memverifikasi pembayaran, memproses pesanan sampai jas dikembalikan, dan melihat laporan pendapatan.
+Aplikasi web penyewaan jas untuk **PW Sewa Jas Tanjungpinang**. Pelanggan dapat melihat katalog, memilih ukuran dan tanggal sewa, melakukan checkout, membayar (QRIS atau cash), lalu memantau pesanannya. Admin mengelola produk, memverifikasi pembayaran, memproses pesanan sampai jas dikembalikan, dan melihat laporan pendapatan.
 
 Dibuat sebagai proyek mata kuliah **Pemrograman Web** menggunakan Laravel 12.
 
@@ -34,10 +34,11 @@ Dibuat sebagai proyek mata kuliah **Pemrograman Web** menggunakan Laravel 12.
 
 ### Customer
 - Registrasi dan login. Nomor HP wajib diawali `08` (10–15 digit), kata sandi minimal 8 karakter.
+- **Lupa kata sandi**: minta link reset melalui email, lalu buat kata sandi baru dari halaman reset.
 - **Keranjang**: tambah item, ubah jumlah, hapus item, dan kosongkan keranjang.
 - **Checkout** dengan satu pesanan dibuat per item keranjang.
 - **Pesanan saya**: daftar pesanan, detail, dan pembatalan selama belum dikirim.
-- **Pembayaran** dengan tiga metode: Transfer Bank, QRIS, dan Cash di Toko. Untuk transfer dan QRIS, customer mengunggah bukti bayar.
+- **Pembayaran** dengan dua metode: QRIS dan Cash di Toko. Untuk QRIS, customer mengunggah bukti bayar.
 - **Testimoni** untuk jas yang pernah disewa, hanya setelah pesanan berstatus *selesai*.
 
 ### Admin (`/admin`)
@@ -45,6 +46,8 @@ Dibuat sebagai proyek mata kuliah **Pemrograman Web** menggunakan Laravel 12.
 - **Kelola jas**: tambah, ubah, hapus, aktif/nonaktif, dan unggah gambar.
 - **Kelola kategori**.
 - **Verifikasi pembayaran**: setujui atau tolak (dengan catatan), dengan filter metode.
+- **Data pengguna**: lihat detail customer dan reset kata sandi customer jika lupa.
+- **Ekspor Excel**: unduh data pesanan, pengguna, pembayaran, dan laporan transaksi sebagai file Excel (`.xlsx`) yang sudah diformat rapi.
 - **Kelola pesanan**: cari berdasarkan kode atau nama, filter status, lalu tandai *dikirim*, *selesai*, atau *batal*.
 - **Pengguna**: daftar customer beserta riwayat pesanannya.
 - **Testimoni manual**: tambah atau hapus testimoni yang tampil di beranda.
@@ -238,7 +241,7 @@ testimoni_manual   (berdiri sendiri, diisi pengunjung atau admin)
 ## Instalasi
 
 ### Prasyarat
-- PHP 8.2 atau lebih baru (ekstensi umum Laravel: `mbstring`, `openssl`, `pdo_mysql`, `fileinfo`, dll.)
+- PHP 8.2 atau lebih baru (ekstensi umum Laravel: `mbstring`, `openssl`, `pdo_mysql`, `fileinfo`, dll., plus `gd`, `zip`, `xml`, dan `xmlwriter` untuk ekspor Excel)
 - Composer
 - MySQL (misalnya lewat XAMPP). Alternatifnya SQLite, tanpa server database.
 
@@ -300,6 +303,27 @@ testimoni_manual   (berdiri sendiri, diisi pengunjung atau admin)
 ### Cara cepat di Windows + XAMPP
 Klik dua kali `jalankan-website.bat`. Script ini menyalakan MySQL dan Apache XAMPP jika belum aktif, lalu membuka `http://localhost`. Script mengasumsikan XAMPP ada di `C:\xampp` dan project berada di `htdocs`.
 
+### Ekspor harian otomatis
+Ekspor Excel (`.xlsx`) dibuat otomatis setiap hari pukul **23.59 WIB** ke `storage/app/exports/YYYY-MM-DD/` (pesanan, pengguna, pembayaran, dan laporan harian). Setiap file sudah memakai header berwarna, border, lebar kolom otomatis, format rupiah, format tanggal, serta baris header yang terkunci. File juga bisa diunduh dari menu admin **Ekspor Harian**.
+
+Agar jadwal berjalan, penjadwal Laravel harus terus aktif:
+
+```bash
+php artisan schedule:work
+```
+
+Di Windows, klik dua kali `jalankan-penjadwal.bat` lalu biarkan jendelanya terbuka. Di server produksi, tambahkan cron:
+
+```bash
+* * * * * cd /path/ke/project && php artisan schedule:run >> /dev/null 2>&1
+```
+
+Untuk membuat file di luar jadwal secara manual:
+
+```bash
+php artisan ekspor:harian
+```
+
 ---
 
 ## Akun Demo
@@ -341,14 +365,14 @@ php artisan test
 Kontak dan lokasi toko diatur di `config/sewajas.php` dan bisa diubah lewat `.env`:
 
 ```env
-SEWAJAS_WHATSAPP=6281219094805          # format internasional, tanpa + dan spasi
-SEWAJAS_WHATSAPP_TEXT="Halo PW_SEWAJAS, saya mau tanya soal sewa jas."
+SEWAJAS_WHATSAPP=628139786718           # format internasional, tanpa + dan spasi
+SEWAJAS_WHATSAPP_TEXT="Halo Admin Sewa Jas Tanjungpinang, saya mau tanya soal sewa jas."
 SEWAJAS_GOOGLE_MAPS_URL=...
 SEWAJAS_GOOGLE_MAPS_REVIEW=...
 SEWAJAS_GOOGLE_MAPS_EMBED=...
 ```
 
-Nomor rekening BCA yang tampil di halaman pembayaran (`1234567890`, a.n. PW Sewa Jas) adalah data placeholder di `resources/views/pembayaran.blade.php`. Ganti dengan rekening asli, dan ganti gambar QRIS di `public/img/qris-sewajas.jpg`, sebelum dipakai sungguhan.
+Ganti gambar QRIS di `public/img/qris-sewajas.jpg` dengan kode QRIS asli sebelum dipakai sungguhan.
 
 ---
 

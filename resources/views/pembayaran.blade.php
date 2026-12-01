@@ -75,38 +75,17 @@
                     <div class="panel-head">
                         <div>
                             <h2>Pilih Metode Pembayaran</h2>
-                            <p class="muted">Transfer bank, QRIS, atau bayar tunai di toko.</p>
+                            <p class="muted">Scan QRIS atau bayar tunai di toko.</p>
                         </div>
                         <span class="badge badge-warning">{{ $pesanan->status_tampil }}</span>
                     </div>
 
                     <div class="tabs payment-tabs" role="tablist" aria-label="Metode pembayaran">
-                        <button type="button" role="tab" data-tab="transfer" class="active" aria-selected="true">Transfer Bank</button>
-                        <button type="button" role="tab" data-tab="qris" aria-selected="false">QRIS</button>
+                        <button type="button" role="tab" data-tab="qris" class="active" aria-selected="true">QRIS</button>
                         <button type="button" role="tab" data-tab="cash" aria-selected="false">Cash di Toko</button>
                     </div>
 
-                    <div class="tab-panel active" id="tab-transfer" role="tabpanel">
-                        <div class="bank-card">
-                            <span class="bank-label">Bank BCA</span>
-                            <strong class="bank-number">1234567890</strong>
-                            <span>a.n. PW Sewa Jas</span>
-                        </div>
-                        <p class="muted">Transfer sesuai nominal <strong>Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</strong>, lalu unggah bukti transfer.</p>
-
-                        <form method="POST" action="{{ route('pembayaran.store', $pesanan) }}" enctype="multipart/form-data" class="form">
-                            @csrf
-                            <input type="hidden" name="metode" value="transfer">
-                            <div class="field">
-                                <label for="bukti-transfer">Bukti transfer</label>
-                                <input id="bukti-transfer" type="file" name="bukti_pembayaran" accept="image/*" required>
-                                <small class="field-help">Format JPG, PNG, atau WEBP. Maksimal 2 MB.</small>
-                            </div>
-                            <button class="btn btn-primary btn-block" type="submit">Kirim Bukti Transfer</button>
-                        </form>
-                    </div>
-
-                    <div class="tab-panel" id="tab-qris" role="tabpanel">
+                    <div class="tab-panel active" id="tab-qris" role="tabpanel">
                         <div class="qris-card">
                             <div class="qris-image">
                                 <img src="{{ asset('img/qris-sewajas.jpg') }}" alt="Kode QRIS Sewa Jas Tanjungpinang" loading="lazy">
@@ -131,8 +110,8 @@
                             <h3>Bayar tunai di toko</h3>
                             <p>Datang ke toko PW_SEWAJAS dan tunjukkan kode pesanan <strong>{{ $pesanan->kode_pesanan }}</strong> ke admin.</p>
                             <ul class="check-list">
-                                <li>Alamat: Jl. Merdeka No. 21, Tanjungpinang</li>
-                                <li>Jam buka: Senin–Sabtu, 09.00–20.00 WIB</li>
+                                <li>Alamat: Batu IX, Perumahan Rajawali Blok B Nomor 04, Tanjungpinang, Kepulauan Riau.</li>
+                                <li>Jam buka: Senin–Minggu, 09.00–20.00 WIB</li>
                                 <li>Nominal: <strong>Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</strong></li>
                             </ul>
                         </div>

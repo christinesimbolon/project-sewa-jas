@@ -119,9 +119,9 @@
         <div id="kontak">
             <h3>Kontak</h3>
             <ul class="footer-contact">
-                <li><span>Alamat</span>Jl. Merdeka No. 21, Tanjungpinang, Kepulauan Riau</li>
-                <li><span>WhatsApp</span><a class="wa-inline" href="{{ $waLink }}" target="_blank" rel="noopener">@include('partials.whatsapp-icon') 0812-1909-4805</a></li>
-                <li><span>Jam Buka</span>Senin–Sabtu, 09.00–20.00 WIB</li>
+                <li><span>Alamat</span>Batu IX, Perumahan Rajawali Blok B Nomor 04, Tanjungpinang, Kepulauan Riau.</li>
+                <li><span>WhatsApp</span><a class="wa-inline" href="{{ $waLink }}" target="_blank" rel="noopener">@include('partials.whatsapp-icon') 0813-9786-718</a></li>
+                <li><span>Jam Buka</span>Senin–Minggu, 09.00–20.00 WIB</li>
                 <li><span>Email</span><a href="mailto:halo@sewajas.test">halo@sewajas.test</a></li>
             </ul>
         </div>

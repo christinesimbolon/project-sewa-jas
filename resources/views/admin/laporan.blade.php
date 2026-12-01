@@ -17,6 +17,7 @@
         <button class="btn btn-primary btn-sm" type="submit">Tampilkan</button>
     </form>
 
+    <a class="btn btn-outline btn-sm" href="{{ route('admin.ekspor.laporan', ['tanggal_awal' => $awal->toDateString(), 'tanggal_akhir' => $akhir->toDateString()]) }}">Ekspor Excel</a>
     <button class="btn btn-outline btn-sm" type="button" onclick="window.print()">Cetak Laporan</button>
 </div>
 

@@ -9,6 +9,7 @@
         ['route' => 'admin.pengguna.index', 'aktif' => 'admin.pengguna.*', 'label' => 'Data Pengguna', 'ikon' => 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'],
         ['route' => 'admin.testimoni.index', 'aktif' => 'admin.testimoni.*', 'label' => 'Testimoni', 'ikon' => 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5'],
         ['route' => 'admin.laporan', 'aktif' => 'admin.laporan', 'label' => 'Laporan Transaksi', 'ikon' => 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h4'],
+        ['route' => 'admin.ekspor.index', 'aktif' => 'admin.ekspor.*', 'label' => 'Ekspor Harian', 'ikon' => 'M12 3v12m0 0l-4-4m4 4l4-4M5 21h14'],
     ];
 @endphp
 <!DOCTYPE html>

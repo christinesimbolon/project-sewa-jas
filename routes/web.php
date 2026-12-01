@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KeranjangController;
@@ -33,6 +34,16 @@ Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'form'])->name('login');
     Route::post('/masuk', [AuthController::class, 'login'])->name('login.proses');
     Route::post('/daftar', [AuthController::class, 'register'])->name('register.proses');
+
+    // Lupa dan reset kata sandi
+    Route::get('/lupa-kata-sandi', [PasswordResetController::class, 'request'])->name('password.request');
+    Route::post('/lupa-kata-sandi', [PasswordResetController::class, 'email'])
+        ->middleware('throttle:5,1')
+        ->name('password.email');
+    Route::get('/reset-kata-sandi/{token}', [PasswordResetController::class, 'reset'])->name('password.reset');
+    Route::post('/reset-kata-sandi', [PasswordResetController::class, 'update'])
+        ->middleware('throttle:5,1')
+        ->name('password.update');
 });
 
 Route::post('/keluar', [AuthController::class, 'logout'])
@@ -97,6 +108,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     // Pengguna
     Route::get('/pengguna', [Admin\PenggunaController::class, 'index'])->name('pengguna.index');
     Route::get('/pengguna/{user}', [Admin\PenggunaController::class, 'show'])->name('pengguna.show');
+    Route::post('/pengguna/{user}/reset-kata-sandi', [Admin\PenggunaController::class, 'resetPassword'])
+        ->name('pengguna.reset-password');
 
     // Testimoni manual (diisi langsung dari web)
     Route::get('/testimoni', [Admin\TestimoniController::class, 'index'])->name('testimoni.index');
@@ -105,4 +118,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
     // Laporan
     Route::get('/laporan', [Admin\LaporanController::class, 'index'])->name('laporan');
+
+    // Ekspor Excel (.xlsx)
+    Route::get('/ekspor', [Admin\EksporController::class, 'index'])->name('ekspor.index');
+    Route::post('/ekspor/jalankan', [Admin\EksporController::class, 'jalankan'])->name('ekspor.jalankan');
+    Route::get('/ekspor/unduh/{tanggal}/{file}', [Admin\EksporController::class, 'unduh'])->name('ekspor.unduh');
+    Route::get('/ekspor/pesanan', [Admin\EksporController::class, 'pesanan'])->name('ekspor.pesanan');
+    Route::get('/ekspor/pengguna', [Admin\EksporController::class, 'pengguna'])->name('ekspor.pengguna');
+    Route::get('/ekspor/pembayaran', [Admin\EksporController::class, 'pembayaran'])->name('ekspor.pembayaran');
+    Route::get('/ekspor/laporan', [Admin\EksporController::class, 'laporan'])->name('ekspor.laporan');
 });

@@ -94,7 +94,7 @@
                         <div><dt>Jumlah item</dt><dd>{{ $items->sum('jumlah') }} jas</dd></div>
                         <div><dt>Total sewa</dt><dd>Rp {{ number_format($total, 0, ',', '.') }}</dd></div>
                     </dl>
-                    <p class="summary-note">Harga dihitung otomatis berdasarkan durasi sewa dan jumlah jas. Setiap item akan menjadi satu pesanan.</p>
+                    <p class="summary-note">Harga dihitung otomatis berdasarkan durasi sewa dan jumlah jas. Setiap item akan menjadi satu pesanan. Setelah checkout, kamu akan diarahkan ke WhatsApp untuk menanyakan ketersediaan pesanan ke admin.</p>
 
                     <form method="POST" action="{{ route('checkout') }}" class="form">
                         @csrf
@@ -102,7 +102,7 @@
                             <label for="catatan">Catatan untuk admin <span class="optional">(opsional)</span></label>
                             <textarea id="catatan" name="catatan" rows="3" maxlength="500" placeholder="Contoh: ambil jas jam 14.00">{{ old('catatan') }}</textarea>
                         </div>
-                        <button class="btn btn-primary btn-block btn-lg" type="submit">Checkout Sekarang</button>
+                        <button class="btn btn-primary btn-block btn-lg" type="submit">Checkout &amp; Konfirmasi via WhatsApp</button>
                     </form>
 
                     <div class="summary-contact">

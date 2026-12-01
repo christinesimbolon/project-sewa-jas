@@ -103,8 +103,11 @@ class AlurPenyewaanTest extends TestCase
             'jumlah' => 2,
         ]);
 
-        $this->actingAs($customer)->post('/checkout', ['catatan' => 'Tolong disiapkan'])
-            ->assertRedirect(route('pesanan.index'));
+        $response = $this->actingAs($customer)->post('/checkout', ['catatan' => 'Tolong disiapkan']);
+
+        $response->assertRedirect();
+        $this->assertStringStartsWith('https://wa.me/'.config('sewajas.whatsapp'), $response->headers->get('Location'));
+        $this->assertStringContainsString('Apakah%20pesanan%20di%20atas%20masih%20tersedia', $response->headers->get('Location'));
 
         $this->assertDatabaseHas('pesanan', [
             'user_id' => $customer->id,

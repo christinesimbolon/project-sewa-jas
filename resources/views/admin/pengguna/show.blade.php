@@ -49,6 +49,30 @@
 <section class="panel">
     <div class="panel-head">
         <div>
+            <h2>Reset Kata Sandi</h2>
+            <p class="muted">Atur kata sandi baru untuk customer ini. Kata sandi lama tidak dapat dilihat.</p>
+        </div>
+    </div>
+
+    <form method="POST" action="{{ route('admin.pengguna.reset-password', $user) }}" class="form">
+        @csrf
+        <div class="field-row">
+            <div class="field">
+                <label for="password-baru">Kata sandi baru</label>
+                <input id="password-baru" type="password" name="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required>
+            </div>
+            <div class="field">
+                <label for="password-baru-konfirmasi">Ulangi kata sandi baru</label>
+                <input id="password-baru-konfirmasi" type="password" name="password_confirmation" autocomplete="new-password" placeholder="Ulangi kata sandi baru" required>
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Simpan Kata Sandi Baru</button>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
             <h2>Riwayat Pesanan</h2>
             <p class="muted">Semua transaksi yang pernah dilakukan.</p>
         </div>

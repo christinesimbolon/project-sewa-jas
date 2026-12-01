@@ -2,6 +2,8 @@
 
 @section('title', 'Sewa Jas Tanjungpinang — Jas Best Seller, Vest & Dasi')
 
+@section('body_class', 'page-beranda')
+
 @section('isi')
 <section class="hero">
     <div class="container hero-grid">
@@ -52,7 +54,7 @@
         </div>
         <div class="feature-item">
             <span class="feature-icon">&#128179;</span>
-            <div><strong>Bayar mudah</strong><p>Transfer, QRIS, atau cash di toko.</p></div>
+            <div><strong>Bayar mudah</strong><p>QRIS atau cash di toko.</p></div>
         </div>
     </div>
 </section>
@@ -355,7 +357,7 @@
             </details>
             <details>
                 <summary>Bagaimana cara membayar?</summary>
-                <p>Kami menerima transfer bank, QRIS, dan cash di toko. Untuk transfer/QRIS, unggah bukti pembayaran melalui halaman pesanan.</p>
+                <p>Kami menerima QRIS dan cash di toko. Untuk QRIS, unggah bukti pembayaran melalui halaman pesanan.</p>
             </details>
             <details>
                 <summary>Apakah jas sudah bersih?</summary>

@@ -15,6 +15,8 @@
             <a class="text-link" href="{{ route('admin.pengguna.index') }}">Reset</a>
         @endif
     </form>
+
+    <a class="btn btn-outline btn-sm" href="{{ route('admin.ekspor.pengguna', array_filter(request()->only('q'))) }}">Ekspor Excel</a>
 </div>
 
 <section class="panel">

@@ -7,11 +7,11 @@ return [
     |--------------------------------------------------------------------------
     | Nomor ditulis dalam format internasional tanpa tanda + dan tanpa spasi.
     */
-    'whatsapp' => env('SEWAJAS_WHATSAPP', '6281219094805'),
+    'whatsapp' => env('SEWAJAS_WHATSAPP', '628139786718'),
 
     'whatsapp_text' => env(
         'SEWAJAS_WHATSAPP_TEXT',
-        'Halo PW_SEWAJAS, saya mau tanya soal sewa jas.'
+        'Halo Admin Sewa Jas Tanjungpinang, saya mau tanya soal sewa jas.'
     ),
 
     /*
@@ -33,6 +33,6 @@ return [
 
     'google_maps_embed' => env(
         'SEWAJAS_GOOGLE_MAPS_EMBED',
-        'https://maps.google.com/maps?q=Sewa%20Jas%20Tanjungpinang%20Jl.%20Handjoyo%20Putro%20Batu%20IX%20Tanjungpinang&t=&z=16&ie=UTF8&iwloc=&output=embed'
+        'https://maps.google.com/maps?q=Batu%20IX%2C%20Perumahan%20Rajawali%20Blok%20B%20Nomor%2004%2C%20Tanjungpinang%2C%20Kepulauan%20Riau&t=&z=16&ie=UTF8&iwloc=&output=embed'
     ),
 ];

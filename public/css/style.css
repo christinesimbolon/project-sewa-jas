@@ -53,6 +53,13 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+.page-beranda h1,
+.page-beranda h2,
+.page-beranda h3,
+.page-beranda h4 {
+    font-family: 'Times New Roman', Times, Georgia, serif;
+}
+
 h1, h2, h3, h4 {
     font-family: var(--font-display);
     line-height: 1.18;
@@ -1208,6 +1215,8 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .panel-head h2 { margin-bottom: 2px; }
 .panel-head p { margin: 0; font-size: .78rem; }
+.export-group + .export-group { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+.export-group h3 { font-size: 1.02rem; margin-bottom: 10px; }
 
 .timeline { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .timeline li { position: relative; display: flex; gap: 14px; padding-bottom: 22px; }

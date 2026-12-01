@@ -80,8 +80,8 @@ class KeranjangController extends Controller
         }
 
         try {
-            $jumlahPesanan = DB::transaction(function () use ($items, $request) {
-                $n = 0;
+            $pesananBaru = DB::transaction(function () use ($items, $request) {
+                $daftarPesanan = [];
 
                 foreach ($items as $item) {
                     /** @var Jas $jas */
@@ -95,7 +95,7 @@ class KeranjangController extends Controller
                         throw new \RuntimeException("Stok {$jas->nama} tidak mencukupi. Sisa {$jas->stok}.");
                     }
 
-                    Pesanan::create([
+                    $daftarPesanan[] = Pesanan::create([
                         'user_id' => $request->user()->id,
                         'jas_id' => $jas->id,
                         'tanggal_pesan' => today(),
@@ -109,18 +109,45 @@ class KeranjangController extends Controller
                     ]);
 
                     $jas->decrement('stok', $item->jumlah);
-                    $n++;
                 }
 
                 Keranjang::where('user_id', $request->user()->id)->delete();
 
-                return $n;
+                return $daftarPesanan;
             });
         } catch (\RuntimeException $e) {
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('pesanan.index')
-            ->with('sukses', "{$jumlahPesanan} pesanan berhasil dibuat. Silakan lakukan pembayaran.");
+        return redirect()->away($this->tautanWhatsAppCheckout($pesananBaru, $request->input('catatan')));
+    }
+
+    /**
+     * Bangun pesan WhatsApp berisi detail pesanan yang baru dibuat.
+     *
+     * @param  array<int, Pesanan>  $daftarPesanan
+     */
+    private function tautanWhatsAppCheckout(array $daftarPesanan, ?string $catatan): string
+    {
+        $pesan = "Halo Admin Sewa Jas Tanjungpinang, saya baru melakukan checkout dan ingin menanyakan ketersediaan pesanan berikut:\n\n";
+
+        foreach ($daftarPesanan as $index => $pesanan) {
+            $pesanan->loadMissing('jas');
+
+            $pesan .= ($index + 1).". Kode: {$pesanan->kode_pesanan}\n";
+            $pesan .= "   Jas: {$pesanan->jas->nama}\n";
+            $pesan .= "   Ukuran: {$pesanan->ukuran}\n";
+            $pesan .= "   Jumlah: {$pesanan->jumlah} unit\n";
+            $pesan .= '   Tanggal sewa: '.$pesanan->tanggal_mulai->format('d/m/Y').' - '.$pesanan->tanggal_selesai->format('d/m/Y')."\n";
+            $pesan .= '   Total: Rp '.number_format($pesanan->total_harga, 0, ',', '.')."\n\n";
+        }
+
+        if (filled($catatan)) {
+            $pesan .= "Catatan: {$catatan}\n\n";
+        }
+
+        $pesan .= 'Apakah pesanan di atas masih tersedia? Mohon konfirmasinya. Terima kasih.';
+
+        return 'https://wa.me/'.config('sewajas.whatsapp').'?text='.rawurlencode($pesan);
     }
 }
