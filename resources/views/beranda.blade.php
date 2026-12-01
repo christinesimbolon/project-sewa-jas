@@ -24,7 +24,7 @@
 
         <div class="hero-visual">
             <div class="hero-frame hero-photo">
-                <img src="{{ asset('img/hero-sewa-jas.jpg') }}" alt="Dua model memakai jas Sewa Jas Tanjungpinang">
+                <img src="{{ asset('img/hero-sewa-jas.jpg?v=2') }}" alt="Koleksi jas Sewa Jas Tanjungpinang">
             </div>
             <div class="hero-card hero-card-top">
                 <span class="hero-card-icon">&#10003;</span>
