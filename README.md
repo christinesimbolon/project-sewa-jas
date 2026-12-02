@@ -4,25 +4,6 @@ Aplikasi web penyewaan jas untuk **PW Sewa Jas Tanjungpinang**. Pelanggan dapat 
 
 Dibuat sebagai proyek mata kuliah **Pemrograman Web** menggunakan Laravel 12.
 
----
-
-## Daftar Isi
-
-- [Fitur](#fitur)
-- [Teknologi](#teknologi)
-- [Alur Pemesanan](#alur-pemesanan)
-- [Aturan Bisnis](#aturan-bisnis)
-- [Struktur Proyek](#struktur-proyek)
-- [Struktur Database](#struktur-database)
-- [Daftar Route](#daftar-route)
-- [Instalasi](#instalasi)
-- [Akun Demo](#akun-demo)
-- [Menjalankan Test](#menjalankan-test)
-- [Konfigurasi Toko](#konfigurasi-toko)
-- [Catatan Keamanan](#catatan-keamanan)
-
----
-
 ## Fitur
 
 ### Pengunjung (tanpa login)
