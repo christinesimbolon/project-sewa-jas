@@ -10,14 +10,14 @@
         <div class="hero-copy">
             <span class="eyebrow">Rental Jas Premium Tanjungpinang</span>
             <h1>Tampil <em>Elegan</em> di Setiap Momen Spesial</h1>
-            <p>Sewa jas best seller warna hitam, cream, dan navy tanpa ribet. Lengkapi juga penampilanmu dengan vest dan dasi. Semua koleksi bersih, wangi, disetrika rapi, dan siap pakai saat kamu ambil.</p>
+            <p>Sewa jas best seller dalam berbagai pilihan warna tanpa ribet. Lengkapi juga penampilanmu dengan vest dan dasi. Semua koleksi bersih, wangi, disetrika rapi, dan siap pakai saat kamu ambil.</p>
             <div class="hero-actions">
                 <a class="btn btn-primary" href="{{ route('katalog') }}">Lihat Katalog</a>
                 <a class="btn btn-outline" href="#best-seller">Jas Terpopuler</a>
             </div>
             <div class="hero-stats">
                 <div><strong>500+</strong><span>Pelanggan puas</span></div>
-                <div><strong>3</strong><span>Warna jas best seller</span></div>
+                <div><strong>3</strong><span>Pilihan warna favorit</span></div>
                 <div><strong>4.8/5</strong><span>Rating pelanggan</span></div>
             </div>
         </div>
@@ -42,7 +42,7 @@
     <div class="container feature-grid">
         <div class="feature-item">
             <span class="feature-icon">&#10003;</span>
-            <div><strong>Higienis</strong><p>Dicuci dan disetrika sebelum diserahkan.</p></div>
+            <div><strong>Selalu Bersih</strong><p>Dicuci dan disetrika sebelum diserahkan.</p></div>
         </div>
         <div class="feature-item">
             <span class="feature-icon">&#9201;</span>

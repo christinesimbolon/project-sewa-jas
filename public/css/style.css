@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PW_SEWAJAS — Design System
+   Sewajas.tanjungpinang — Design System
    Tema: maroon, cream, gold. Font: Playfair Display + Poppins.
    ========================================================================== */
 
@@ -555,6 +555,9 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .product-media { position: relative; display: block; aspect-ratio: 4 / 3.4; overflow: hidden; background: var(--cream-200); }
 .product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .product-card:hover .product-media img { transform: scale(1.04); }
+/* Foto kemeja ditampilkan utuh (tidak dipotong bagian atasnya). */
+.product-media-full img { object-fit: contain; }
+.product-card:hover .product-media-full img { transform: none; }
 .product-placeholder {
     display: flex;
     flex-direction: column;
@@ -799,29 +802,40 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .footer-social a:hover { color: #fff; }
 .wa-inline { display: inline-flex; align-items: center; gap: 6px; }
 .wa-icon { width: 1.05em; height: 1.05em; flex: 0 0 auto; }
-.wa-float {
+.social-float {
     position: fixed;
     right: 22px;
     bottom: 22px;
     z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+.social-btn {
     display: inline-flex;
     align-items: center;
     gap: 9px;
     padding: 12px 18px 12px 14px;
     border-radius: 999px;
-    background: #25d366;
-    color: #073b1e;
+    color: #fff;
     font-size: .82rem;
     font-weight: 700;
+    text-decoration: none;
     box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
     transition: transform .18s ease, box-shadow .18s ease;
 }
-.wa-float:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(0, 0, 0, .26); }
-.wa-float .wa-icon { width: 22px; height: 22px; }
+.social-btn:hover { transform: translateX(-3px); box-shadow: 0 16px 34px rgba(0, 0, 0, .28); }
+.social-btn .social-icon { display: inline-flex; width: 22px; height: 22px; flex: 0 0 auto; }
+.social-btn .social-icon svg { display: block; width: 100%; height: 100%; }
+.social-tiktok { background: #111827; }
+.social-instagram { background: linear-gradient(135deg, #f9ce34, #ee2a7b 52%, #6228d7); }
+.social-wa { background: #25d366; color: #073b1e; }
 @media (max-width: 640px) {
-    .wa-float { right: 14px; bottom: 14px; padding: 13px; }
-    .wa-float span { display: none; }
-    .wa-float .wa-icon { width: 26px; height: 26px; }
+    .social-float { right: 14px; bottom: 14px; gap: 8px; }
+    .social-btn { padding: 13px; }
+    .social-btn > span:not(.social-icon) { display: none; }
+    .social-btn .social-icon { width: 26px; height: 26px; }
 }
 .site-footer h3 { font-family: var(--font-body); font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cream-100); margin-bottom: 14px; }
 .footer-links { display: grid; gap: 8px; }
@@ -945,16 +959,6 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
         linear-gradient(150deg, var(--maroon-900), var(--maroon-950));
     color: var(--cream-100);
 }
-.auth-visual::after {
-    content: "PW";
-    position: absolute;
-    right: -18px; bottom: -42px;
-    font-family: var(--font-display);
-    font-size: 10rem;
-    line-height: 1;
-    color: rgba(217, 180, 91, .08);
-    pointer-events: none;
-}
 .auth-visual h2 { color: #fff; font-size: 2rem; margin-bottom: 14px; }
 .auth-visual p { color: rgba(253, 250, 243, .72); font-size: .86rem; }
 .auth-benefits { display: grid; gap: 9px; margin-top: 20px; }
@@ -1055,6 +1059,7 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
     box-shadow: var(--shadow-md);
 }
 .detail-media img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; }
+.detail-media-full img { object-fit: contain; }
 .detail-placeholder {
     display: flex;
     flex-direction: column;
