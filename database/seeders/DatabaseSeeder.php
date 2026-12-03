@@ -179,5 +179,8 @@ class DatabaseSeeder extends Seeder
             'rating' => 4,
             'komentar' => 'Bahan nyaman dipakai seharian. Proses sewa cepat dan tidak ribet.',
         ]);
+
+        $this->call(KemejaSeeder::class);
+        $this->call(PantofelSeeder::class);
     }
 }
