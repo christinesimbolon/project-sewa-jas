@@ -284,6 +284,41 @@ testimoni_manual   (berdiri sendiri, diisi pengunjung atau admin)
 ### Cara cepat di Windows + XAMPP
 Klik dua kali `jalankan-website.bat`. Script ini menyalakan MySQL dan Apache XAMPP jika belum aktif, lalu membuka `http://localhost`. Script mengasumsikan XAMPP ada di `C:\xampp` dan project berada di `htdocs`.
 
+### Deploy ke shared hosting (contoh: Rumahweb)
+Paket yang disarankan adalah **Medium** atau lebih tinggi karena menyediakan akses SSH, space unlimited, PHP 8.0–8.2, dan RAM 2 GB. Paket Entry/Small tidak punya SSH sehingga deploy Laravel harus dilakukan manual lewat File Manager.
+
+1. Pastikan PHP **8.2** aktif dan ekstensi `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`, `zip`, `xml`, `xmlwriter`, `dom`, dan `curl` tersedia.
+2. Arahkan **document root** domain ke folder `public/` (di cPanel: *Change Document Root*). Upload source code di luar `public_html`, misalnya `~/project-sewa-jas`.
+3. Buat database MySQL dan user baru, lalu isi `.env` di server:
+   ```env
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://domainkamu.com
+   APP_TIMEZONE=Asia/Jakarta
+   DB_CONNECTION=mysql
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_DATABASE=project_sewajas_pemweb
+   DB_USERNAME=user_db
+   DB_PASSWORD=rahasia
+   ```
+4. Lewat SSH, jalankan:
+   ```bash
+   composer install --optimize-autoloader --no-dev
+   php artisan key:generate
+   php artisan migrate --seed --force
+   php artisan storage:link
+   php artisan config:cache && php artisan route:cache && php artisan view:cache
+   ```
+5. Pastikan `storage/` dan `bootstrap/cache/` writable oleh web server.
+6. Tambahkan cron cPanel untuk ekspor harian:
+   ```cron
+   * * * * * cd /home/USER/project-sewa-jas && php artisan schedule:run >> /dev/null 2>&1
+   ```
+7. Sebelum live: ganti password akun demo, ganti QRIS placeholder di `public/img/qris-sewajas.jpg`, aktifkan SSL, dan konfigurasi SMTP untuk fitur lupa kata sandi.
+
+File `.env` tidak pernah di-commit ke Git — itu sudah diabaikan oleh `.gitignore`.
+
 ### Ekspor harian otomatis
 Ekspor Excel (`.xlsx`) dibuat otomatis setiap hari pukul **23.59 WIB** ke `storage/app/exports/YYYY-MM-DD/` (pesanan, pengguna, pembayaran, dan laporan harian). Setiap file sudah memakai header berwarna, border, lebar kolom otomatis, format rupiah, format tanggal, serta baris header yang terkunci. File juga bisa diunduh dari menu admin **Ekspor Harian**.
 
