@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Lupa Kata Sandi — PW_SEWAJAS')
+@section('title', 'Lupa Kata Sandi — Sewajas.tanjungpinang')
 
 @section('isi')
 <section class="auth-section">
     <div class="container">
         <div class="auth-card">
             <div class="auth-visual">
-                <span class="eyebrow eyebrow-light">PW_SEWAJAS</span>
+                <span class="eyebrow eyebrow-light">Sewajas.tanjungpinang</span>
                 <h2>Lupa kata sandi?</h2>
                 <p>Masukkan email akunmu. Kami akan mengirimkan link untuk membuat kata sandi baru.</p>
                 <ul class="auth-benefits">

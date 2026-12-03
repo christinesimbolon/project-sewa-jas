@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Buat Kata Sandi Baru — PW_SEWAJAS')
+@section('title', 'Buat Kata Sandi Baru — Sewajas.tanjungpinang')
 
 @section('isi')
 <section class="auth-section">
     <div class="container">
         <div class="auth-card">
             <div class="auth-visual">
-                <span class="eyebrow eyebrow-light">PW_SEWAJAS</span>
+                <span class="eyebrow eyebrow-light">Sewajas.tanjungpinang</span>
                 <h2>Buat kata sandi baru.</h2>
                 <p>Pilih kata sandi yang mudah kamu ingat tetapi sulit ditebak orang lain.</p>
                 <ul class="auth-benefits">

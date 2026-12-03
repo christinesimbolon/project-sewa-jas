@@ -122,7 +122,7 @@
                 <li><span>Alamat</span>Batu IX, Perumahan Rajawali Blok B Nomor 04, Tanjungpinang, Kepulauan Riau.</li>
                 <li><span>WhatsApp</span><a class="wa-inline" href="{{ $waLink }}" target="_blank" rel="noopener">@include('partials.whatsapp-icon') 0813-9786-718</a></li>
                 <li><span>Jam Buka</span>Senin–Minggu, 09.00–20.00 WIB</li>
-                <li><span>Email</span><a href="mailto:halo@sewajas.test">halo@sewajas.test</a></li>
+                <li><span>Email</span><a href="mailto:sewajas.tanjungpinang@gmail.com">sewajas.tanjungpinang@gmail.com</a></li>
             </ul>
         </div>
     </div>
@@ -134,10 +134,20 @@
     </div>
 </footer>
 
-<a class="wa-float" href="{{ $waLink }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp PW_SEWAJAS">
-    @include('partials.whatsapp-icon')
-    <span>Chat WhatsApp</span>
-</a>
+<div class="social-float" aria-label="Ikuti dan hubungi kami">
+    <a class="social-btn social-tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok Sewajas.tanjungpinang">
+        <span class="social-icon">@include('partials.tiktok-icon')</span>
+        <span>TikTok</span>
+    </a>
+    <a class="social-btn social-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram Sewajas.tanjungpinang">
+        <span class="social-icon">@include('partials.instagram-icon')</span>
+        <span>Instagram</span>
+    </a>
+    <a class="social-btn social-wa" href="{{ $waLink }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp Sewajas.tanjungpinang">
+        <span class="social-icon">@include('partials.whatsapp-icon')</span>
+        <span>Chat WhatsApp</span>
+    </a>
+</div>
 
 <script>
     (() => {

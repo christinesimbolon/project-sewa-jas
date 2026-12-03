@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Masuk atau Daftar — PW_SEWAJAS')
+@section('title', 'Masuk atau Daftar — Sewajas.tanjungpinang')
 
 @section('isi')
 @php
@@ -11,7 +11,7 @@
     <div class="container">
         <div class="auth-card">
             <div class="auth-visual">
-                <span class="eyebrow eyebrow-light">PW_SEWAJAS</span>
+                <span class="eyebrow eyebrow-light">Sewajas.tanjungpinang</span>
                 <h2>Tampil percaya diri di setiap momen spesial.</h2>
                 <p>Masuk untuk menyewa jas, memantau pesanan, dan mengunggah bukti pembayaran dengan mudah.</p>
                 <ul class="auth-benefits">

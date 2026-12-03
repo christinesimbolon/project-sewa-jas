@@ -222,9 +222,9 @@ class XlsxExporter
         $sheet->getPageSetup()->setRowsToRepeatAtTopByStartAndEnd(1, 1);
 
         $spreadsheet->getProperties()
-            ->setCreator('PW_SEWAJAS')
+            ->setCreator('Sewajas.tanjungpinang')
             ->setTitle($judul)
-            ->setDescription('Ekspor data '.$judul.' dari PW_SEWAJAS.');
+            ->setDescription('Ekspor data '.$judul.' dari Sewajas.tanjungpinang.');
 
         (new Xlsx($spreadsheet))->save($path);
 

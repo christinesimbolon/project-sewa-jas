@@ -18,7 +18,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('judul', 'Admin') — PW_SEWAJAS</title>
+    <title>@yield('judul', 'Admin') — Sewajas.tanjungpinang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
         <div class="admin-brand">
             <a class="brand brand-light" href="{{ route('admin.dashboard') }}">
                 <span class="brand-mark">PW</span>
-                <span class="brand-text"><strong>PW_SEWAJAS</strong><small>Admin Panel</small></span>
+                <span class="brand-text"><strong>Sewajas.tanjungpinang</strong><small>Admin Panel</small></span>
             </a>
             <button class="sidebar-close" type="button" aria-label="Tutup menu" id="sidebarClose">&times;</button>
         </div>
@@ -68,7 +68,7 @@
             </button>
             <div class="admin-heading">
                 <h1>@yield('judul', 'Dashboard')</h1>
-                <p>@yield('subjudul', 'Kelola operasional PW_SEWAJAS dari satu tempat.')</p>
+                <p>@yield('subjudul', 'Kelola operasional Sewajas.tanjungpinang dari satu tempat.')</p>
             </div>
             <div class="admin-user">
                 <span class="admin-avatar">{{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}</span>

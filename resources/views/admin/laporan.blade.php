@@ -22,7 +22,7 @@
 </div>
 
 <div class="print-header">
-    <h1>PW_SEWAJAS</h1>
+    <h1>Sewajas.tanjungpinang</h1>
     <p>Laporan Transaksi &middot; {{ $awal->format('d M Y') }} – {{ $akhir->format('d M Y') }}</p>
 </div>
 

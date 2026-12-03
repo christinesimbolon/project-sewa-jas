@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('judul', 'Dashboard')
-@section('subjudul', 'Ringkasan operasional PW_SEWAJAS hari ini.')
+@section('subjudul', 'Ringkasan operasional Sewajas.tanjungpinang hari ini.')
 
 @section('isi')
 @php

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Detail Pesanan ' . $pesanan->kode_pesanan . ' — PW_SEWAJAS')
+@section('title', 'Detail Pesanan ' . $pesanan->kode_pesanan . ' — Sewajas.tanjungpinang')
 
 @section('isi')
 @php

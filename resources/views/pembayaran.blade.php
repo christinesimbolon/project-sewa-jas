@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pembayaran ' . $pesanan->kode_pesanan . ' — PW_SEWAJAS')
+@section('title', 'Pembayaran ' . $pesanan->kode_pesanan . ' — Sewajas.tanjungpinang')
 
 @section('isi')
 @php
@@ -108,7 +108,7 @@
                     <div class="tab-panel" id="tab-cash" role="tabpanel">
                         <div class="cash-info">
                             <h3>Bayar tunai di toko</h3>
-                            <p>Datang ke toko PW_SEWAJAS dan tunjukkan kode pesanan <strong>{{ $pesanan->kode_pesanan }}</strong> ke admin.</p>
+                            <p>Datang ke toko Sewajas.tanjungpinang dan tunjukkan kode pesanan <strong>{{ $pesanan->kode_pesanan }}</strong> ke admin.</p>
                             <ul class="check-list">
                                 <li>Alamat: Batu IX, Perumahan Rajawali Blok B Nomor 04, Tanjungpinang, Kepulauan Riau.</li>
                                 <li>Jam buka: Senin–Minggu, 09.00–20.00 WIB</li>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pesanan Saya — PW_SEWAJAS')
+@section('title', 'Pesanan Saya — Sewajas.tanjungpinang')
 
 @section('isi')
 <section class="page-hero page-hero-compact">
