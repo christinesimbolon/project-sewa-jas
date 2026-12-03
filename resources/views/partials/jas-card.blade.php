@@ -1,7 +1,9 @@
 @props(['jas'])
 
+@php($tanpaStok = $jas->tanpaStok())
+
 <article class="product-card">
-    <a class="product-media" href="{{ route('jas.detail', $jas) }}" aria-label="Lihat detail {{ $jas->nama }}">
+    <a class="product-media {{ $tanpaStok ? 'product-media-full' : '' }}" href="{{ route('jas.detail', $jas) }}" aria-label="Lihat detail {{ $jas->nama }}">
         @if($jas->gambar_url)
             <img src="{{ $jas->gambar_url }}" alt="{{ $jas->nama }}" loading="lazy">
         @else
@@ -11,9 +13,11 @@
             </span>
         @endif
         <span class="product-category">{{ $jas->kategori->nama ?? 'Jas' }}</span>
-        @if($jas->stok < 1)
-            <span class="product-soldout">Stok habis</span>
-        @endif
+        @unless($tanpaStok)
+            @if($jas->stok < 1)
+                <span class="product-soldout">Stok habis</span>
+            @endif
+        @endunless
     </a>
 
     <div class="product-body">
@@ -22,9 +26,11 @@
                 <span aria-hidden="true">&#9733;</span>
                 {{ number_format($jas->rata_rating, 1, ',', '.') }}
             </span>
-            <span class="stock {{ $jas->stok < 1 ? 'stock-empty' : ($jas->stok <= 2 ? 'stock-low' : '') }}">
-                Stok {{ $jas->stok }}
-            </span>
+            @unless($tanpaStok)
+                <span class="stock {{ $jas->stok < 1 ? 'stock-empty' : ($jas->stok <= 2 ? 'stock-low' : '') }}">
+                    Stok {{ $jas->stok }}
+                </span>
+            @endunless
         </div>
         <h3><a href="{{ route('jas.detail', $jas) }}">{{ $jas->nama }}</a></h3>
         <p class="product-price">

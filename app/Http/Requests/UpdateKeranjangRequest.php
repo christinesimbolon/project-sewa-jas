@@ -33,7 +33,7 @@ class UpdateKeranjangRequest extends FormRequest
                 return;
             }
 
-            if ($this->integer('jumlah') > $keranjang->jas->stok) {
+            if (! $keranjang->jas->tanpaStok() && $this->integer('jumlah') > $keranjang->jas->stok) {
                 $v->errors()->add('jumlah', "Stok tidak mencukupi. Sisa stok {$keranjang->jas->stok}.");
             }
         });

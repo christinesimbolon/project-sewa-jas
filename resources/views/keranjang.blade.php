@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Keranjang — PW_SEWAJAS')
+@section('title', 'Keranjang — Sewajas.tanjungpinang')
 
 @section('isi')
 <section class="page-hero page-hero-compact">
@@ -60,7 +60,7 @@
                                         @method('PATCH')
                                         <button type="submit" name="jumlah" value="{{ max(1, $item->jumlah - 1) }}" aria-label="Kurangi jumlah" @disabled($item->jumlah <= 1)>&minus;</button>
                                         <span aria-live="polite">{{ $item->jumlah }}</span>
-                                        <button type="submit" name="jumlah" value="{{ min(10, $item->jumlah + 1) }}" aria-label="Tambah jumlah" @disabled($item->jumlah >= min(10, $item->jas->stok))>+</button>
+                                        <button type="submit" name="jumlah" value="{{ min(10, $item->jumlah + 1) }}" aria-label="Tambah jumlah" @disabled(! $item->jas->tanpaStok() && $item->jumlah >= min(10, $item->jas->stok))>+</button>
                                     </form>
 
                                     <form method="POST" action="{{ route('keranjang.destroy', $item) }}" onsubmit="return confirm('Hapus {{ $item->jas->nama }} dari keranjang?')">

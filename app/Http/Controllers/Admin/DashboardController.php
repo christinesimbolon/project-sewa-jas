@@ -31,6 +31,7 @@ class DashboardController extends Controller
         $stokRendah = Jas::with('kategori')
             ->aktif()
             ->where('stok', '<=', 2)
+            ->whereHas('kategori', fn ($q) => $q->whereNotIn('slug', Jas::KATEGORI_TANPA_STOK))
             ->orderBy('stok')
             ->take(5)
             ->get();

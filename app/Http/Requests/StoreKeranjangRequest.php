@@ -48,7 +48,7 @@ class StoreKeranjangRequest extends FormRequest
                 ->where('ukuran', $this->input('ukuran'))
                 ->value('jumlah') ?? 0;
 
-            if (($jumlahDiKeranjang + $this->integer('jumlah')) > $jas->stok) {
+            if (! $jas->tanpaStok() && ($jumlahDiKeranjang + $this->integer('jumlah')) > $jas->stok) {
                 $v->errors()->add('jumlah', "Stok tidak mencukupi. Sisa stok {$jas->stok}.");
             }
         });

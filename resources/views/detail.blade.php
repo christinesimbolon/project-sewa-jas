@@ -3,6 +3,8 @@
 @section('title', $jas->nama . ' — Sewa Jas Tanjungpinang')
 
 @section('isi')
+@php($tanpaStok = $jas->tanpaStok())
+
 <section class="page-hero page-hero-compact">
     <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -18,7 +20,7 @@
 <section class="section product-detail-section">
     <div class="container">
         <div class="product-detail">
-            <div class="detail-media">
+            <div class="detail-media {{ $tanpaStok ? 'detail-media-full' : '' }}">
                 @if($jas->gambar_url)
                     <img src="{{ $jas->gambar_url }}" alt="{{ $jas->nama }}">
                 @else
@@ -46,14 +48,16 @@
                 <p class="detail-desc">{{ $jas->deskripsi ?: 'Jas berkualitas dengan bahan nyaman dan potongan rapi untuk acara spesialmu.' }}</p>
 
                 <div class="detail-facts">
-                    <div><span>Stok tersedia</span><strong>{{ $jas->stok }} unit</strong></div>
+                    @unless($tanpaStok)
+                        <div><span>Stok tersedia</span><strong>{{ $jas->stok }} unit</strong></div>
+                    @endunless
                     <div><span>Ukuran</span><strong>{{ $jas->ukuran }}</strong></div>
                     <div><span>Durasi</span><strong>Harian</strong></div>
                 </div>
 
                 @auth
                     @if(auth()->user()->isCustomer())
-                        @if($jas->stok > 0)
+                        @if($tanpaStok || $jas->stok > 0)
                             <form class="booking-form" method="POST" action="{{ route('keranjang.store') }}">
                                 @csrf
                                 <input type="hidden" name="jas_id" value="{{ $jas->id }}">
@@ -83,7 +87,7 @@
 
                                 <div class="field quantity-field">
                                     <label for="jumlah">Jumlah</label>
-                                    <input id="jumlah" type="number" name="jumlah" value="{{ old('jumlah', 1) }}" min="1" max="{{ min(10, $jas->stok) }}" required>
+                                    <input id="jumlah" type="number" name="jumlah" value="{{ old('jumlah', 1) }}" min="1" max="{{ $tanpaStok ? 10 : min(10, $jas->stok) }}" required>
                                 </div>
 
                                 <div class="estimate-box">

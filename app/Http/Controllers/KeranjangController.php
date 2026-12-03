@@ -91,7 +91,7 @@ class KeranjangController extends Controller
                         throw new \RuntimeException('Jas "'.($jas->nama ?? 'tidak diketahui').'" sudah tidak tersedia.');
                     }
 
-                    if ($jas->stok < $item->jumlah) {
+                    if (! $jas->tanpaStok() && $jas->stok < $item->jumlah) {
                         throw new \RuntimeException("Stok {$jas->nama} tidak mencukupi. Sisa {$jas->stok}.");
                     }
 
@@ -108,7 +108,9 @@ class KeranjangController extends Controller
                         'catatan' => $request->input('catatan'),
                     ]);
 
-                    $jas->decrement('stok', $item->jumlah);
+                    if (! $jas->tanpaStok()) {
+                        $jas->decrement('stok', $item->jumlah);
+                    }
                 }
 
                 Keranjang::where('user_id', $request->user()->id)->delete();
