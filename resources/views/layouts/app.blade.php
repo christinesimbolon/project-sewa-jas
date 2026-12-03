@@ -134,20 +134,10 @@
     </div>
 </footer>
 
-<div class="social-float" aria-label="Ikuti dan hubungi kami">
-    <a class="social-btn social-tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok Sewajas.tanjungpinang">
-        <span class="social-icon">@include('partials.tiktok-icon')</span>
-        <span>TikTok</span>
-    </a>
-    <a class="social-btn social-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram Sewajas.tanjungpinang">
-        <span class="social-icon">@include('partials.instagram-icon')</span>
-        <span>Instagram</span>
-    </a>
-    <a class="social-btn social-wa" href="{{ $waLink }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp Sewajas.tanjungpinang">
-        <span class="social-icon">@include('partials.whatsapp-icon')</span>
-        <span>Chat WhatsApp</span>
-    </a>
-</div>
+<a class="wa-float" href="{{ $waLink }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp Sewajas.tanjungpinang">
+    @include('partials.whatsapp-icon')
+    <span>Chat WhatsApp</span>
+</a>
 
 <script>
     (() => {

@@ -802,40 +802,29 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .footer-social a:hover { color: #fff; }
 .wa-inline { display: inline-flex; align-items: center; gap: 6px; }
 .wa-icon { width: 1.05em; height: 1.05em; flex: 0 0 auto; }
-.social-float {
+.wa-float {
     position: fixed;
     right: 22px;
     bottom: 22px;
     z-index: 90;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
-}
-.social-btn {
     display: inline-flex;
     align-items: center;
     gap: 9px;
     padding: 12px 18px 12px 14px;
     border-radius: 999px;
-    color: #fff;
+    background: #25d366;
+    color: #073b1e;
     font-size: .82rem;
     font-weight: 700;
-    text-decoration: none;
     box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
     transition: transform .18s ease, box-shadow .18s ease;
 }
-.social-btn:hover { transform: translateX(-3px); box-shadow: 0 16px 34px rgba(0, 0, 0, .28); }
-.social-btn .social-icon { display: inline-flex; width: 22px; height: 22px; flex: 0 0 auto; }
-.social-btn .social-icon svg { display: block; width: 100%; height: 100%; }
-.social-tiktok { background: #111827; }
-.social-instagram { background: linear-gradient(135deg, #f9ce34, #ee2a7b 52%, #6228d7); }
-.social-wa { background: #25d366; color: #073b1e; }
+.wa-float:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(0, 0, 0, .26); }
+.wa-float .wa-icon { width: 22px; height: 22px; }
 @media (max-width: 640px) {
-    .social-float { right: 14px; bottom: 14px; gap: 8px; }
-    .social-btn { padding: 13px; }
-    .social-btn > span:not(.social-icon) { display: none; }
-    .social-btn .social-icon { width: 26px; height: 26px; }
+    .wa-float { right: 14px; bottom: 14px; padding: 13px; }
+    .wa-float span { display: none; }
+    .wa-float .wa-icon { width: 26px; height: 26px; }
 }
 .site-footer h3 { font-family: var(--font-body); font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cream-100); margin-bottom: 14px; }
 .footer-links { display: grid; gap: 8px; }
