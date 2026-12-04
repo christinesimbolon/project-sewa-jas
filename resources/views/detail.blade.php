@@ -4,6 +4,7 @@
 
 @section('isi')
 @php($tanpaStok = $jas->tanpaStok())
+@php($fotoUtuh = $jas->fotoUtuh())
 
 <section class="page-hero page-hero-compact">
     <div class="container">
@@ -20,7 +21,7 @@
 <section class="section product-detail-section">
     <div class="container">
         <div class="product-detail">
-            <div class="detail-media {{ $tanpaStok ? 'detail-media-full' : '' }}">
+            <div class="detail-media {{ $fotoUtuh ? 'detail-media-full' : '' }}">
                 @if($jas->gambar_url)
                     <img src="{{ $jas->gambar_url }}" alt="{{ $jas->nama }}">
                 @else

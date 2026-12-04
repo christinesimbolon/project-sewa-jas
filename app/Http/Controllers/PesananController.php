@@ -54,7 +54,9 @@ class PesananController extends Controller
                 ]);
             }
 
-            $pesanan->jas()->increment('stok', $pesanan->jumlah);
+            if (! $pesanan->jas->tanpaStok()) {
+                $pesanan->jas()->increment('stok', $pesanan->jumlah);
+            }
 
             return true;
         });

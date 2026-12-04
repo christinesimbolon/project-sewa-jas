@@ -23,8 +23,13 @@
             <div class="empty-state">
                 <span class="empty-icon" aria-hidden="true">&#128717;</span>
                 <strong>Keranjangmu masih kosong</strong>
-                <p>Yuk pilih jas yang cocok untuk acaramu terlebih dahulu.</p>
+                <p>Yuk pilih jas yang cocok untuk acaramu terlebih dahulu. Kalau sudah checkout, buka Pesanan Saya untuk memilih pembayaran.</p>
                 <a class="btn btn-primary" href="{{ route('katalog') }}">Lihat Katalog</a>
+                @auth
+                    @if(auth()->user()->isCustomer())
+                        <a class="btn btn-outline" href="{{ route('pesanan.index') }}">Pesanan Saya &amp; Pembayaran</a>
+                    @endif
+                @endauth
             </div>
         @else
             <div class="cart-layout">
@@ -94,7 +99,7 @@
                         <div><dt>Jumlah item</dt><dd>{{ $items->sum('jumlah') }} jas</dd></div>
                         <div><dt>Total sewa</dt><dd>Rp {{ number_format($total, 0, ',', '.') }}</dd></div>
                     </dl>
-                    <p class="summary-note">Harga dihitung otomatis berdasarkan durasi sewa dan jumlah jas. Setiap item akan menjadi satu pesanan. Setelah checkout, kamu akan diarahkan ke WhatsApp untuk menanyakan ketersediaan pesanan ke admin.</p>
+                    <p class="summary-note">Harga dihitung otomatis berdasarkan durasi sewa dan jumlah jas. Setiap item akan menjadi satu pesanan. Setelah checkout, kamu akan diarahkan ke WhatsApp untuk menanyakan ketersediaan pesanan ke admin. Setelah dikonfirmasi, buka <strong>Pesanan Saya</strong> lalu klik <strong>Bayar Sekarang</strong> untuk memilih QRIS atau Cash di Toko.</p>
 
                     <form method="POST" action="{{ route('checkout') }}" class="form">
                         @csrf

@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@sewajas.test'],
             [
-                'name' => 'Admin PW Sewa Jas',
+                'name' => 'Admin Sewa Jas',
                 'password' => 'admin12345',
                 'role' => Role::Admin,
                 'nomor_hp' => '081234567890',

@@ -8,7 +8,7 @@
     <section class="panel">
         <div class="panel-head">
             <div>
-                <h2>Testimoni dari Web</h2>
+                <h2>Testimoni Manual</h2>
                 <p class="muted">{{ $testimoni->total() }} testimoni tambahan tersimpan.</p>
             </div>
         </div>

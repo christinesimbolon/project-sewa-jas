@@ -555,7 +555,8 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .product-media { position: relative; display: block; aspect-ratio: 4 / 3.4; overflow: hidden; background: var(--cream-200); }
 .product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .product-card:hover .product-media img { transform: scale(1.04); }
-/* Foto kemeja ditampilkan utuh (tidak dipotong bagian atasnya). */
+/* Foto kemeja/pantofel ditampilkan utuh (tidak dipotong bagian atasnya). */
+.product-media-full { background: var(--white); }
 .product-media-full img { object-fit: contain; }
 .product-card:hover .product-media-full img { transform: none; }
 .product-placeholder {
@@ -1048,6 +1049,7 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
     box-shadow: var(--shadow-md);
 }
 .detail-media img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; }
+.detail-media-full { background: var(--white); }
 .detail-media-full img { object-fit: contain; }
 .detail-placeholder {
     display: flex;
@@ -1301,13 +1303,14 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
     flex-direction: column;
     width: 268px;
     padding: 20px 16px;
-    background:
-        radial-gradient(circle at 80% 5%, rgba(217, 180, 91, .12), transparent 34%),
-        linear-gradient(180deg, var(--maroon-950), #220000);
+    background: var(--maroon-800);
     color: var(--cream-100);
     overflow-y: auto;
 }
 .admin-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 22px; border-bottom: 1px solid rgba(253, 250, 243, .1); }
+.admin-brand .brand-text strong { font-family: var(--font-display); font-size: .86rem; font-weight: 600; letter-spacing: .03em; }
+.admin-brand .brand-text small { font-family: var(--font-display); font-size: .6rem; font-weight: 500; letter-spacing: .05em; text-transform: none; }
+.admin-brand .brand-logo { height: 38px; padding: 4px 6px; }
 .sidebar-close { display: none; border: 0; background: transparent; color: var(--cream-100); font-size: 1.5rem; cursor: pointer; }
 .admin-nav { display: grid; gap: 4px; margin-top: 18px; }
 .admin-nav a {

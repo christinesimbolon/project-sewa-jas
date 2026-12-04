@@ -1,9 +1,10 @@
 @props(['jas'])
 
 @php($tanpaStok = $jas->tanpaStok())
+@php($fotoUtuh = $jas->fotoUtuh())
 
 <article class="product-card">
-    <a class="product-media {{ $tanpaStok ? 'product-media-full' : '' }}" href="{{ route('jas.detail', $jas) }}" aria-label="Lihat detail {{ $jas->nama }}">
+    <a class="product-media {{ $fotoUtuh ? 'product-media-full' : '' }}" href="{{ route('jas.detail', $jas) }}" aria-label="Lihat detail {{ $jas->nama }}">
         @if($jas->gambar_url)
             <img src="{{ $jas->gambar_url }}" alt="{{ $jas->nama }}" loading="lazy">
         @else

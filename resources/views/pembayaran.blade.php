@@ -88,7 +88,7 @@
                     <div class="tab-panel active" id="tab-qris" role="tabpanel">
                         <div class="qris-card">
                             <div class="qris-image">
-                                <img src="{{ asset('img/qris-sewajas.jpg') }}" alt="Kode QRIS Sewa Jas Tanjungpinang" loading="lazy">
+                                <img src="{{ asset('img/qris-sewajas.jpg') }}" alt="Kode QRIS Sewa Jas Tanjungpinang" width="1000" height="1251">
                             </div>
                             <p class="muted">Scan kode QRIS di atas menggunakan aplikasi bank atau e-wallet, lalu unggah bukti pembayaran.</p>
                         </div>

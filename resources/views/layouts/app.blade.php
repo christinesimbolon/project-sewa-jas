@@ -39,6 +39,11 @@
         <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
             <a class="{{ request()->routeIs('beranda') ? 'active' : '' }}" href="{{ route('beranda') }}">Beranda</a>
             <a class="{{ request()->routeIs('katalog', 'jas.detail') ? 'active' : '' }}" href="{{ route('katalog') }}">Katalog</a>
+            @auth
+                @if(auth()->user()->isCustomer())
+                    <a class="{{ request()->routeIs('pesanan.*', 'pembayaran.*') ? 'active' : '' }}" href="{{ route('pesanan.index') }}">Pesanan Saya</a>
+                @endif
+            @endauth
             <a href="{{ route('beranda') }}#best-seller">Best Seller</a>
             <a href="{{ route('beranda') }}#momen">Momen</a>
             <a href="{{ route('beranda') }}#vest-dasi">Vest &amp; Dasi</a>
@@ -86,6 +91,7 @@
             <p>Sewa jas online tanpa ribet. Koleksi bersih, wangi, dan disetrika rapi sebelum kamu pakai.</p>
             <div class="footer-social">
                 <a href="https://www.instagram.com/sewajas.tanjungpinang?cnvx=MTZwMm1hNGgwamF5bA==" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.tiktok.com/@sewajas.tanjungpinang" target="_blank" rel="noopener">TikTok</a>
                 <a class="wa-inline" href="{{ $waLink }}" target="_blank" rel="noopener">@include('partials.whatsapp-icon') WhatsApp</a>
             </div>
         </div>

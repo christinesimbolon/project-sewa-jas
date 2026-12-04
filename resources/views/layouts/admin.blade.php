@@ -32,8 +32,8 @@
     <aside class="admin-sidebar" id="adminSidebar">
         <div class="admin-brand">
             <a class="brand brand-light" href="{{ route('admin.dashboard') }}">
-                <span class="brand-mark">PW</span>
-                <span class="brand-text"><strong>Sewajas.tanjungpinang</strong><small>Admin Panel</small></span>
+                <img class="brand-logo" src="{{ asset('img/logo-sewa-jas.png') }}?v={{ filemtime(public_path('img/logo-sewa-jas.png')) }}" alt="Logo Sewa Jas Tanjungpinang">
+                <span class="brand-text"><strong>Sewa Jas</strong><small>Tanjungpinang</small></span>
             </a>
             <button class="sidebar-close" type="button" aria-label="Tutup menu" id="sidebarClose">&times;</button>
         </div>

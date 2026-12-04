@@ -15,8 +15,14 @@ class Jas extends Model
     /** Nominal tambahan untuk ukuran XL ke atas, per item per hari. */
     public const TARIF_UKURAN_TAMBAHAN = 10000;
 
-    /** Kategori yang disewa langsung tanpa pengelolaan stok. */
-    public const KATEGORI_TANPA_STOK = [];
+    /**
+     * Kategori yang disewa langsung tanpa pengelolaan stok.
+     * Ketersediaan semua kategori dikonfirmasi lewat WhatsApp saat checkout.
+     */
+    public const KATEGORI_TANPA_STOK = ['jas-formal', 'vest', 'dasi', 'kemeja', 'pantofel'];
+
+    /** Kategori yang fotonya ditampilkan utuh agar tidak terpotong. */
+    public const KATEGORI_FOTO_UTUH = ['kemeja', 'pantofel'];
 
     protected $table = 'jas';
 
@@ -78,6 +84,11 @@ class Jas extends Model
     public function tanpaStok(): bool
     {
         return in_array($this->kategori?->slug, self::KATEGORI_TANPA_STOK, true);
+    }
+
+    public function fotoUtuh(): bool
+    {
+        return in_array($this->kategori?->slug, self::KATEGORI_FOTO_UTUH, true);
     }
 
     /** @return array<int, string> */
