@@ -34,11 +34,15 @@ class PesananController extends Controller
     {
         abort_if($pesanan->user_id !== auth()->id(), 403);
 
-        if (! $pesanan->status->bisaDibatalkan()) {
-            return back()->with('error', 'Pesanan ini sudah diproses dan tidak dapat dibatalkan.');
-        }
+        $berhasil = DB::transaction(function () use ($pesanan) {
+            $pesanan = Pesanan::whereKey($pesanan->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        DB::transaction(function () use ($pesanan) {
+            if (! $pesanan->status->bisaDibatalkan()) {
+                return false;
+            }
+
             $pesanan->load('pembayaran');
 
             $pesanan->update(['status' => StatusPesanan::Dibatalkan]);
@@ -51,7 +55,13 @@ class PesananController extends Controller
             }
 
             $pesanan->jas()->increment('stok', $pesanan->jumlah);
+
+            return true;
         });
+
+        if (! $berhasil) {
+            return back()->with('error', 'Pesanan ini sudah diproses dan tidak dapat dibatalkan.');
+        }
 
         return back()->with('sukses', 'Pesanan berhasil dibatalkan dan stok dikembalikan.');
     }

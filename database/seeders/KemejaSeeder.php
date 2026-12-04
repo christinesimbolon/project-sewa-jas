@@ -8,12 +8,11 @@ use Illuminate\Database\Seeder;
 
 class KemejaSeeder extends Seeder
 {
-    /** Katalog kemeja: 10 produk dengan harga Rp 30.000 per hari. */
     public function run(): void
     {
         $kategori = Kategori::firstOrCreate(['nama' => 'Kemeja']);
 
-        // Nama dibuat deskriptif mengikuti warna/motif pada foto.
+        // 10 produk kemeja selain putih.
         $daftarKemeja = [
             1 => 'Kemeja Maroon Strip',
             2 => 'Kemeja Abu Polos',
@@ -35,13 +34,27 @@ class KemejaSeeder extends Seeder
                 [
                     'kategori_id' => $kategori->id,
                     'nama' => $nama,
-                    'deskripsi' => "{$nama} untuk acara formal maupun kasual. Bersih, disetrika rapi, dan siap pakai. Sewa Rp 30.000 per hari, tersedia ukuran S sampai XXL.",
+                    'deskripsi' => "{$nama} untuk acara formal maupun kasual. Bersih, disetrika rapi, dan siap pakai.",
                     'ukuran' => 'S,M,L,XL,XXL',
                     'harga_sewa' => 30000,
-                    'stok' => 0,
+                    'stok' => 1,
                     'is_aktif' => true,
                 ],
             );
         }
+
+        // Produk kemeja putih polos.
+        Jas::updateOrCreate(
+            ['gambar' => 'img/kemeja/kemeja-putih-polos.png'],
+            [
+                'kategori_id' => $kategori->id,
+                'nama' => 'Kemeja Putih Polos',
+                'deskripsi' => 'Kemeja putih polos lengan panjang untuk acara formal maupun kasual. Bersih, disetrika rapi, dan siap pakai.',
+                'ukuran' => 'S,M,L,XL,XXL',
+                'harga_sewa' => 30000,
+                'stok' => 20,
+                'is_aktif' => true,
+            ],
+        );
     }
 }

@@ -16,7 +16,7 @@ class Jas extends Model
     public const TARIF_UKURAN_TAMBAHAN = 10000;
 
     /** Kategori yang disewa langsung tanpa pengelolaan stok. */
-    public const KATEGORI_TANPA_STOK = ['kemeja', 'pantofel'];
+    public const KATEGORI_TANPA_STOK = [];
 
     protected $table = 'jas';
 

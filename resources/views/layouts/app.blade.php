@@ -85,8 +85,7 @@
             </a>
             <p>Sewa jas online tanpa ribet. Koleksi bersih, wangi, dan disetrika rapi sebelum kamu pakai.</p>
             <div class="footer-social">
-                <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
-                <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+                <a href="https://www.instagram.com/sewajas.tanjungpinang?cnvx=MTZwMm1hNGgwamF5bA==" target="_blank" rel="noopener">Instagram</a>
                 <a class="wa-inline" href="{{ $waLink }}" target="_blank" rel="noopener">@include('partials.whatsapp-icon') WhatsApp</a>
             </div>
         </div>
@@ -159,11 +158,35 @@
             });
         });
 
+        // Mengatur menu aktif berdasarkan bagian halaman.
+        const isHomePage = @json(request()->routeIs('beranda'));
+
+        if (isHomePage && nav) {
+            const updateActiveNav = () => {
+                const currentHash = window.location.hash.substring(1);
+
+                nav.querySelectorAll('a').forEach((link) => {
+                    const href = link.getAttribute('href');
+                    const linkHash = href.split('#')[1] || '';
+
+                    const isActive = currentHash
+                        ? linkHash === currentHash
+                        : href === @json(route('beranda'));
+
+                    link.classList.toggle('active', isActive);
+                });
+            };
+
+            updateActiveNav();
+            window.addEventListener('hashchange', updateActiveNav);
+        }
+
         const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
     })();
 </script>
+
 @stack('scripts')
 </body>
 </html>

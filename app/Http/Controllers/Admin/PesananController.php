@@ -56,11 +56,15 @@ class PesananController extends Controller
 
     public function selesai(Pesanan $pesanan): RedirectResponse
     {
-        if ($pesanan->status !== StatusPesanan::Dikirim) {
-            return back()->with('error', 'Hanya pesanan yang sedang disewa yang dapat diselesaikan.');
-        }
+        $berhasil = DB::transaction(function () use ($pesanan) {
+            $pesanan = Pesanan::whereKey($pesanan->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        DB::transaction(function () use ($pesanan) {
+            if ($pesanan->status !== StatusPesanan::Dikirim) {
+                return false;
+            }
+
             $pesanan->update([
                 'status' => StatusPesanan::Selesai,
                 'tanggal_dikembalikan' => today(),
@@ -68,18 +72,28 @@ class PesananController extends Controller
             ]);
 
             $pesanan->jas()->increment('stok', $pesanan->jumlah);
+
+            return true;
         });
+
+        if (! $berhasil) {
+            return back()->with('error', 'Pesanan ini sudah diproses atau belum bisa diselesaikan.');
+        }
 
         return back()->with('sukses', 'Pesanan selesai dan stok jas sudah dikembalikan.');
     }
 
     public function batal(Pesanan $pesanan): RedirectResponse
     {
-        if (! $pesanan->status->bisaDibatalkan()) {
-            return back()->with('error', 'Pesanan ini tidak dapat dibatalkan.');
-        }
+        $berhasil = DB::transaction(function () use ($pesanan) {
+            $pesanan = Pesanan::whereKey($pesanan->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        DB::transaction(function () use ($pesanan) {
+            if (! $pesanan->status->bisaDibatalkan()) {
+                return false;
+            }
+
             $pesanan->load('pembayaran');
 
             $pesanan->update([
@@ -97,7 +111,13 @@ class PesananController extends Controller
             }
 
             $pesanan->jas()->increment('stok', $pesanan->jumlah);
+
+            return true;
         });
+
+        if (! $berhasil) {
+            return back()->with('error', 'Pesanan ini sudah diproses dan tidak dapat dibatalkan.');
+        }
 
         return back()->with('sukses', 'Pesanan dibatalkan dan stok dikembalikan.');
     }

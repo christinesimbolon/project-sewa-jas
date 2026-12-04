@@ -7,6 +7,7 @@ use App\Enums\StatusPesanan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TolakPembayaranRequest;
 use App\Models\Pembayaran;
+use App\Models\Pesanan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -28,33 +29,63 @@ class VerifikasiController extends Controller
 
     public function setujui(Pembayaran $pembayaran): RedirectResponse
     {
-        if ($pembayaran->status !== StatusPembayaran::Pending) {
-            return back()->with('error', 'Pembayaran ini sudah diproses.');
-        }
+        $berhasil = DB::transaction(function () use ($pembayaran) {
+            $pembayaran = Pembayaran::whereKey($pembayaran->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        DB::transaction(function () use ($pembayaran) {
+            if ($pembayaran->status !== StatusPembayaran::Pending) {
+                return false;
+            }
+
+            $pesanan = Pesanan::whereKey($pembayaran->pesanan_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($pesanan->status !== StatusPesanan::Pending) {
+                return false;
+            }
+
             $pembayaran->update([
                 'status' => StatusPembayaran::Diverifikasi,
                 'tanggal_verifikasi' => now(),
                 'diverifikasi_oleh' => auth()->id(),
             ]);
 
-            $pembayaran->pesanan->update([
+            $pesanan->update([
                 'status' => StatusPesanan::Disetujui,
                 'admin_id' => auth()->id(),
             ]);
+
+            return true;
         });
+
+        if (! $berhasil) {
+            return back()->with('error', 'Pembayaran atau pesanan ini sudah diproses.');
+        }
 
         return back()->with('sukses', 'Pembayaran berhasil diverifikasi. Pesanan siap diserahkan.');
     }
 
     public function tolak(TolakPembayaranRequest $request, Pembayaran $pembayaran): RedirectResponse
     {
-        if ($pembayaran->status !== StatusPembayaran::Pending) {
-            return back()->with('error', 'Pembayaran ini sudah diproses.');
-        }
+        $berhasil = DB::transaction(function () use ($request, $pembayaran) {
+            $pembayaran = Pembayaran::whereKey($pembayaran->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        DB::transaction(function () use ($request, $pembayaran) {
+            if ($pembayaran->status !== StatusPembayaran::Pending) {
+                return false;
+            }
+
+            $pesanan = Pesanan::whereKey($pembayaran->pesanan_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($pesanan->status !== StatusPesanan::Pending) {
+                return false;
+            }
+
             $pembayaran->update([
                 'status' => StatusPembayaran::Ditolak,
                 'catatan_admin' => $request->string('catatan_admin')->trim()->toString(),
@@ -62,8 +93,16 @@ class VerifikasiController extends Controller
                 'diverifikasi_oleh' => auth()->id(),
             ]);
 
-            $pembayaran->pesanan->update(['status' => StatusPesanan::Pending]);
+            $pesanan->update([
+                'status' => StatusPesanan::Pending,
+            ]);
+
+            return true;
         });
+
+        if (! $berhasil) {
+            return back()->with('error', 'Pembayaran atau pesanan ini sudah diproses.');
+        }
 
         return back()->with('sukses', 'Pembayaran ditolak. Customer dapat mengunggah bukti baru.');
     }
