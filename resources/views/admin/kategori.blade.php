@@ -20,7 +20,7 @@
                         <th>No</th>
                         <th>Nama Kategori</th>
                         <th>Slug</th>
-                        <th>Jumlah Jas</th>
+                        <th>Jumlah</th>
                         <th class="th-actions">Aksi</th>
                     </tr>
                 </thead>
@@ -30,7 +30,7 @@
                             <td>{{ $loop->iteration }}</td>
                             <td><strong>{{ $item->nama }}</strong></td>
                             <td><code>{{ $item->slug }}</code></td>
-                            <td><span class="badge badge-info">{{ $item->jas_count }} jas</span></td>
+                            <td><span class="badge badge-info">{{ $item->jas_count }} {{ strtolower($item->nama) }}</span></td>
                             <td>
                                 <div class="table-actions">
                                     <a class="btn btn-outline btn-xs" href="{{ route('admin.kategori.index', ['edit' => $item->id]) }}">Ubah</a>
