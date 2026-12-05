@@ -190,56 +190,82 @@
         <div class="section-head">
             <div>
                 <span class="eyebrow">Pelengkap penampilan</span>
-                <h2>Vest &amp; Dasi</h2>
-                <p class="section-sub">Bukan cuma jas — vest dan dasi juga bisa kamu sewa satuan untuk melengkapi gaya.</p>
+                <h2>Vest, Dasi &amp; Pelengkap</h2>
+                <p class="section-sub">Lengkapi jasmu dengan vest, dasi, bross, serta celana atau rok hitam. Semuanya bisa disewa satuan.</p>
             </div>
-            <a class="text-link" href="{{ route('katalog', ['kategori' => 'vest']) }}">Lihat koleksi vest &rarr;</a>
+            <a class="text-link" href="{{ route('katalog') }}">Lihat semua katalog &rarr;</a>
         </div>
 
         <div class="accessory-grid">
             <article class="accessory-card">
                 <div class="accessory-media">
-                    <img src="{{ asset('img/jas/vest-hitam.jpg') }}" alt="Vest formal hitam" loading="lazy">
+                    <img src="{{ asset('img/vest/vest5.webp') }}" alt="Vest Hitam Polos" loading="lazy">
                 </div>
                 <div class="accessory-body">
                     <span class="badge badge-info">Vest</span>
-                    <h3>Vest Formal</h3>
-                    <p>Vest dengan potongan rapi untuk melengkapi kemeja atau jas. Tersedia warna hitam, abu, krem, dan cokelat.</p>
-                    <p class="accessory-price">Rp 30.000 <span>/ hari</span></p>
+                    <h3>Vest Hitam Polos</h3>
+                    <p>Vest hitam yang rapi dan mudah dipadukan dengan jas atau kemeja. Tersedia 7 pilihan warna dan motif.</p>
+                    <p class="accessory-price">Rp 30.000 <span>/ 24 jam</span></p>
                     <a class="btn btn-outline btn-sm" href="{{ route('katalog', ['kategori' => 'vest']) }}">Sewa Vest</a>
                 </div>
             </article>
 
             <article class="accessory-card">
                 <div class="accessory-media">
-                    <img src="{{ asset('img/jas/dasi-bermotif.jpg') }}" alt="Koleksi dasi polos dan bermotif" loading="lazy">
+                    <img src="{{ asset('img/dasi/dasi1.webp') }}" alt="Dasi Polos Hitam, Abu dan Biru" loading="lazy">
                 </div>
                 <div class="accessory-body">
                     <span class="badge badge-info">Dasi</span>
-                    <h3>Dasi Polos &amp; Bermotif</h3>
-                    <p>Pilih dasi polos untuk tampilan bersih atau dasi bermotif untuk aksen yang lebih berani.</p>
-                    <p class="accessory-price">Rp 10.000 <span>polos &middot; Rp 12.000 bermotif</span></p>
+                    <h3>Dasi Polos Hitam, Abu &amp; Biru</h3>
+                    <p>Dasi polos untuk tampilan bersih. Ada juga dasi satin pastel dan dasi motif untuk aksen yang lebih berani.</p>
+                    <p class="accessory-price">Rp 10.000 <span>/ 24 jam</span></p>
                     <a class="btn btn-outline btn-sm" href="{{ route('katalog', ['kategori' => 'dasi']) }}">Sewa Dasi</a>
+                </div>
+            </article>
+
+            <article class="accessory-card">
+                <div class="accessory-media">
+                    <img src="{{ asset('img/bross/bross1.webp') }}" alt="Bross Jas" loading="lazy">
+                </div>
+                <div class="accessory-body">
+                    <span class="badge badge-info">Bross</span>
+                    <h3>Bross Jas</h3>
+                    <p>Bross untuk mempercantik lapel jas supaya penampilan terlihat lebih elegan.</p>
+                    <p class="accessory-price">Rp 10.000 <span>/ 24 jam</span></p>
+                    <a class="btn btn-outline btn-sm" href="{{ route('katalog', ['kategori' => 'bross']) }}">Sewa Bross</a>
+                </div>
+            </article>
+
+            <article class="accessory-card">
+                <div class="accessory-media">
+                    <img src="{{ asset('img/celana-rok/celana-hitam-pria.webp') }}" alt="Celana Hitam Pria" loading="lazy">
+                </div>
+                <div class="accessory-body">
+                    <span class="badge badge-info">Celana/Rok</span>
+                    <h3>Celana &amp; Rok Hitam</h3>
+                    <p>Celana hitam untuk pria dan wanita, serta rok hitam pendek atau panjang. Ukuran S sampai XXL.</p>
+                    <p class="accessory-price">Rp 35.000 <span>/ 24 jam</span></p>
+                    <a class="btn btn-outline btn-sm" href="{{ route('katalog', ['kategori' => 'celana-rok']) }}">Sewa Celana/Rok</a>
                 </div>
             </article>
         </div>
 
         <div class="accessory-gallery">
             <figure>
-                <img src="{{ asset('img/jas/vest-abu.jpg') }}" alt="Vest abu-abu" loading="lazy">
-                <figcaption>Vest Abu</figcaption>
+                <img src="{{ asset('img/vest/vest2.webp') }}" alt="Vest Cokelat Tweed" loading="lazy">
+                <figcaption>Vest Cokelat Tweed &middot; Rp 30.000</figcaption>
             </figure>
             <figure>
-                <img src="{{ asset('img/jas/vest-krem.jpg') }}" alt="Vest krem" loading="lazy">
-                <figcaption>Vest Krem</figcaption>
+                <img src="{{ asset('img/dasi/dasi3.webp') }}" alt="Dasi Polos Maroon dan Merah" loading="lazy">
+                <figcaption>Dasi Maroon &amp; Merah &middot; Rp 10.000</figcaption>
             </figure>
             <figure>
-                <img src="{{ asset('img/jas/vest-cokelat.jpg') }}" alt="Vest cokelat" loading="lazy">
-                <figcaption>Vest Cokelat</figcaption>
+                <img src="{{ asset('img/celana-rok/celana-hitam-wanita.webp') }}" alt="Celana Hitam Wanita" loading="lazy">
+                <figcaption>Celana Hitam Wanita &middot; Rp 35.000</figcaption>
             </figure>
             <figure>
-                <img src="{{ asset('img/jas/dasi-polos.jpg') }}" alt="Dasi polos" loading="lazy">
-                <figcaption>Dasi Polos</figcaption>
+                <img src="{{ asset('img/celana-rok/rok-panjang-wanita.webp') }}" alt="Rok Panjang Wanita" loading="lazy">
+                <figcaption>Rok Panjang Wanita &middot; Rp 35.000</figcaption>
             </figure>
         </div>
     </div>
