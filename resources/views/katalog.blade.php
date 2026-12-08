@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Katalog Jas, Vest & Dasi — Sewa Jas Tanjungpinang')
+@section('title', 'Koleksi Sewa Jas Tanjungpinang')
 
 @section('isi')
 <section class="page-hero">
@@ -10,9 +10,8 @@
             <span>/</span>
             <span>Katalog</span>
         </nav>
-        <span class="eyebrow eyebrow-light">Koleksi Sewa Jas Tanjungpinang</span>
-        <h1>Katalog Jas &amp; Aksesoris</h1>
-        <p>Temukan jas best seller, vest, dan dasi untuk pernikahan, wisuda, event besar, promnight, atau photoshoot.</p>
+        <h1>Koleksi Sewa Jas Tanjungpinang</h1>
+        <p>Temukan jas, kemeja, vest, dasi, bross, celana, rok, dan pantofel untuk tamu undangan, wisuda, event besar, promnight, atau photoshoot.</p>
     </div>
 </section>
 
@@ -60,7 +59,7 @@
 
         <div class="result-bar">
             <p>
-                Menampilkan <strong>{{ $jas->count() }}</strong> dari <strong>{{ $jas->total() }}</strong> jas
+                Menampilkan <strong>{{ $jas->count() }}</strong> koleksi
                 @if(request('q'))
                     untuk pencarian &ldquo;{{ request('q') }}&rdquo;
                 @endif
@@ -77,9 +76,6 @@
                 @endforeach
             </div>
 
-            <div class="pagination-wrap">
-                {{ $jas->links('vendor.pagination.custom') }}
-            </div>
         @else
             <div class="empty-state">
                 <span class="empty-icon" aria-hidden="true">&#128269;</span>
