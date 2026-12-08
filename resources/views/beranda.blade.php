@@ -8,12 +8,11 @@
 <section class="hero">
     <div class="container hero-grid">
         <div class="hero-copy">
-            <span class="eyebrow">Rental Jas Premium Tanjungpinang</span>
             <h1>Tampil <em>Elegan</em> di Setiap Momen Spesial</h1>
-            <p>Sewa jas best seller dalam berbagai pilihan warna tanpa ribet. Lengkapi juga penampilanmu dengan vest dan dasi. Semua koleksi bersih, wangi, disetrika rapi, dan siap pakai saat kamu ambil.</p>
+            <p>Sewa jas di Tanjungpinang dengan koleksi terlengkap, mulai dari berbagai pilihan warna dan ukuran.</p>
             <div class="hero-actions">
                 <a class="btn btn-primary" href="{{ route('katalog') }}">Lihat Katalog</a>
-                <a class="btn btn-outline" href="#best-seller">Jas Terpopuler</a>
+                <a class="btn btn-outline" href="#best-seller">Best Seller</a>
             </div>
             <div class="hero-stats">
                 <div><strong>500+</strong><span>Pelanggan puas</span></div>
@@ -50,7 +49,7 @@
         </div>
         <div class="feature-item">
             <span class="feature-icon">&#9733;</span>
-            <div><strong>Ukuran lengkap</strong><p>Tersedia ukuran S sampai XXL.</p></div>
+            <div><strong>Ukuran lengkap</strong><p>Tersedia ukuran S sampai XXXL.</p></div>
         </div>
         <div class="feature-item">
             <span class="feature-icon">&#128179;</span>
@@ -63,10 +62,10 @@
     <div class="container">
         <div class="section-head">
             <div>
-                <span class="eyebrow">Kategori unggulan</span>
+                <span class="eyebrow">Kategori</span>
                 <h2>Temukan jas sesuai acaramu</h2>
             </div>
-            <a class="text-link" href="{{ route('katalog') }}">Lihat semua koleksi &rarr;</a>
+            <a class="btn btn-primary btn-sm" href="{{ route('katalog') }}">Lihat semua koleksi &rarr;</a>
         </div>
 
         <div class="category-grid">
@@ -118,7 +117,7 @@
             <div>
                 <span class="eyebrow">Untuk setiap acara</span>
                 <h2>Sewa Jas untuk Momen Spesial Kamu</h2>
-                <p class="section-sub">Tersedia ukuran lengkap S sampai XXL. Bersih, wangi, dan langsung siap pakai.</p>
+                <p class="section-sub">Tersedia ukuran lengkap S sampai XXXL. Bersih, wangi, dan langsung siap pakai.</p>
             </div>
         </div>
 
@@ -181,92 +180,6 @@
 
         <div class="moment-cta">
             <a class="btn btn-primary" href="{{ route('katalog') }}">Pilih Jas untuk Momenmu</a>
-        </div>
-    </div>
-</section>
-
-<section class="section section-cream" id="vest-dasi">
-    <div class="container">
-        <div class="section-head">
-            <div>
-                <span class="eyebrow">Pelengkap penampilan</span>
-                <h2>Vest, Dasi &amp; Pelengkap</h2>
-                <p class="section-sub">Lengkapi jasmu dengan vest, dasi, bross, serta celana atau rok hitam. Semuanya bisa disewa satuan.</p>
-            </div>
-            <a class="text-link" href="{{ route('katalog') }}">Lihat semua katalog &rarr;</a>
-        </div>
-
-        <div class="accessory-grid">
-            <article class="accessory-card">
-                <div class="accessory-media">
-                    <img src="{{ asset('img/vest/vest5.webp') }}" alt="Vest Hitam Polos" loading="lazy">
-                </div>
-                <div class="accessory-body">
-                    <span class="badge badge-info">Vest</span>
-                    <h3>Vest Hitam Polos</h3>
-                    <p>Vest hitam yang rapi dan mudah dipadukan dengan jas atau kemeja. Tersedia 7 pilihan warna dan motif.</p>
-                    <p class="accessory-price">Rp 30.000 <span>/ 24 jam</span></p>
-                    <a class="btn btn-outline btn-sm" href="{{ route('katalog', ['kategori' => 'vest']) }}">Sewa Vest</a>
-                </div>
-            </article>
-
-            <article class="accessory-card">
-                <div class="accessory-media">
-                    <img src="{{ asset('img/dasi/dasi1.webp') }}" alt="Dasi Polos Hitam, Abu dan Biru" loading="lazy">
-                </div>
-                <div class="accessory-body">
-                    <span class="badge badge-info">Dasi</span>
-                    <h3>Dasi Polos Hitam, Abu &amp; Biru</h3>
-                    <p>Dasi polos untuk tampilan bersih. Ada juga dasi satin pastel dan dasi motif untuk aksen yang lebih berani.</p>
-                    <p class="accessory-price">Rp 10.000 <span>/ 24 jam</span></p>
-                    <a class="btn btn-outline btn-sm" href="{{ route('katalog', ['kategori' => 'dasi']) }}">Sewa Dasi</a>
-                </div>
-            </article>
-
-            <article class="accessory-card">
-                <div class="accessory-media">
-                    <img src="{{ asset('img/bross/bross1.webp') }}" alt="Bross Jas" loading="lazy">
-                </div>
-                <div class="accessory-body">
-                    <span class="badge badge-info">Bross</span>
-                    <h3>Bross Jas</h3>
-                    <p>Bross untuk mempercantik lapel jas supaya penampilan terlihat lebih elegan.</p>
-                    <p class="accessory-price">Rp 10.000 <span>/ 24 jam</span></p>
-                    <a class="btn btn-outline btn-sm" href="{{ route('katalog', ['kategori' => 'bross']) }}">Sewa Bross</a>
-                </div>
-            </article>
-
-            <article class="accessory-card">
-                <div class="accessory-media">
-                    <img src="{{ asset('img/celana-rok/celana-hitam-pria.webp') }}" alt="Celana Hitam Pria" loading="lazy">
-                </div>
-                <div class="accessory-body">
-                    <span class="badge badge-info">Celana/Rok</span>
-                    <h3>Celana &amp; Rok Hitam</h3>
-                    <p>Celana hitam untuk pria dan wanita, serta rok hitam pendek atau panjang. Ukuran S sampai XXL.</p>
-                    <p class="accessory-price">Rp 35.000 <span>/ 24 jam</span></p>
-                    <a class="btn btn-outline btn-sm" href="{{ route('katalog', ['kategori' => 'celana-rok']) }}">Sewa Celana/Rok</a>
-                </div>
-            </article>
-        </div>
-
-        <div class="accessory-gallery">
-            <figure>
-                <img src="{{ asset('img/vest/vest2.webp') }}" alt="Vest Cokelat Tweed" loading="lazy">
-                <figcaption>Vest Cokelat Tweed &middot; Rp 30.000</figcaption>
-            </figure>
-            <figure>
-                <img src="{{ asset('img/dasi/dasi3.webp') }}" alt="Dasi Polos Maroon dan Merah" loading="lazy">
-                <figcaption>Dasi Maroon &amp; Merah &middot; Rp 10.000</figcaption>
-            </figure>
-            <figure>
-                <img src="{{ asset('img/celana-rok/celana-hitam-wanita.webp') }}" alt="Celana Hitam Wanita" loading="lazy">
-                <figcaption>Celana Hitam Wanita &middot; Rp 35.000</figcaption>
-            </figure>
-            <figure>
-                <img src="{{ asset('img/celana-rok/rok-panjang-wanita.webp') }}" alt="Rok Panjang Wanita" loading="lazy">
-                <figcaption>Rok Panjang Wanita &middot; Rp 35.000</figcaption>
-            </figure>
         </div>
     </div>
 </section>
@@ -407,4 +320,5 @@
         <a class="btn btn-light" href="{{ route('katalog') }}">Mulai Sewa</a>
     </div>
 </section>
+
 @endsection

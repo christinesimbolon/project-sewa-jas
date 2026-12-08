@@ -46,7 +46,7 @@
             @endauth
             <a href="{{ route('beranda') }}#best-seller">Best Seller</a>
             <a href="{{ route('beranda') }}#momen">Momen</a>
-            <a href="{{ route('beranda') }}#vest-dasi">Vest &amp; Dasi</a>
+            <a href="{{ route('katalog') }}">Vest &amp; Dasi</a>
             <a href="{{ route('beranda') }}#testimoni">Testimoni</a>
         </nav>
 
@@ -102,7 +102,7 @@
                 <li><a href="{{ route('beranda') }}">Beranda</a></li>
                 <li><a href="{{ route('katalog') }}">Katalog Jas</a></li>
                 <li><a href="{{ route('beranda') }}#momen">Momen Spesial</a></li>
-                <li><a href="{{ route('beranda') }}#vest-dasi">Vest &amp; Dasi</a></li>
+                <li><a href="{{ route('katalog') }}">Vest &amp; Dasi</a></li>
                 <li><a href="{{ route('beranda') }}#testimoni">Testimoni</a></li>
             </ul>
         </div>
