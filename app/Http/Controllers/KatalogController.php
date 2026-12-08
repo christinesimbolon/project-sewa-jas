@@ -85,8 +85,7 @@ class KatalogController extends Controller
             ->when($request->input('urut') === 'populer', fn ($q) => $q->withCount('pesanan')->orderByDesc('pesanan_count'))
             ->when(! in_array($request->input('urut'), ['termurah', 'termahal', 'populer'], true), fn ($q) => $q->latest())
             ->withAvg('testimoni', 'rating')
-            ->paginate(24)
-            ->withQueryString();
+            ->get();
 
         return view('katalog', compact('jas', 'kategori'));
     }
