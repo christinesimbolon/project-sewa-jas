@@ -25,11 +25,11 @@ class Testimoni extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class);//menghubungkan testimoni dengan pengguna yang memberikan ulasan
     }
 
     public function jas(): BelongsTo
     {
-        return $this->belongsTo(Jas::class, 'jas_id');
+        return $this->belongsTo(Jas::class, 'jas_id');//menghubungkan testimoni dengan produk jas yang diulas
     }
 }

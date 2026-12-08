@@ -30,12 +30,12 @@ class Keranjang extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class);//Kode relasi antar tabel Keranjang dimiliki oleh user
     }
 
     public function jas(): BelongsTo
     {
-        return $this->belongsTo(Jas::class, 'jas_id');
+        return $this->belongsTo(Jas::class, 'jas_id');//Kode relasi antar tabel Keranjang terhubung ke produk jas
     }
 
     public function getLamaSewaAttribute(): int

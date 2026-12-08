@@ -42,6 +42,6 @@ class Kategori extends Model
 
     public function jas(): HasMany
     {
-        return $this->hasMany(Jas::class, 'kategori_id');
+        return $this->hasMany(Jas::class, 'kategori_id');//Satu kategori bisa memiliki banyak jas
     }
 }

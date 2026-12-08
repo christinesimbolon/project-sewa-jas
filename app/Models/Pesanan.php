@@ -62,7 +62,7 @@ class Pesanan extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class);// Pesanan terhubung ke customer.
     }
 
     public function customer(): BelongsTo
@@ -72,17 +72,17 @@ class Pesanan extends Model
 
     public function jas(): BelongsTo
     {
-        return $this->belongsTo(Jas::class, 'jas_id');
+        return $this->belongsTo(Jas::class, 'jas_id');//Pesanan terhubung ke produk jas.
     }
 
     public function admin(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'admin_id');
+        return $this->belongsTo(User::class, 'admin_id');//Pesanan mencatat admin yang memprosesnya.
     }
 
     public function pembayaran(): HasOne
     {
-        return $this->hasOne(Pembayaran::class, 'pesanan_id');
+        return $this->hasOne(Pembayaran::class, 'pesanan_id');//Pesanan terhubung ke pembayaran.
     }
 
     public function getLamaSewaAttribute(): int

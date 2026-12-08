@@ -37,7 +37,7 @@ class Pembayaran extends Model
         return $this->belongsTo(Pesanan::class, 'pesanan_id');
     }
 
-    public function verifikator(): BelongsTo
+    public function verifikator(): BelongsTo//Menghubungkan pembayaran dengan admin yang memverifikasi pembayaran (admin)
     {
         return $this->belongsTo(User::class, 'diverifikasi_oleh');
     }
