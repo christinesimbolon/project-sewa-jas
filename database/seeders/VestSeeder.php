@@ -32,7 +32,7 @@ class VestSeeder extends Seeder
                     'kategori_id' => $kategori->id,
                     'nama' => $nama,
                     'deskripsi' => "{$nama} untuk melengkapi jas atau kemeja. Bersih, disetrika rapi, dan siap pakai. Sewa Rp 30.000 per hari. Ukuran XL ke atas tambah Rp 10.000.",
-                    'ukuran' => 'S,M,L,XL,XXL',
+                    'ukuran' => 'S,M,L,XL,XXL,XXXL',
                     'harga_sewa' => 30000,
                     'stok' => 5,
                     'is_aktif' => true,

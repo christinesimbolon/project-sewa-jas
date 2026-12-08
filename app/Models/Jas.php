@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Jas extends Model
 {
     /** Ukuran yang dikenakan tambahan biaya (XL ke atas). */
-    public const UKURAN_TAMBAHAN = ['XL', 'XXL'];
+    public const UKURAN_TAMBAHAN = ['XL', 'XXL', 'XXXL'];
 
     /** Nominal tambahan untuk ukuran XL ke atas, per item per hari. */
     public const TARIF_UKURAN_TAMBAHAN = 10000;
@@ -48,7 +48,7 @@ class Jas extends Model
 
     public function kategori(): BelongsTo
     {
-        return $this->belongsTo(Kategori::class, 'kategori_id');
+        return $this->belongsTo(Kategori::class, 'kategori_id'); //Data jas terhubung ke kategori
     }
 
     public function pesanan(): HasMany

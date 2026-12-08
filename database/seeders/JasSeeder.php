@@ -49,7 +49,7 @@ class JasSeeder extends Seeder
                     'kategori_id' => $kategori->id,
                     'nama' => $data['nama'],
                     'deskripsi' => "{$data['nama']} dengan potongan rapi dan bahan nyaman untuk acara formal. Harga sewa per hari Rp " . number_format($data['harga'], 0, ',', '.') . ". Tersedia ukuran S sampai XXL.",
-                    'ukuran' => 'S,M,L,XL,XXL',
+                    'ukuran' => 'S,M,L,XL,XXL,XXXL',
                     'harga_sewa' => $data['harga'],
                     'stok' => $data['stok'],
                     'is_aktif' => true,

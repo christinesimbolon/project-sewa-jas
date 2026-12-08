@@ -45,7 +45,7 @@
                     <th>Nama Jas</th>
                     <th>Kategori</th>
                     <th>Ukuran</th>
-                    <th>Harga / hari</th>
+                    <th>Harga / 24 Jam</th>
                     <th>Stok</th>
                     <th>Status</th>
                     <th class="th-actions">Aksi</th>

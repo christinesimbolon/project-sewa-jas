@@ -44,8 +44,8 @@
                 </div>
 
                 <h1>{{ $jas->nama }}</h1>
-                <p class="detail-price">Rp {{ number_format($jas->harga_sewa, 0, ',', '.') }} <span>/ hari</span></p>
-                <p class="detail-note">Ukuran <strong>XL &amp; XXL</strong> dikenakan tambahan <strong>Rp 10.000</strong>.</p>
+                <p class="detail-price">Rp {{ number_format($jas->harga_sewa, 0, ',', '.') }} <span>/ 24 Jam</span></p>
+                <p class="detail-note">Ukuran <strong>XL, XXL &amp; XXXL</strong> dikenakan tambahan <strong>Rp 10.000</strong> per hari.</p>
                 <p class="detail-desc">{{ $jas->deskripsi ?: 'Jas berkualitas dengan bahan nyaman dan potongan rapi untuk acara spesialmu.' }}</p>
 
                 <div class="detail-facts">

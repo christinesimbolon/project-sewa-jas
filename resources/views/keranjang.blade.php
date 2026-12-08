@@ -49,7 +49,7 @@
                                 <h3><a href="{{ route('jas.detail', $item->jas) }}">{{ $item->jas->nama }}</a></h3>
                                 <p class="muted">
                                     Ukuran <strong>{{ $item->ukuran }}</strong> &middot;
-                                    Rp {{ number_format($item->jas->hargaUntukUkuran($item->ukuran), 0, ',', '.') }} / hari
+                                    Rp {{ number_format($item->jas->hargaUntukUkuran($item->ukuran), 0, ',', '.') }} / 24 Jam
                                     @if(\App\Models\Jas::tambahanUkuran($item->ukuran) > 0)
                                         <small>(termasuk tambahan ukuran Rp {{ number_format(\App\Models\Jas::tambahanUkuran($item->ukuran), 0, ',', '.') }})</small>
                                     @endif

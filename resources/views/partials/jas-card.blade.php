@@ -36,7 +36,7 @@
         <h3><a href="{{ route('jas.detail', $jas) }}">{{ $jas->nama }}</a></h3>
         <p class="product-price">
             Rp {{ number_format($jas->harga_sewa, 0, ',', '.') }}
-            <span>/ hari</span>
+            <span>/ 24 Jam</span>
         </p>
         <a class="btn btn-outline btn-sm btn-block" href="{{ route('jas.detail', $jas) }}">Lihat Detail</a>
     </div>

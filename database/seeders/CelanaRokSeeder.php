@@ -44,7 +44,7 @@ class CelanaRokSeeder extends Seeder
                 [
                     'kategori_id' => $kategori->id,
                     'deskripsi' => "{$nama} untuk acara formal. Bersih, disetrika rapi, dan siap pakai. Sewa Rp 35.000 per hari, tersedia ukuran S sampai XXL. Ukuran XL ke atas tambah Rp 10.000.",
-                    'ukuran' => 'S,M,L,XL,XXL',
+                    'ukuran' => 'S,M,L,XL,XXL,XXXL',
                     'harga_sewa' => 35000,
                     'stok' => $data['stok'],
                     'gambar' => file_exists(public_path($gambar)) ? $gambar : null,
