@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\LaporanRequest;
+use App\Services\GoogleSheetDashboardOwner;
+use App\Services\GoogleSheetKeuangan;
 use App\Support\EksporData;
 use App\Support\XlsxExporter;
 use Illuminate\Http\RedirectResponse;
@@ -16,7 +18,11 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class EksporController extends Controller
 {
-    public function __construct(private readonly EksporData $eksporData) {}
+    public function __construct(
+        private readonly EksporData $eksporData,
+        private readonly GoogleSheetKeuangan $googleSheet,
+        private readonly GoogleSheetDashboardOwner $googleOwner,
+    ) {}
 
     public function index(): View
     {
@@ -142,5 +148,82 @@ class EksporController extends Controller
             $data['baris'],
             'Laporan Transaksi',
         );
+    }
+
+    public function keuangan(Request $request): BinaryFileResponse
+    {
+        $awal = $request->filled('dari')
+            ? Carbon::parse($request->input('dari'))->startOfDay()
+            : now()->startOfMonth();
+
+        $akhir = $request->filled('sampai')
+            ? Carbon::parse($request->input('sampai'))->endOfDay()
+            : now()->endOfMonth();
+
+        if ($request->filled('bulan') && preg_match('/^\d{4}-\d{2}$/', $request->input('bulan')) === 1) {
+            $bulan = Carbon::createFromFormat('Y-m', $request->input('bulan'))->startOfMonth();
+            $awal = $bulan->copy()->startOfMonth();
+            $akhir = $bulan->copy()->endOfMonth();
+        }
+
+        $data = $this->eksporData->keuangan($awal, $akhir);
+
+        return XlsxExporter::unduhKeuangan(
+            'laporan-keuangan-'.$awal->format('Ymd').'-'.$akhir->format('Ymd'),
+            $data,
+            $awal,
+            $akhir,
+        );
+    }
+
+    public function google(Request $request): RedirectResponse
+    {
+        $awal = $request->filled('dari')
+            ? Carbon::parse($request->input('dari'))->startOfDay()
+            : now()->subMonth()->startOfMonth();
+
+        $akhir = $request->filled('sampai')
+            ? Carbon::parse($request->input('sampai'))->endOfDay()
+            : now()->subMonth()->endOfMonth();
+
+        if ($request->filled('bulan') && preg_match('/^\d{4}-\d{2}$/', $request->input('bulan')) === 1) {
+            $bulan = Carbon::createFromFormat('Y-m', $request->input('bulan'))->startOfMonth();
+            $awal = $bulan->copy()->startOfMonth();
+            $akhir = $bulan->copy()->endOfMonth();
+        }
+
+        try {
+            $data = $this->eksporData->keuangan($awal, $akhir);
+            $this->googleSheet->sinkron($awal, $akhir, $data);
+        } catch (\Throwable $e) {
+            return back()->with('error', 'Gagal sinkron ke Google Sheets: '.$e->getMessage());
+        }
+
+        return back()->with('sukses', 'Laporan berhasil disinkron ke Google Sheets.');
+    }
+
+    public function googleOwner(Request $request): RedirectResponse
+    {
+        $awal = $request->filled('dari')
+            ? Carbon::parse($request->input('dari'))->startOfDay()
+            : now()->subMonth()->startOfMonth();
+
+        $akhir = $request->filled('sampai')
+            ? Carbon::parse($request->input('sampai'))->endOfDay()
+            : now()->subMonth()->endOfMonth();
+
+        if ($request->filled('bulan') && preg_match('/^\d{4}-\d{2}$/', $request->input('bulan')) === 1) {
+            $bulan = Carbon::createFromFormat('Y-m', $request->input('bulan'))->startOfMonth();
+            $awal = $bulan->copy()->startOfMonth();
+            $akhir = $bulan->copy()->endOfMonth();
+        }
+
+        try {
+            $this->googleOwner->sinkron($awal, $akhir);
+        } catch (\Throwable $e) {
+            return back()->with('error', 'Gagal mengisi spreadsheet owner: '.$e->getMessage());
+        }
+
+        return back()->with('sukses', 'Spreadsheet dashboard owner berhasil diperbarui.');
     }
 }

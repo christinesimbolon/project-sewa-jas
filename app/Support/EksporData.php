@@ -7,6 +7,7 @@ use App\Enums\Role;
 use App\Enums\StatusPembayaran;
 use App\Enums\StatusPesanan;
 use App\Models\Pembayaran;
+use App\Models\Pengeluaran;
 use App\Models\Pesanan;
 use App\Models\User;
 use Illuminate\Support\Carbon;
@@ -168,5 +169,52 @@ class EksporData
         ]);
 
         return compact('kolom', 'baris');
+    }
+
+    /**
+     * Data laporan keuangan: transaksi penyewaan + pengeluaran toko.
+     *
+     * @return array{kolom: array<int, string>, baris: iterable<int, array<int, string|int|null>>, kolom_pengeluaran: array<int, string>, baris_pengeluaran: iterable<int, array<int, string|int|null>>}
+     */
+    public function keuangan(Carbon $awal, Carbon $akhir): array
+    {
+        $transaksi = Pesanan::with(['user', 'jas', 'pembayaran'])
+            ->whereBetween('tanggal_mulai', [$awal->toDateString(), $akhir->toDateString()])
+            ->orderBy('tanggal_mulai')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Pesanan $p) => [
+                $p->tanggal_mulai?->format('d/m/Y') ?? '-',
+                $p->tanggal_selesai?->format('d/m/Y') ?? '-',
+                $p->tanggal_dikembalikan?->format('d/m/Y') ?? '-',
+                $p->user->name,
+                $p->user->nomor_hp ?? '-',
+                '-',
+                $p->jas->nama,
+                (int) $p->total_harga,
+                0,
+                strtolower($p->pembayaran?->metode?->label() ?? '-'),
+            ]);
+
+        $pengeluaran = Pengeluaran::whereBetween('tanggal', [$awal->toDateString(), $akhir->toDateString()])
+            ->orderBy('tanggal')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Pengeluaran $p) => [
+                $p->tanggal->format('d/m/Y'),
+                $p->kategori,
+                $p->keterangan ?: '-',
+                (int) $p->jumlah,
+            ]);
+
+        return [
+            'kolom' => [
+                'Tgl Sewa', 'Jatuh Tempo', 'Tgl Dikembalikan', 'Customer', 'WhatsApp',
+                'Kelurahan', 'Produk', 'Harga Sewa (Rp)', 'Denda (Rp)', 'Transaksi',
+            ],
+            'baris' => $transaksi,
+            'kolom_pengeluaran' => ['Tanggal', 'Kategori', 'Keterangan', 'Jumlah (Rp)'],
+            'baris_pengeluaran' => $pengeluaran,
+        ];
     }
 }

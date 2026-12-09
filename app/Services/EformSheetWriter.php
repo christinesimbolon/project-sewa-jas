@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Services;
+
+use App\Enums\StatusPesanan;
+use App\Models\Jas;
+use App\Models\Pesanan;
+use Illuminate\Support\Facades\Http;
+
+class EformSheetWriter
+{
+    /** Kirim data database website ke spreadsheet yang sama dengan e-form. */
+    public function sinkron(): int
+    {
+        if (app()->runningUnitTests()) {
+            return 0;
+        }
+
+        $url = (string) config('sewajas.eform_api_url');
+        if ($url === '') {
+            throw new \RuntimeException('SEWAJAS_EFORM_API belum diisi di .env.');
+        }
+
+        $response = Http::timeout(60)
+            ->withoutVerifying()
+            ->withOptions(['curl' => [CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4]])
+            ->acceptJson()
+            ->asJson()
+            ->post($url, [
+                'action' => 'import',
+                'pin' => (string) config('sewajas.eform_pin', '1234'),
+                'rows' => $this->barisPesanan(),
+                'cfg' => [
+                    'items' => Jas::aktif()->orderBy('nama')->get()
+                        ->map(fn (Jas $j) => ['n' => $j->nama, 'h' => (int) $j->harga_sewa])
+                        ->values()
+                        ->all(),
+                    'jam' => '20:00',
+                    'dendaPct' => 50,
+                ],
+            ]);
+
+        if (! $response->successful()) {
+            throw new \RuntimeException('Web App e-form merespons HTTP '.$response->status());
+        }
+
+        $json = $response->json();
+        if (! is_array($json) || empty($json['ok'])) {
+            throw new \RuntimeException('Gagal import: '.($json['error'] ?? 'respons tidak dikenal'));
+        }
+
+        return (int) ($json['imported'] ?? 0);
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function barisPesanan(): array
+    {
+        return Pesanan::with(['user', 'jas'])
+            ->orderBy('id')
+            ->get()
+            ->map(function (Pesanan $p) {
+                $dibayar = (int) ($p->pembayaran?->status?->value === 'diverifikasi' ? $p->total_harga : 0);
+
+                return [
+                    'id' => 'DB-'.$p->id,
+                    'dibuat' => $p->created_at?->format('Y-m-d H:i') ?? '',
+                    'status' => $p->status === StatusPesanan::Dikirim ? 'disewa' : ($p->status === StatusPesanan::Selesai ? 'kembali' : 'disewa'),
+                    'nama' => $p->user->name,
+                    'hp' => $p->user->nomor_hp ?? '',
+                    'itemsTxt' => $p->jas->nama,
+                    'ukuran' => $p->ukuran,
+                    'ambil' => $p->tanggal_mulai?->format('Y-m-d') ?? '',
+                    'kembali' => $p->tanggal_selesai?->format('Y-m-d') ?? '',
+                    'jam' => '20:00',
+                    'hari' => $p->lama_sewa,
+                    'hargaHari' => (int) $p->jas->harga_sewa,
+                    'total' => (int) $p->total_harga,
+                    'bayar' => $dibayar > 0 ? 'Lunas' : 'DP 50%',
+                    'dibayar' => $dibayar,
+                    'metode' => $p->pembayaran?->metode?->label() ?? 'Cash',
+                    'denda' => 0,
+                    'bayarKembali' => 0,
+                    'metodeKembali' => '',
+                    'fotoKtp' => '',
+                    'fotoAmbil' => '',
+                ];
+            })
+            ->all();
+    }
+}

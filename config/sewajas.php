@@ -9,6 +9,16 @@ return [
     */
     'whatsapp' => env('SEWAJAS_WHATSAPP', '628139786718'),
 
+    'modal_awal' => env('SEWAJAS_MODAL_AWAL', 1500000),
+
+    'google_sheet_id' => env('GOOGLE_SHEET_ID'),
+    'google_credentials' => env('GOOGLE_CREDENTIALS', storage_path('app/private/google-credentials.json')),
+    'google_dashboard_url' => env('GOOGLE_DASHBOARD_URL'),
+
+    'eform_url' => env('SEWAJAS_EFORM_URL', 'https://sewajastanjungpinang.github.io/sewajastanjungpinang/'),
+    'eform_api_url' => env('SEWAJAS_EFORM_API'),
+    'eform_pin' => env('SEWAJAS_EFORM_PIN', '1234'),
+
     'whatsapp_text' => env(
         'SEWAJAS_WHATSAPP_TEXT',
         'Halo Admin Sewa Jas Tanjungpinang, saya mau tanya soal sewa jas.'

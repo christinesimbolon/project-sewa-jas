@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catatan Sewa Jas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for parents: calm, big, impossible to get lost
+   IDEA the shop's rental book: wine cover, sand pages, one card per customer
+   PICTURE the "Hari Ini" list itself: who returns today, deadline, big WhatsApp button
+   COLOUR wine #7F011F, sand #F5EBD0, white cards, black ink, WA green only on WA buttons, red for late
+   TYPE DM Serif Display titles + Manrope 17-18px body
+   LAYOUT top bar + 3 big tabs; one column of cards; form in one calm column */
+:root{color-scheme:light dark;--bg:light-dark(#F5EBD0,#150407);--ink:light-dark(#170306,#F5EBD0);--card:light-dark(#fffdf8,#24080d);--line:light-dark(#e2d3ae,#4a1822);--muted:light-dark(#5d4c45,#c9b79a);--wine:#7F011F;--wine2:light-dark(#7F011F,#e05a7c);--late:light-dark(#b3001b,#ff6b81);--latebg:light-dark(#fff0f0,#3a0a12);--wa:#128C4B;--soft:light-dark(#f8efd9,#2d0b12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+button,input,select{font:inherit}
+.top{background:var(--wine);color:#F5EBD0;padding:14px max(4vw,16px) 0;position:sticky;top:0;z-index:5}
+.bar{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar h1{font-size:clamp(26px,4vw,34px)}
+.bar small{display:block;font:700 13px Manrope,sans-serif;opacity:.85}
+.gear{background:transparent;border:1.5px solid #F5EBD088;color:#F5EBD0;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;cursor:pointer}
+.tabs{max-width:880px;margin:12px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs button{min-height:56px;border:0;border-radius:14px 14px 0 0;background:#ffffff1f;color:#F5EBD0;font-weight:800;font-size:17px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--wine2)}
+.tabs .n{display:inline-block;min-width:24px;padding:0 7px;margin-left:6px;border-radius:99px;background:#F5EBD0;color:var(--wine);font-size:14px;line-height:22px}
+.tabs button[aria-selected=true] .n{background:var(--wine);color:#fff}
+main{max-width:880px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--muted)}
+.warn{background:var(--latebg);border:2px solid var(--late);border-radius:16px;padding:14px 16px;margin-bottom:18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.warn p{font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.head h2{font-size:30px}
+.head span{color:var(--muted);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;margin-bottom:12px}
+.card.late{border:2px solid var(--late);background:var(--latebg)}
+.ph{width:84px;height:84px;border-radius:12px;object-fit:cover;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center}
+.nm{font-weight:800;font-size:20px;line-height:1.2}
+.meta{color:var(--muted);font-size:15px;margin-top:2px}
+.meta b{color:var(--ink)}
+.dl{display:inline-block;margin-top:6px;font-weight:800;font-size:16px;padding:4px 12px;border-radius:99px;background:var(--soft);color:var(--wine2)}
+.card.late .dl{background:var(--late);color:#fff}
+.acts{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+.btn{min-height:56px;border-radius:14px;border:2px solid transparent;font-weight:800;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:0 16px;text-align:center}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ok{background:var(--wine);color:#fff}
+.btn.line{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.full{width:100%}
+.btn.sm{min-height:48px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible,.tabs button:focus-visible,.gear:focus-visible,input:focus-visible,select:focus-visible,.seg button:focus-visible,.qty button:focus-visible{outline:3px solid #e0a43a;outline-offset:2px}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:22px;color:var(--muted);text-align:center}
+form{display:grid;gap:18px}
+label,.lbl{display:grid;gap:6px;font-weight:800;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:14px}
+input,select{font-size:18px;min-height:56px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:100%}
+.pl{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.pl .it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.pl .it:first-child{border-top:0}
+.pl .it.on{background:var(--soft)}
+.pl .it b{display:block;font-size:18px}
+.pl .it span{color:var(--muted);font-size:15px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;font-weight:800;cursor:pointer}
+.qty output{min-width:30px;text-align:center;font-weight:800;font-size:20px}
+.cams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cam{border:2px dashed var(--line);border-radius:18px;padding:14px;background:var(--card);display:grid;gap:10px;justify-items:center;text-align:center;cursor:pointer;position:relative}
+.cam.done{border-style:solid;border-color:var(--wa)}
+.cam img,.cam .ph{width:100%;max-width:220px;height:140px;border-radius:12px}
+.cam img{object-fit:cover}
+.cam input{position:absolute;opacity:0;width:1px;height:1px}
+.cam b{font-size:17px}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:17px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.sum{background:var(--wine);color:#F5EBD0;border-radius:18px;padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sum span{display:block;font-size:14px;opacity:.85}
+.sum b{font:400 clamp(22px,3.6vw,30px) "DM Serif Display",serif;white-space:nowrap}
+.sum .big{grid-column:1/-1;border-top:1px solid #F5EBD055;padding-top:12px}
+.sum .big b{font-size:clamp(30px,5vw,40px)}
+.err{color:var(--late);font-weight:800;min-height:1.4em}
+.count{background:var(--wine);color:#F5EBD0;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.count b{font:400 48px/1 "DM Serif Display",serif}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.row .wa{grid-row:span 3;align-self:center}
+.pill{font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;white-space:nowrap;margin-left:6px;vertical-align:2px}
+.pill.on{background:var(--soft);color:var(--wine2)}
+.pill.done{color:var(--muted);border:1px solid var(--line)}
+.pill.late{background:var(--late);color:#fff}
+.sync{color:var(--late);font-size:14px;font-weight:700}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.open{display:flex}
+.box{background:var(--bg);color:var(--ink);border-radius:20px;padding:22px;width:min(560px,100%);max-height:92vh;overflow:auto;display:grid;gap:14px}
+.box h2{font-size:28px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:16px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:14px;font-weight:800;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+@media(max-width:600px){.two,.cams{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.three label:last-child{grid-column:1/-1}.acts{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:15px}.row{grid-template-columns:minmax(0,1fr)}.row .wa{grid-row:auto}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div><h1>Catatan Sewa</h1><small>SEWA JAS TANJUNGPINANG</small></div>
+    <button class="gear" id="openSet" type="button">Atur harga</button>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="hari" aria-selected="true">Kembali Hari Ini<span class="n" id="nHari">0</span></button>
+    <button role="tab" data-tab="baru" aria-selected="false">+ Sewa Baru</button>
+    <button role="tab" data-tab="cari" aria-selected="false">Cari Penyewa</button>
+  </nav>
+</header>
+
+<main>
+  <section id="v-hari">
+    <div id="syncWarn"></div>
+    <div id="hariList"><p class="note">Memuat data…</p></div>
+  </section>
+
+  <section id="v-baru" hidden>
+    <form id="f" novalidate>
+      <div class="two">
+        <label for="nama">Nama penyewa<input id="nama" autocomplete="off" placeholder="Nama lengkap"></label>
+        <label for="hp">No. WhatsApp<input id="hp" inputmode="tel" autocomplete="off" placeholder="08xx xxxx xxxx"></label>
+      </div>
+      <div class="lbl">Price List <span style="font-weight:500;color:var(--muted);font-size:15px">harga per hari, ketuk + untuk menambah</span>
+        <div class="pl" id="pl"></div>
+      </div>
+      <label for="ukuran">Ukuran<select id="ukuran"><option>S</option><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select></label>
+      <div class="three">
+        <label for="ambil">Tanggal ambil<input id="ambil" type="date"></label>
+        <label for="kembali">Tanggal kembali<input id="kembali" type="date"></label>
+        <label for="jam">Jam maks. kembali<input id="jam" type="time"></label>
+      </div>
+      <div class="cams">
+        <label class="cam" id="camKtp" for="fKtp"><span class="ph" id="pKtp">Belum ada foto</span><b>Foto KTP / SIM (jaminan)</b><input id="fKtp" type="file" accept="image/*" capture="environment"></label>
+        <label class="cam" id="camAmbil" for="fAmbil"><span class="ph" id="pAmbil">Belum ada foto</span><b>Foto pengambilan</b><input id="fAmbil" type="file" accept="image/*" capture="environment"></label>
+      </div>
+      <div class="lbl">Pembayaran<div class="seg" id="segBayar"><button type="button" data-v="DP 50%" aria-pressed="true">DP 50%</button><button type="button" data-v="Lunas" aria-pressed="false">Lunas</button></div></div>
+      <div class="lbl">Metode bayar<div class="seg" id="segMetode"><button type="button" data-v="Cash" aria-pressed="true">Cash</button><button type="button" data-v="QRIS" aria-pressed="false">QRIS</button></div></div>
+      <div class="sum" aria-live="polite">
+        <div><span>Lama sewa</span><b id="sHari">1 hari</b></div>
+        <div><span>Total sewa</span><b id="sTotal">Rp0</b></div>
+        <div class="big"><span id="sBayarL">Bayar sekarang (DP 50%)</span><b id="sBayar">Rp0</b><span id="sSisa" style="margin-top:4px">Sisa dibayar saat kembali: Rp0</span></div>
+      </div>
+      <p class="err" id="err"></p>
+      <button class="btn ok full" id="simpan" type="submit">Simpan</button>
+    </form>
+  </section>
+
+  <section id="v-cari" hidden>
+    <div class="count"><b id="nAktif">0</b><span>orang sedang menyewa jas</span></div>
+    <input id="cari" placeholder="Ketik nama penyewa…" aria-label="Cari nama penyewa" style="margin-bottom:14px">
+    <div id="cariList"></div>
+  </section>
+</main>
+
+<div class="modal" id="mKembali" role="dialog" aria-modal="true" aria-labelledby="mkT">
+  <div class="box">
+    <h2 id="mkT">Jas sudah kembali?</h2>
+    <dl class="kv" id="mkInfo"></dl>
+    <div class="sum"><div><span>Sisa pembayaran</span><b id="mkSisa">Rp0</b></div><div><span>Denda terlambat</span><b id="mkDenda">Rp0</b></div><div class="big"><span>Yang dibayar sekarang</span><b id="mkTotal">Rp0</b></div></div>
+    <div class="lbl" id="mkMetodeWrap">Metode bayar<div class="seg" id="segMk"><button type="button" data-v="Cash" aria-pressed="true">Cash</button><button type="button" data-v="QRIS" aria-pressed="false">QRIS</button></div></div>
+    <p class="err" id="mkErr"></p>
+    <div class="acts"><button class="btn ok" id="mkOk" type="button">Ya, sudah kembali</button><button class="btn line" data-close type="button">Batal</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mSet" role="dialog" aria-modal="true" aria-labelledby="msT">
+  <div class="box">
+    <h2 id="msT">Atur harga</h2>
+    <div id="setItems" style="display:grid;gap:10px"></div>
+    <button class="btn line sm" id="addItem" type="button">+ Tambah item</button>
+    <div class="two">
+      <label for="cJam">Jam maks. kembali<input id="cJam" type="time"></label>
+      <label for="cDenda">Denda per hari telat (% harga per hari)<input id="cDenda" inputmode="numeric"></label>
+    </div>
+    <p class="err" id="setErr"></p>
+    <div class="acts"><button class="btn ok" id="setOk" type="button">Simpan harga</button><button class="btn line" data-close type="button">Tutup</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mPin" role="dialog" aria-modal="true" aria-labelledby="mpT">
+  <div class="box">
+    <h2 id="mpT">Masukkan PIN</h2>
+    <p style="color:var(--muted)">Cukup sekali di HP ini.</p>
+    <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN">
+    <p class="err" id="pinErr"></p>
+    <button class="btn ok full" id="pinOk" type="button">Masuk</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// ===== GANTI dengan URL Web App dari Apps Script (berakhiran /exec) =====
+const API_URL = "https://script.google.com/macros/s/AKfycbyR3CwYHgBfM1TyzL6ETACdwYXcpt_nVcGQ8dvSGRDzgMoIGqkKszZJRWosfPcJyZ9bCg/exec";
+// =======================================================================
+
+const DEF = {items:[{n:"Jas hitam",h:40000},{n:"Celana",h:35000},{n:"Rok",h:35000},{n:"Dasi",h:10000},{n:"Vest",h:30000},{n:"Kemeja",h:30000}],jam:"20:00",dendaPct:50};
+const S = {rows:[], cfg:DEF, tab:"hari", qty:{}, ktp:null, ambilFoto:null, bayar:"DP 50%", metode:"Cash", mkMetode:"Cash", kembaliId:null, loaded:false, pin:"", queue:[]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const rp = n => "Rp" + Math.round(Number(n)||0).toLocaleString("id-ID");
+const num = v => Number(String(v||"").replace(/[^\d]/g,"")) || 0;
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const addDays = (s,n) => { const d = new Date(s+"T00:00"); d.setDate(d.getDate()+n); return iso(d); };
+const diff = (a,b) => Math.round((new Date(b+"T00:00") - new Date(a+"T00:00"))/864e5);
+const today = () => iso(new Date());
+const tglPanjang = s => s ? new Date(s+"T00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"}) : "-";
+const tglPendek = s => s ? new Date(s+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short"}) : "-";
+const jamTxt = j => String(j||"20:00").replace(":",".");
+const waNum = hp => { let d = String(hp||"").replace(/\D/g,""); if(d.startsWith("0")) d = "62"+d.slice(1); else if(d.startsWith("8")) d = "62"+d; return d; };
+const waUrl = (hp, t) => "https://wa.me/" + waNum(hp) + "?text=" + encodeURIComponent(t);
+const driveId = u => (String(u||"").match(/[-\w]{25,}/) || [])[0] || "";
+const imgSrc = r => { if(r.fotoLocal) return r.fotoLocal; const id = driveId(r.fotoAmbil); return id ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w300" : ""; };
+const toast = t => { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove("show"), 2800); };
+const deadline = r => new Date(r.kembali + "T" + (r.jam || "20:00"));
+function telat(r, now){ const ms = (now||new Date()) - deadline(r); return ms > 0 ? Math.ceil(ms/864e5) : 0; }
+function denda(r, now){ return telat(r, now) * Math.round((r.hargaHari||0) * (S.cfg.dendaPct/100)); }
+const itemsTxt = r => r.itemsTxt || (r.items||[]).map(i => `${i.n}${i.q>1?" ×"+i.q:""}`).join(", ");
+const store = { get(k){ try { return localStorage.getItem(k) || ""; } catch(_) { return ""; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(_) {} } };
+
+const pendingRows = () => S.queue.map(q => Object.assign({}, q.p, {id:q.tmp, status:"disewa", pending:true, fotoLocal:q.p.fotoAmbil}));
+const allRows = () => pendingRows().concat(S.rows);
+
+/* ---------- sambungan ke Google Sheets (Apps Script) ---------- */
+async function api(action, data){
+  if(!/^https:\/\/script\.google\.com\//.test(API_URL)) throw {code:"nourl"};
+  let res, j;
+  try { res = await fetch(API_URL, {method:"POST", body:JSON.stringify(Object.assign({action, pin:S.pin}, data||{}))}); }
+  catch(_) { throw {code:"net"}; }
+  try { j = await res.json(); } catch(_) { throw {code:"server"}; }
+  if(!j.ok){ if(j.error === "pin"){ askPin(true); throw {code:"pin"}; } throw {code:"server", msg:j.error}; }
+  return j;
+}
+function errMsg(x){
+  const c = x && x.code;
+  if(c === "nourl") return "Alamat server (API_URL) belum diisi di index.html.";
+  if(c === "net") return "Gagal tersambung. Cek internet lalu coba lagi.";
+  if(c === "pin") return "PIN salah. Masukkan PIN yang benar.";
+  return "Gagal: " + ((x && x.msg) || "server tidak menjawab, coba lagi.");
+}
+let loading = false;
+async function load(silent){
+  if(loading) return; loading = true;
+  try {
+    const j = await api("list");
+    S.rows = (j.rows||[]).sort((a,b) => (b.dibuat||"").localeCompare(a.dibuat||""));
+    S.loaded = true; applyCfg(j.cfg);
+  } catch(x) {
+    if(!S.loaded) $("hariList").innerHTML = `<p class="note">${esc(errMsg(x))}</p>`;
+    else if(!silent) toast(errMsg(x));
+  } finally { loading = false; }
+}
+
+function askPin(wrong){
+  S.pin = ""; store.set("sewaPin","");
+  $("pinErr").textContent = wrong ? "PIN salah, coba lagi." : "";
+  $("pinIn").value = ""; $("mPin").classList.add("open"); setTimeout(()=>$("pinIn").focus(), 50);
+}
+function pinMasuk(){
+  const v = $("pinIn").value.trim(); if(!v){ $("pinErr").textContent = "PIN belum diisi."; return; }
+  S.pin = v; store.set("sewaPin", v); $("mPin").classList.remove("open");
+  $("hariList").innerHTML = `<p class="note">Memuat data…</p>`; load(); kirimAntrian();
+}
+$("pinOk").addEventListener("click", pinMasuk);
+$("pinIn").addEventListener("keydown", e => { if(e.key === "Enter") pinMasuk(); });
+
+/* ---------- tampilan ---------- */
+function cardHari(r, now){
+  const t = telat(r, now), late = t > 0;
+  const src = imgSrc(r);
+  const ph = src ? `<img class="ph" src="${esc(src)}" alt="Foto ${esc(r.nama)}" onerror="this.outerHTML='<span class=&quot;ph&quot;>Tanpa foto</span>'">` : `<span class="ph">Tanpa foto</span>`;
+  const batas = r.kembali === today() ? `Hari ini, maks. jam ${jamTxt(r.jam)}` : `${tglPendek(r.kembali)}, jam ${jamTxt(r.jam)}`;
+  const status = late ? `Terlambat ${t} hari · denda ${rp(denda(r, now))}` : `Batas: ${batas}`;
+  const msg = late
+    ? `Halo Kak ${r.nama}, jas yang disewa (${itemsTxt(r)}) sudah lewat batas pengembalian, ${tglPanjang(r.kembali)} jam ${jamTxt(r.jam)}. Sesuai ketentuan ada denda ${rp(denda(r, now))} (${t} hari × ${S.cfg.dendaPct}% harga sewa per hari). Mohon segera dikembalikan ya. Makasih!`
+    : `Halo Kak ${r.nama}! MinJas mau ngingetin, jas yang disewa (${itemsTxt(r)}) dikembalikan hari ini maksimal jam ${jamTxt(r.jam)} ya. Ditunggu, makasih!`;
+  if(r.pending) return `<article class="card">${ph}<div><p class="nm">${esc(r.nama)}</p><p class="meta">${esc(itemsTxt(r))} · ukuran <b>${esc(r.ukuran)}</b></p><p class="meta">HP ${esc(r.hp)}</p><span class="dl">Sedang dikirim ke spreadsheet…</span></div></article>`;
+  return `<article class="card${late?" late":""}">${ph}<div><p class="nm">${esc(r.nama)}</p><p class="meta">${esc(itemsTxt(r))} · ukuran <b>${esc(r.ukuran)}</b></p><p class="meta">HP ${esc(r.hp)}</p><span class="dl">${esc(late ? status : batas)}</span></div><div class="acts"><a class="btn wa" href="${waUrl(r.hp, msg + "\n\nSewa Jas Tanjungpinang")}" target="_blank" rel="noopener">${late ? "Kirim info denda (WA)" : "Ingatkan via WhatsApp"}</a><button class="btn ok" type="button" data-kembali="${esc(r.id)}">Sudah kembali</button></div></article>`;
+}
+
+function renderHari(){
+  const now = new Date(), t = today();
+  const failed = S.queue.filter(q => q.gagal).length;
+  $("syncWarn").innerHTML = failed && !sending ? `<div class="warn"><p>${failed} data belum terkirim ke spreadsheet.</p><button class="btn ok sm" type="button" id="syncBtn">Kirim ulang</button></div>` : "";
+  const list = allRows().filter(r => r.status !== "kembali" && r.kembali <= t).sort((a,b) => deadline(a) - deadline(b));
+  $("nHari").textContent = list.length;
+  if(!S.loaded) return;
+  const late = list.filter(r => telat(r, now) > 0).length;
+  $("hariList").innerHTML = `<div class="head"><h2>Kembali hari ini</h2><span>${list.length} orang${late ? ` · ${late} terlambat` : ""}</span></div>` +
+    (list.length ? list.map(r => cardHari(r, now)).join("") : `<p class="empty">Tidak ada jas yang harus kembali hari ini.</p>`);
+}
+
+function renderCari(){
+  const rowsAll = allRows();
+  const aktif = rowsAll.filter(r => r.status !== "kembali");
+  $("nAktif").textContent = aktif.length;
+  if(!S.loaded){ $("cariList").innerHTML = `<p class="note">Memuat data…</p>`; return; }
+  const q = $("cari").value.trim().toLowerCase();
+  const list = q ? rowsAll.filter(r => (r.nama||"").toLowerCase().includes(q)) : aktif;
+  if(!list.length){ $("cariList").innerHTML = `<p class="empty">${q ? "Nama tidak ditemukan." : "Belum ada yang sedang menyewa."}</p>`; return; }
+  const now = new Date();
+  $("cariList").innerHTML = list.slice(0,60).map(r => {
+    const st = r.pending ? `<span class="pill on">Sedang dikirim…</span>` : r.status==="kembali" ? `<span class="pill done">Sudah kembali</span>` : telat(r, now) ? `<span class="pill late">Terlambat</span>` : `<span class="pill on">Disewa</span>`;
+    return `<div class="row"><p class="nm">${esc(r.nama)}${st}</p><a class="btn wa sm" href="${waUrl(r.hp, `Halo Kak ${r.nama}! Ini MinJas dari Sewa Jas Tanjungpinang.`)}" target="_blank" rel="noopener">WhatsApp ${esc(r.hp)}</a><p class="meta">${esc(itemsTxt(r))} · ukuran <b>${esc(r.ukuran)}</b></p><p class="meta">Ambil ${esc(tglPendek(r.ambil))} · kembali ${esc(tglPendek(r.kembali))} jam ${esc(jamTxt(r.jam))}</p></div>`;
+  }).join("");
+}
+
+function render(){ renderHari(); renderCari(); }
+
+function setTab(t){
+  S.tab = t;
+  for(const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab===t));
+  for(const v of ["hari","baru","cari"]) $("v-"+v).hidden = v!==t;
+  render(); window.scrollTo(0,0);
+  if(S.loaded && t !== "baru") load(true);
+}
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if(b) setTab(b.dataset.tab); });
+
+/* ---------- form sewa baru ---------- */
+function renderPL(){
+  $("pl").innerHTML = S.cfg.items.map((it,i) => { const q = S.qty[it.n]||0; return `<div class="it${q?" on":""}"><div><b>${esc(it.n)}</b><span>${rp(it.h)} / hari</span></div><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Kurangi ${esc(it.n)}">−</button><output>${q}</output><button type="button" data-q="${i}" data-d="1" aria-label="Tambah ${esc(it.n)}">+</button></div></div>`; }).join("");
+}
+$("pl").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]"); if(!b) return;
+  const it = S.cfg.items[+b.dataset.q]; if(!it) return;
+  S.qty[it.n] = Math.max(0, (S.qty[it.n]||0) + Number(b.dataset.d));
+  renderPL(); hitungForm();
+});
+function seg(id, key){
+  $(id).addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if(!b) return; S[key] = b.dataset.v; for(const x of $(id).querySelectorAll("button")) x.setAttribute("aria-pressed", String(x===b)); if(id==="segBayar") hitungForm(); });
+}
+seg("segBayar","bayar"); seg("segMetode","metode"); seg("segMk","mkMetode");
+function setSeg(id, v){ for(const x of $(id).querySelectorAll("button")) x.setAttribute("aria-pressed", String(x.dataset.v===v)); }
+
+function hitungForm(){
+  const a = $("ambil").value, k = $("kembali").value;
+  const hari = a && k ? Math.max(1, diff(a,k)) : 1;
+  const items = S.cfg.items.filter(it => S.qty[it.n]).map(it => ({n:it.n, h:it.h, q:S.qty[it.n]}));
+  const hargaHari = items.reduce((s,i)=>s + i.h*i.q, 0);
+  const total = hargaHari * hari;
+  const dibayar = S.bayar === "Lunas" ? total : Math.ceil(total/2);
+  $("sHari").textContent = hari + " hari";
+  $("sTotal").textContent = rp(total);
+  $("sBayarL").textContent = S.bayar === "Lunas" ? "Bayar sekarang (lunas)" : "Bayar sekarang (DP 50%)";
+  $("sBayar").textContent = rp(dibayar);
+  $("sSisa").textContent = "Sisa dibayar saat kembali: " + rp(total - dibayar);
+  return {hari, items, hargaHari, total, dibayar};
+}
+["ambil","kembali"].forEach(id => $(id).addEventListener("input", hitungForm));
+$("ambil").addEventListener("change", () => { if($("ambil").value && (!$("kembali").value || $("kembali").value <= $("ambil").value)) $("kembali").value = addDays($("ambil").value, 1); hitungForm(); });
+
+function resetForm(){
+  $("f").reset(); S.qty = {}; S.ktp = null; S.ambilFoto = null; S.bayar = "DP 50%"; S.metode = "Cash";
+  setSeg("segBayar","DP 50%"); setSeg("segMetode","Cash");
+  for(const [p,c] of [["pKtp","camKtp"],["pAmbil","camAmbil"]]){ $(p).outerHTML = `<span class="ph" id="${p}">Belum ada foto</span>`; $(c).classList.remove("done"); }
+  $("ambil").value = today(); $("kembali").value = addDays(today(), 1); $("jam").value = S.cfg.jam;
+  $("err").textContent = ""; renderPL(); hitungForm();
+}
+
+function shrink(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const m = 1000, sc = Math.min(1, m/Math.max(img.width,img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc); c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(new Error("foto")), "image/jpeg", .72); };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("foto")); };
+    img.src = u;
+  });
+}
+const toDataUrl = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(blob); });
+function camera(inputId, prevId, camId, key){
+  $(inputId).addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0]; if(!f) return;
+    try { S[key] = await shrink(f); } catch(_) { S[key] = f; }
+    $(prevId).outerHTML = `<img id="${prevId}" src="${URL.createObjectURL(S[key])}" alt="Foto">`;
+    $(camId).classList.add("done");
+  });
+}
+camera("fKtp","pKtp","camKtp","ktp"); camera("fAmbil","pAmbil","camAmbil","ambilFoto");
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("err"), btn = $("simpan");
+  const nama = $("nama").value.trim(), hp = $("hp").value.trim(), a = $("ambil").value, k = $("kembali").value, jam = $("jam").value || S.cfg.jam;
+  const h = hitungForm();
+  const fail = m => { err.textContent = m; };
+  if(!nama) return fail("Nama penyewa belum diisi.");
+  if(waNum(hp).length < 10) return fail("No. WhatsApp belum benar.");
+  if(!h.items.length) return fail("Pilih minimal satu item dari Price List.");
+  if(!a || !k || k <= a) return fail("Tanggal kembali harus setelah tanggal ambil.");
+  if(!S.ktp) return fail("Foto KTP/SIM belum diambil.");
+  if(!S.ambilFoto) return fail("Foto pengambilan belum diambil.");
+  err.textContent = ""; btn.disabled = true; btn.textContent = "Menyimpan…";
+  try {
+    const [fk, fa] = await Promise.all([toDataUrl(S.ktp), toDataUrl(S.ambilFoto)]);
+    const tmp = "T" + Date.now() + Math.floor(Math.random()*1000);
+    S.queue.push({tmp, p:{reqId:tmp, nama, hp, itemsTxt:itemsTxt({items:h.items}), ukuran:$("ukuran").value, ambil:a, kembali:k, jam, hari:h.hari, hargaHari:h.hargaHari, total:h.total, bayar:S.bayar, dibayar:h.dibayar, metode:S.metode, fotoKtp:fk, fotoAmbil:fa, dibuat:new Date().toISOString()}});
+    saveQueue();
+    toast("Tersimpan! Sedang dikirim ke spreadsheet…"); resetForm(); setTab("hari"); kirimAntrian();
+  } catch(_) { fail("Foto tidak terbaca. Coba ambil foto lagi."); }
+  finally { btn.disabled = false; btn.textContent = "Simpan"; }
+});
+
+/* ---------- antrian kirim (supaya tidak perlu menunggu) ---------- */
+let sending = false;
+function saveQueue(){ try { localStorage.setItem("sewaAntrian", JSON.stringify(S.queue)); } catch(_) {} }
+function loadQueue(){ try { S.queue = JSON.parse(localStorage.getItem("sewaAntrian") || "[]") || []; } catch(_) { S.queue = []; } }
+async function kirimAntrian(){
+  if(sending || !S.queue.length || !S.pin) return;
+  sending = true; render();
+  let sukses = 0, gagal = null;
+  while(S.queue.length){
+    const q = S.queue[0];
+    try { await api("add", q.p); S.queue.shift(); saveQueue(); sukses++; }
+    catch(x) { gagal = x; for(const it of S.queue) it.gagal = true; saveQueue(); break; }
+  }
+  sending = false;
+  if(sukses) toast(sukses > 1 ? `${sukses} data masuk spreadsheet ✓` : "Masuk spreadsheet ✓");
+  if(gagal) toast("Belum terkirim. " + errMsg(gagal));
+  await load(true); render();
+}
+
+/* ---------- jas kembali ---------- */
+function openKembali(id){
+  const r = S.rows.find(x=>x.id===id); if(!r) return;
+  S.kembaliId = id; S.mkMetode = "Cash"; setSeg("segMk","Cash");
+  const t = telat(r), d = denda(r), sisa = Math.max(0,(r.total||0)-(r.dibayar||0));
+  $("mkInfo").innerHTML = [["Nama",r.nama],["Item",itemsTxt(r)+" · "+r.ukuran],["Batas kembali",`${tglPanjang(r.kembali)}, jam ${jamTxt(r.jam)}`],["Status",t ? `Terlambat ${t} hari` : "Tepat waktu"]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  $("mkSisa").textContent = rp(sisa); $("mkDenda").textContent = rp(d); $("mkTotal").textContent = rp(sisa + d);
+  $("mkMetodeWrap").hidden = sisa + d === 0; $("mkErr").textContent = "";
+  $("mKembali").classList.add("open");
+}
+$("mkOk").addEventListener("click", async () => {
+  const r = S.rows.find(x=>x.id===S.kembaliId), b = $("mkOk"); if(!r) return;
+  const now = new Date(), t = telat(r, now), d = denda(r, now), sisa = Math.max(0,(r.total||0)-(r.dibayar||0));
+  b.disabled = true; b.textContent = "Menyimpan…";
+  try {
+    await api("kembali", {id:r.id, nama:r.nama, batas:r.kembali+" "+r.jam, telat:t, denda:d, bayarKembali:sisa+d, metodeKembali:sisa+d ? S.mkMetode : ""});
+    r.status = "kembali"; $("mKembali").classList.remove("open"); toast("Tercatat sudah kembali"); render(); load(true);
+  } catch(x) { $("mkErr").textContent = errMsg(x); }
+  finally { b.disabled = false; b.textContent = "Ya, sudah kembali"; }
+});
+
+const closeModals = () => { for(const m of document.querySelectorAll(".modal:not(#mPin)")) m.classList.remove("open"); };
+document.addEventListener("click", e => {
+  const k = e.target.closest("[data-kembali]"); if(k){ openKembali(k.dataset.kembali); return; }
+  if(e.target.id === "syncBtn"){ e.target.disabled = true; e.target.textContent = "Mengirim…"; kirimAntrian(); return; }
+  if(e.target.closest("[data-close]") || (e.target.classList.contains("modal") && e.target.id !== "mPin")) closeModals();
+});
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeModals(); });
+$("cari").addEventListener("input", renderCari);
+
+/* ---------- atur harga ---------- */
+let setRows = [];
+function drawSet(){ $("setItems").innerHTML = setRows.map((p,i)=>`<div class="two"><label for="sn${i}">Item<input id="sn${i}" value="${esc(p.n)}"></label><label for="sh${i}">Harga per hari (Rp)<input id="sh${i}" inputmode="numeric" value="${p.h ? p.h.toLocaleString("id-ID") : ""}"></label></div>`).join(""); }
+function readSet(){ setRows = setRows.map((_,i)=>({n:$("sn"+i).value.trim(), h:num($("sh"+i).value)})); }
+$("openSet").addEventListener("click", () => { setRows = S.cfg.items.map(x=>({...x})); drawSet(); $("cJam").value = S.cfg.jam; $("cDenda").value = S.cfg.dendaPct; $("setErr").textContent = ""; $("mSet").classList.add("open"); });
+$("addItem").addEventListener("click", () => { readSet(); setRows.push({n:"",h:0}); drawSet(); $("sn"+(setRows.length-1)).focus(); });
+$("setOk").addEventListener("click", async () => {
+  readSet();
+  const items = setRows.filter(p=>p.n && p.h);
+  if(!items.length){ $("setErr").textContent = "Minimal satu item dengan harga."; return; }
+  const cfg = {items, jam:$("cJam").value || "20:00", dendaPct:Math.min(100, num($("cDenda").value) || 50)};
+  const b = $("setOk"); b.disabled = true;
+  try { await api("saveCfg", {cfg}); applyCfg(cfg); $("mSet").classList.remove("open"); toast("Harga disimpan"); }
+  catch(x) { $("setErr").textContent = errMsg(x); }
+  finally { b.disabled = false; }
+});
+
+function applyCfg(c){
+  if(!c || !Array.isArray(c.items) || !c.items.length) c = DEF;
+  S.cfg = {items:c.items.map(p=>({n:String(p.n||""), h:Number(p.h)||0})), jam:String(c.jam||"20:00"), dendaPct:Number(c.dendaPct)||50};
+  if(!$("nama").value) $("jam").value = S.cfg.jam;
+  renderPL(); hitungForm(); render();
+}
+
+/* ---------- mulai ---------- */
+applyCfg(DEF); resetForm();
+setInterval(() => { if(S.loaded && S.tab !== "baru" && !document.querySelector(".modal.open")){ if(S.queue.length) kirimAntrian(); else load(true); } }, 60000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden && S.loaded) load(true); });
+loadQueue();
+S.pin = store.get("sewaPin");
+if(!/^https:\/\/script\.google\.com\//.test(API_URL)) $("hariList").innerHTML = `<p class="note">${esc(errMsg({code:"nourl"}))}</p>`;
+else if(!S.pin) askPin(false);
+else { load(); kirimAntrian(); }
+}
+</script>
+</body>
+</html>

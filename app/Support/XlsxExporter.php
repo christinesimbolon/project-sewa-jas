@@ -11,6 +11,7 @@ use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Worksheet\PageSetup;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Illuminate\Support\Carbon;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class XlsxExporter
@@ -230,6 +231,136 @@ class XlsxExporter
 
         $spreadsheet->disconnectWorksheets();
         unset($spreadsheet);
+    }
+
+    /**
+     * Unduh laporan keuangan dengan sheet Ringkasan, Transaksi, dan Pengeluaran.
+     * Pendapatan, pengeluaran, dan laba memakai rumus Excel otomatis.
+     *
+     * @param  array{kolom: array<int, string>, baris: iterable<int, array<int, string|int|null>>, kolom_pengeluaran: array<int, string>, baris_pengeluaran: iterable<int, array<int, string|int|null>>}  $data
+     */
+    public static function unduhKeuangan(string $namaFile, array $data, Carbon $awal, Carbon $akhir): BinaryFileResponse
+    {
+        $path = self::pathSementara($namaFile);
+        $spreadsheet = new Spreadsheet;
+
+        $ringkasan = $spreadsheet->getActiveSheet();
+        $ringkasan->setTitle('Ringkasan');
+        $transaksi = $spreadsheet->createSheet();
+        $transaksi->setTitle('Transaksi');
+        $pengeluaran = $spreadsheet->createSheet();
+        $pengeluaran->setTitle('Pengeluaran');
+
+        self::tulisSheet($transaksi, $data['kolom'], $data['baris'], [7, 8], 8);
+        self::tulisSheet($pengeluaran, $data['kolom_pengeluaran'], $data['baris_pengeluaran'], [3], 8);
+
+        $barisTransaksi = max(2, count($data['baris']) + 1);
+        $barisPengeluaran = max(2, count($data['baris_pengeluaran']) + 1);
+
+        $ringkasan->setCellValue('A1', 'Laporan Keuangan Sewa Jas Tanjungpinang');
+        $ringkasan->mergeCells('A1:B1');
+        $ringkasan->getStyle('A1')->getFont()->setBold(true)->setSize(14);
+        $ringkasan->setCellValue('A2', 'Periode');
+        $ringkasan->setCellValue('B2', $awal->format('d/m/Y').' s/d '.$akhir->format('d/m/Y'));
+        $ringkasan->setCellValue('A4', 'Pendapatan');
+        $ringkasan->setCellValue('B4', '=SUM(Transaksi!H2:H'.$barisTransaksi.')+SUM(Transaksi!I2:I'.$barisTransaksi.')');
+        $ringkasan->setCellValue('A5', 'Pengeluaran');
+        $ringkasan->setCellValue('B5', '=SUM(Pengeluaran!D2:D'.$barisPengeluaran.')');
+        $ringkasan->setCellValue('A6', 'Laba');
+        $ringkasan->setCellValue('B6', '=B4-B5');
+
+        $ringkasan->getStyle('A4:A6')->getFont()->setBold(true);
+        $ringkasan->getStyle('B4:B6')->getNumberFormat()->setFormatCode(self::FORMAT_UANG);
+        $ringkasan->getStyle('A6:B6')->getFill()
+            ->setFillType(Fill::FILL_SOLID)
+            ->getStartColor()->setRGB('8B1538');
+        $ringkasan->getStyle('A6:B6')->getFont()->getColor()->setRGB('FFFFFF');
+        $ringkasan->getColumnDimension('A')->setWidth(24);
+        $ringkasan->getColumnDimension('B')->setWidth(28);
+
+        $spreadsheet->setActiveSheetIndex(0);
+        $spreadsheet->getProperties()
+            ->setCreator('Sewajas.tanjungpinang')
+            ->setTitle('Laporan Keuangan')
+            ->setDescription('Laporan keuangan otomatis Sewa Jas Tanjungpinang.');
+
+        (new Xlsx($spreadsheet))->save($path);
+        $spreadsheet->disconnectWorksheets();
+        unset($spreadsheet);
+
+        return response()
+            ->download($path, $namaFile.'.xlsx', [
+                'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            ])
+            ->deleteFileAfterSend(true);
+    }
+
+    /**
+     * Tulis satu worksheet dengan header merah, filter, dan format uang.
+     *
+     * @param  array<int, string>  $kolom
+     * @param  iterable<int, array<int, string|int|null>>  $baris
+     * @param  array<int, int>  $kolomUang
+     */
+    private static function tulisSheet($sheet, array $kolom, iterable $baris, array $kolomUang, int $lebarMaks): void
+    {
+        $jumlahKolom = count($kolom);
+        $terakhir = Coordinate::stringFromColumnIndex($jumlahKolom);
+        $nomor = 1;
+
+        foreach ($kolom as $index => $judul) {
+            $sheet->setCellValueExplicit(
+                Coordinate::stringFromColumnIndex($index + 1).'1',
+                $judul,
+                DataType::TYPE_STRING,
+            );
+        }
+
+        foreach ($baris as $row) {
+            $nomor++;
+            $index = 0;
+            foreach ($row as $nilai) {
+                $sel = Coordinate::stringFromColumnIndex($index + 1).$nomor;
+                if (is_int($nilai) || is_float($nilai)) {
+                    $sheet->setCellValue($sel, $nilai);
+                } else {
+                    $sheet->setCellValueExplicit($sel, (string) ($nilai ?? ''), DataType::TYPE_STRING);
+                }
+                $index++;
+            }
+        }
+
+        $sheet->getStyle('A1:'.$terakhir.'1')->applyFromArray([
+            'font' => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']],
+            'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['rgb' => '8B1538']],
+            'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER, 'vertical' => Alignment::VERTICAL_CENTER, 'wrapText' => true],
+            'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN, 'color' => ['rgb' => self::WARNA_BORDER]]],
+        ]);
+        $sheet->getRowDimension(1)->setRowHeight(30);
+
+        if ($nomor >= 2) {
+            $sheet->getStyle('A2:'.$terakhir.$nomor)->applyFromArray([
+                'font' => ['size' => 10],
+                'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN, 'color' => ['rgb' => self::WARNA_BORDER]]],
+            ]);
+            foreach ($kolomUang as $index) {
+                $huruf = Coordinate::stringFromColumnIndex($index + 1);
+                $sheet->getStyle($huruf.'2:'.$huruf.$nomor)->getNumberFormat()->setFormatCode(self::FORMAT_UANG);
+            }
+        }
+
+        foreach ($kolom as $index => $judul) {
+            $huruf = Coordinate::stringFromColumnIndex($index + 1);
+            $sheet->getColumnDimension($huruf)->setWidth(min($lebarMaks, max(12, mb_strlen($judul) + 4)));
+        }
+
+        $sheet->setAutoFilter('A1:'.$terakhir.max(1, $nomor));
+        $sheet->freezePane('A2');
+        $sheet->getPageSetup()
+            ->setOrientation(PageSetup::ORIENTATION_LANDSCAPE)
+            ->setPaperSize(PageSetup::PAPERSIZE_A4)
+            ->setFitToWidth(1)
+            ->setFitToHeight(0);
     }
 
     private const FORMAT_UANG = '"Rp" #,##0';
