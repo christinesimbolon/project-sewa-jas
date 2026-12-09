@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
             BrossSeeder::class,
             CelanaRokSeeder::class,
             BersihkanKatalogLamaSeeder::class,
+            PengeluaranSeeder::class,
         ]);
 
         // Testimoni manual dari ulasan Google Maps

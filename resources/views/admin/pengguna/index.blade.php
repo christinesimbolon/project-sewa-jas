@@ -8,7 +8,7 @@
     <form class="toolbar-filters" method="GET" action="{{ route('admin.pengguna.index') }}">
         <div class="field">
             <label class="sr-only" for="q">Cari pengguna</label>
-            <input id="q" type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama, email, atau nomor HP...">
+            <input id="q" type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama / no WA...">
         </div>
         <button class="btn btn-outline btn-sm" type="submit">Cari</button>
         @if(request('q'))
@@ -24,11 +24,11 @@
         <table class="data-table">
             <thead>
                 <tr>
-                    <th>Nama</th>
-                    <th>Email</th>
-                    <th>Nomor HP</th>
-                    <th>Jumlah Pesanan</th>
-                    <th>Terdaftar</th>
+                    <th>Customer</th>
+                    <th>WhatsApp</th>
+                    <th>Jumlah sewa</th>
+                    <th>Total belanja</th>
+                    <th>Terakhir sewa</th>
                     <th class="th-actions">Aksi</th>
                 </tr>
             </thead>
@@ -41,10 +41,10 @@
                                 <strong>{{ $user->name }}</strong>
                             </div>
                         </td>
-                        <td>{{ $user->email }}</td>
                         <td>{{ $user->nomor_hp ?? '-' }}</td>
-                        <td><span class="badge badge-info">{{ $user->pesanan_count }} pesanan</span></td>
-                        <td>{{ $user->created_at->format('d/m/Y') }}</td>
+                        <td><span class="badge badge-info">{{ $user->pesanan_count }}x</span></td>
+                        <td>Rp {{ number_format((int) ($user->pesanan_sum_total_harga ?? 0), 0, ',', '.') }}</td>
+                        <td>{{ $user->pesanan_max_tanggal_pesan ? \Illuminate\Support\Carbon::parse($user->pesanan_max_tanggal_pesan)->format('d/m/Y') : '-' }}</td>
                         <td><a class="btn btn-outline btn-xs" href="{{ route('admin.pengguna.show', $user) }}">Lihat Detail</a></td>
                     </tr>
                 @empty

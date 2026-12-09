@@ -16,6 +16,8 @@ class PenggunaController extends Controller
     {
         $users = User::where('role', Role::Customer)
             ->withCount('pesanan')
+            ->withSum('pesanan', 'total_harga')
+            ->withMax('pesanan', 'tanggal_pesan')
             ->when($request->filled('q'), function ($q) use ($request) {
                 $cari = $request->string('q')->trim()->toString();
                 $q->where(fn ($w) => $w->where('name', 'like', "%{$cari}%")

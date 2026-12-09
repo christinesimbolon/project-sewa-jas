@@ -1,138 +1,169 @@
 @extends('layouts.admin')
 
 @section('judul', 'Dashboard')
-@section('subjudul', 'Ringkasan operasional Sewajas.tanjungpinang hari ini.')
+@section('subjudul', 'Ringkasan operasional Sewa Jas Tanjungpinang.')
 
 @section('isi')
 @php
-    $nilaiMaks = max(1, (int) $pendapatanBulanan->max());
+    $rupiah = fn ($n) => 'Rp '.number_format((int) $n, 0, ',', '.');
 @endphp
 
-<div class="stat-grid">
-    <article class="stat-card">
-        <span class="stat-icon">&#128203;</span>
-        <div>
-            <span class="stat-label">Total pesanan</span>
-            <strong class="stat-value">{{ number_format($totalPesanan, 0, ',', '.') }}</strong>
-            <small>{{ $pesananBulanIni }} pesanan bulan ini</small>
-        </div>
+<header class="finance-head">
+    <div class="finance-head-title">
+        <h1>Sewa Jas Tanjungpinang</h1>
+        <p>Diperbarui {{ now()->format('d/m/Y H:i') }}</p>
+    </div>
+    <form class="finance-filter" method="GET" action="{{ route('admin.dashboard') }}">
+        <select name="bulan" aria-label="Pilih bulan">
+            <option value="{{ now()->subMonth()->format('Y-m') }}" @selected(request('bulan', now()->subMonth()->format('Y-m')) === now()->subMonth()->format('Y-m'))>Bulan lalu</option>
+            <option value="{{ now()->format('Y-m') }}" @selected(request('bulan') === now()->format('Y-m'))>Bulan ini</option>
+            @foreach($bulanOptions as $nilai => $label)
+                <option value="{{ $nilai }}" @selected(request('bulan') === $nilai)>{{ $label }}</option>
+            @endforeach
+        </select>
+        <label>Dari <input type="date" name="dari" value="{{ request('dari', $awal->toDateString()) }}"></label>
+        <label>Sampai <input type="date" name="sampai" value="{{ request('sampai', $akhir->toDateString()) }}"></label>
+        <button class="btn btn-primary btn-sm" type="submit">Mutakhirkan data</button>
+    </form>
+</header>
+
+<div class="finance-cards">
+    <article class="finance-card">
+        <span>Pendapatan</span>
+        <strong>{{ $rupiah($pendapatan) }}</strong>
     </article>
-    <article class="stat-card stat-card-gold">
-        <span class="stat-icon">&#128176;</span>
-        <div>
-            <span class="stat-label">Total pendapatan</span>
-            <strong class="stat-value stat-value-sm">Rp {{ number_format($totalPendapatan, 0, ',', '.') }}</strong>
-            <small>Dari pembayaran terverifikasi</small>
-        </div>
+    <article class="finance-card">
+        <span>Pengeluaran</span>
+        <strong>{{ $rupiah($pengeluaran) }}</strong>
     </article>
-    <article class="stat-card">
-        <span class="stat-icon">&#128101;</span>
-        <div>
-            <span class="stat-label">Pengguna terdaftar</span>
-            <strong class="stat-value">{{ number_format($totalPengguna, 0, ',', '.') }}</strong>
-            <small>Akun customer aktif</small>
-        </div>
+    <article class="finance-card finance-card-laba">
+        <span>Laba</span>
+        <strong>{{ $rupiah($pendapatan - $pengeluaran) }}</strong>
     </article>
-    <a class="stat-card stat-card-alert" href="{{ route('admin.verifikasi.index') }}">
-        <span class="stat-icon">&#9201;</span>
-        <div>
-            <span class="stat-label">Menunggu verifikasi</span>
-            <strong class="stat-value">{{ number_format($menungguVerifikasi, 0, ',', '.') }}</strong>
-            <small>Klik untuk memproses &rarr;</small>
-        </div>
-    </a>
+    <article class="finance-card">
+        <span>Belum dikembalikan</span>
+        <strong>{{ $belumDikembalikan->count() }} orang</strong>
+    </article>
 </div>
 
-<div class="admin-grid-2">
-    <section class="panel">
-        <div class="panel-head">
-            <div>
-                <h2>Pendapatan 6 Bulan Terakhir</h2>
-                <p class="muted">Berdasarkan pesanan dengan pembayaran terverifikasi.</p>
-            </div>
+<div class="finance-grid">
+    <section class="finance-panel">
+        <h2>Pertumbuhan bisnis</h2>
+        <div class="finance-rows">
+            <div class="finance-row"><span>Modal awal (20 juli)</span><strong>{{ $rupiah($modalAwal) }}</strong></div>
+            <div class="finance-row finance-row-grow"><span>Pemasukan</span><strong>{{ $rupiah($pemasukan) }}</strong></div>
+            <div class="finance-row finance-row-grow"><span>Pengeluaran inventory &amp; aset</span><strong>{{ $rupiah($pengeluaranAset) }}</strong></div>
+            <div class="finance-row finance-row-total"><span>Total aset ini</span><strong>{{ $rupiah($modalAwal + $pemasukan - $pengeluaranAset) }}</strong></div>
         </div>
-        <div class="bar-chart" role="img" aria-label="Grafik pendapatan bulanan">
+    </section>
+
+    <section class="finance-panel">
+        <h2>Pendapatan &amp; pengeluaran (6 bulan terakhir)</h2>
+        <div class="finance-chart">
             @foreach($labelBulanan as $key => $label)
                 @php
-                    $nilai = (int) ($pendapatanBulanan[$key] ?? 0);
-                    $tinggi = $nilai > 0 ? max(8, round(($nilai / $nilaiMaks) * 100)) : 2;
+                    $masuk = (int) ($pendapatanBulanan[$key] ?? 0);
+                    $keluar = (int) ($pengeluaranBulanan[$key] ?? 0);
+                    $maks = max($masuk, $keluar, 1);
                 @endphp
-                <div class="bar-item">
-                    <span class="bar-value">{{ $nilai > 0 ? 'Rp ' . number_format($nilai / 1000, 0, ',', '.') . 'k' : '-' }}</span>
-                    <div class="bar-track">
-                        <div class="bar-fill" style="height: {{ $tinggi }}%"></div>
+                <div class="finance-chart-col">
+                    <div class="finance-chart-bars">
+                        <div class="finance-chart-bar finance-chart-bar-in" style="height: {{ max(4, round($masuk / $maks * 100)) }}%" title="Pendapatan {{ $rupiah($masuk) }}"></div>
+                        <div class="finance-chart-bar finance-chart-bar-out" style="height: {{ max(4, round($keluar / $maks * 100)) }}%" title="Pengeluaran {{ $rupiah($keluar) }}"></div>
                     </div>
-                    <span class="bar-label">{{ $label }}</span>
+                    <span>{{ $label }}</span>
                 </div>
             @endforeach
         </div>
+        <div class="finance-legend">
+            <span><i class="legend-in"></i> Pendapatan</span>
+            <span><i class="legend-out"></i> Pengeluaran</span>
+        </div>
     </section>
 
-    <section class="panel">
-        <div class="panel-head">
-            <div>
-                <h2>Stok Perlu Perhatian</h2>
-                <p class="muted">Jas dengan stok 2 unit atau kurang.</p>
+    <section class="finance-panel">
+        <h2>Best seller</h2>
+        @forelse($bestSeller as $item)
+            <div class="finance-seller">
+                <span>{{ $item->nama }}</span>
+                <div class="finance-seller-track">
+                    <div style="width: {{ max(8, round($item->pesanan_count / max(1, $bestSeller->max('pesanan_count')) * 100)) }}%"></div>
+                </div>
+                <strong>{{ $item->pesanan_count }}x</strong>
             </div>
-            <a class="text-link" href="{{ route('admin.jas.index') }}">Kelola &rarr;</a>
-        </div>
-
-        @if($stokRendah->count())
-            <ul class="low-stock-list">
-                @foreach($stokRendah as $item)
-                    <li>
-                        <div>
-                            <strong>{{ $item->nama }}</strong>
-                            <small>{{ $item->kategori->nama }}</small>
-                        </div>
-                        <span class="badge {{ $item->stok < 1 ? 'badge-danger' : 'badge-warning' }}">{{ $item->stok }} unit</span>
-                    </li>
-                @endforeach
-            </ul>
-        @else
-            <div class="empty-inline">Semua stok jas dalam kondisi aman.</div>
-        @endif
-
-        <div class="quick-actions">
-            <a class="btn btn-primary btn-sm" href="{{ route('admin.jas.create') }}">Tambah Jas</a>
-            <a class="btn btn-outline btn-sm" href="{{ route('admin.laporan') }}">Cetak Laporan</a>
-        </div>
+        @empty
+            <p class="muted">Belum ada pesanan.</p>
+        @endforelse
     </section>
 </div>
 
-<section class="panel">
-    <div class="panel-head">
-        <div>
-            <h2>Pesanan Terbaru</h2>
-            <p class="muted">8 pesanan terakhir yang masuk.</p>
-        </div>
-        <a class="text-link" href="{{ route('admin.pesanan.index') }}">Lihat semua &rarr;</a>
-    </div>
-
+<section class="finance-panel">
+    <h2>Belum mengembalikan</h2>
     <div class="table-wrap">
         <table class="data-table">
             <thead>
                 <tr>
-                    <th>Kode</th>
-                    <th>Pelanggan</th>
-                    <th>Jas</th>
-                    <th>Jadwal</th>
-                    <th>Total</th>
-                    <th>Status</th>
+                    <th>Customer</th>
+                    <th>Produk</th>
+                    <th>Jatuh tempo</th>
+                    <th>Telat</th>
+                    <th>Reminder</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse($pesananTerbaru as $item)
+                @forelse($belumDikembalikan as $item)
                     <tr>
-                        <td><a class="table-link" href="{{ route('admin.pesanan.show', $item) }}">{{ $item->kode_pesanan }}</a></td>
-                        <td>{{ $item->user->name }}</td>
+                        <td><strong>{{ $item->user->name }}</strong></td>
                         <td>{{ $item->jas->nama }}</td>
-                        <td>{{ $item->tanggal_mulai->format('d/m') }} – {{ $item->tanggal_selesai->format('d/m/Y') }}</td>
-                        <td>Rp {{ number_format($item->total_harga, 0, ',', '.') }}</td>
-                        <td><span class="badge badge-{{ $item->badge_tampil }}">{{ $item->status_tampil }}</span></td>
+                        <td>{{ $item->tanggal_selesai->format('d/m/Y') }}</td>
+                        <td><strong class="text-danger">{{ $item->telat }} hari</strong></td>
+                        <td><a class="btn btn-primary btn-xs" href="{{ $item->wa_url }}" target="_blank" rel="noopener">Kirim WA</a></td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="table-empty">Belum ada pesanan.</td></tr>
+                    <tr><td colspan="5" class="table-empty">Semua jas sudah dikembalikan.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="finance-panel">
+    <div class="panel-head">
+        <div><h2>Stok produk</h2></div>
+        <div class="finance-actions">
+            @if(config('sewajas.google_dashboard_url'))
+                <a class="btn btn-outline btn-sm" href="{{ config('sewajas.google_dashboard_url') }}" target="_blank" rel="noopener">Buka Dashboard Sheet</a>
+            @endif
+            <a class="btn btn-outline btn-sm" href="{{ route('admin.ekspor.keuangan', array_filter(request()->only('bulan', 'dari', 'sampai'))) }}">Ekspor Excel</a>
+            <form method="POST" action="{{ route('admin.ekspor.google-owner') }}" style="display:inline">
+                @csrf
+                <input type="hidden" name="bulan" value="{{ request('bulan', now()->subMonth()->format('Y-m')) }}">
+                <input type="hidden" name="dari" value="{{ request('dari', $awal->toDateString()) }}">
+                <input type="hidden" name="sampai" value="{{ request('sampai', $akhir->toDateString()) }}">
+                <button class="btn btn-primary btn-sm" type="submit">Sinkron ke Sheet</button>
+            </form>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Produk</th>
+                    <th>Stok</th>
+                    <th>Sedang disewa</th>
+                    <th>Stok tersedia</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($stokProduk as $item)
+                    <tr>
+                        <td><strong>{{ $item['nama'] }}</strong></td>
+                        <td>{{ $item['stok'] }}</td>
+                        <td>{{ $item['disewa'] }}</td>
+                        <td>{{ max(0, $item['stok'] - $item['disewa']) }}</td>
+                    </tr>
+                @empty
+                    <tr><td colspan="4" class="table-empty">Belum ada stok.</td></tr>
                 @endforelse
             </tbody>
         </table>

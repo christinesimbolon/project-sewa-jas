@@ -86,7 +86,10 @@ Route::middleware(['auth', 'customer'])->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
-    Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/', [Admin\SheetDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/database', [Admin\DashboardController::class, 'index'])->name('dashboard.database');
+    Route::get('/sheet-dashboard', [Admin\SheetDashboardController::class, 'index'])->name('sheet-dashboard');
+    Route::post('/sheet-dashboard/sinkron', [Admin\SheetDashboardController::class, 'sinkron'])->name('sheet-dashboard.sinkron');
 
     Route::resource('jas', Admin\JasController::class)
         ->except('show')
@@ -116,6 +119,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::post('/testimoni', [Admin\TestimoniController::class, 'store'])->name('testimoni.store');
     Route::delete('/testimoni/{testimoni}', [Admin\TestimoniController::class, 'destroy'])->name('testimoni.destroy');
 
+    // Pengeluaran
+    Route::get('/pengeluaran', [Admin\PengeluaranController::class, 'index'])->name('pengeluaran.index');
+    Route::post('/pengeluaran', [Admin\PengeluaranController::class, 'store'])->name('pengeluaran.store');
+    Route::get('/pengeluaran/{pengeluaran}/edit', [Admin\PengeluaranController::class, 'edit'])->name('pengeluaran.edit');
+    Route::put('/pengeluaran/{pengeluaran}', [Admin\PengeluaranController::class, 'update'])->name('pengeluaran.update');
+    Route::delete('/pengeluaran/{pengeluaran}', [Admin\PengeluaranController::class, 'destroy'])->name('pengeluaran.destroy');
+
     // Laporan
     Route::get('/laporan', [Admin\LaporanController::class, 'index'])->name('laporan');
 
@@ -127,4 +137,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/ekspor/pengguna', [Admin\EksporController::class, 'pengguna'])->name('ekspor.pengguna');
     Route::get('/ekspor/pembayaran', [Admin\EksporController::class, 'pembayaran'])->name('ekspor.pembayaran');
     Route::get('/ekspor/laporan', [Admin\EksporController::class, 'laporan'])->name('ekspor.laporan');
+    Route::get('/ekspor/keuangan', [Admin\EksporController::class, 'keuangan'])->name('ekspor.keuangan');
+    Route::post('/ekspor/google', [Admin\EksporController::class, 'google'])->name('ekspor.google');
+    Route::post('/ekspor/google-owner', [Admin\EksporController::class, 'googleOwner'])->name('ekspor.google-owner');
 });
