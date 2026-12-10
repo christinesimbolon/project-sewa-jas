@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 
+@section('body_class', 'sheet-page')
 @section('judul', 'Dashboard Sheet')
 @section('subjudul', 'Data langsung dari spreadsheet e-form Sewa Jas Tanjungpinang.')
 
@@ -51,7 +52,7 @@
 </div>
 
 <div class="finance-grid">
-    <section class="finance-panel">
+    <section class="finance-panel panel-best">
         <h2>Best seller</h2>
         @forelse($bestSeller as $nama => $jumlah)
             <div class="finance-seller">
@@ -66,16 +67,16 @@
         @endforelse
     </section>
 
-    <section class="finance-panel">
-        <h2>Harga sewa (dari sheet Config)</h2>
-        <div class="finance-rows">
-            @forelse($cfg['items'] ?? [] as $item)
+    <section class="finance-panel panel-harga">
+        <h2>Harga sewa <small>otomatis dari database website</small></h2>
+        <div class="finance-rows finance-scroll">
+            @forelse($harga as $item)
                 <div class="finance-row">
-                    <span>{{ $item['n'] ?? '-' }}</span>
-                    <strong>{{ $rupiah($item['h'] ?? 0) }} / hari</strong>
+                    <span>{{ $item->nama }}</span>
+                    <strong>{{ $rupiah($item->harga_sewa) }} / hari</strong>
                 </div>
             @empty
-                <p class="muted">Config belum tersedia.</p>
+                <p class="muted">Belum ada produk.</p>
             @endforelse
         </div>
     </section>
@@ -149,4 +150,20 @@
         </table>
     </div>
 </section>
+@push('scripts')
+<script>
+    (() => {
+        const samakan = () => {
+            const panel = document.querySelector('.panel-harga');
+            const best = document.querySelector('.panel-best');
+            const scroll = document.querySelector('.panel-harga .finance-scroll');
+            if (!panel || !best || !scroll) return;
+            const judul = panel.querySelector('h2')?.offsetHeight || 0;
+            scroll.style.maxHeight = Math.max(60, best.getBoundingClientRect().height - judul - 56) + 'px';
+        };
+        samakan();
+        window.addEventListener('resize', samakan);
+    })();
+</script>
+@endpush
 @endsection
