@@ -128,7 +128,7 @@ class AlurPenyewaanTest extends TestCase
 
         $pembayaran = Pembayaran::create([
             'pesanan_id' => $pesanan->id,
-            'metode' => MetodePembayaran::Transfer,
+            'metode' => MetodePembayaran::Qris,
             'status' => StatusPembayaran::Pending,
             'tanggal_bayar' => now(),
         ]);
