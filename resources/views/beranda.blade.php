@@ -203,12 +203,12 @@
 
             <article class="moment-card">
                 <div class="moment-media">
-                    <img src="{{ asset('img/momen-pernikahan.jpg') }}" alt="Jas untuk pernikahan" loading="lazy">
+                    <img src="{{ asset('img/momen-groomsman.jpg') }}" alt="Jas untuk groomsman" loading="lazy">
                 </div>
                 <div class="moment-body">
                     <span class="moment-number">02</span>
-                    <h3>Pernikahan</h3>
-                    <p>Jas formal untuk menghadiri akad, resepsi, atau menjadi pendamping.</p>
+                    <h3>Groomsman</h3>
+                    <p>Jas formal untuk tampil kompak dan rapi sebagai pendamping pengantin pria di akad dan resepsi.</p>
                 </div>
             </article>
 
@@ -241,7 +241,7 @@
                 <div class="moment-body">
                     <span class="moment-number">05</span>
                     <h3>Photoshoot</h3>
-                    <p>Lengkapi sesi foto profil, prewedding, atau konten dengan jas terbaik.</p>
+                    <p>Tampil anggun, profesional, dan berkesan di setiap momen penting dengan koleksi jas terbaik kami.</p>
                 </div>
             </article>
         </div>
