@@ -88,6 +88,8 @@
                 </div>
             </div>
 
+            @include('partials.rincian-denda', ['pesanan' => $pesanan])
+
             <div class="panel">
                 <h2>Pembayaran</h2>
                 @if($pesanan->pembayaran)
@@ -133,7 +135,11 @@
                 <div><dt>Customer</dt><dd>{{ $pesanan->user->name }}</dd></div>
                 <div><dt>No. HP</dt><dd>{{ $pesanan->user->nomor_hp ?? '-' }}</dd></div>
                 <div><dt>Durasi</dt><dd>{{ $pesanan->lama_sewa }} hari</dd></div>
-                <div class="summary-total"><dt>Total</dt><dd>Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</dd></div>
+                <div><dt>Total harga sewa</dt><dd>Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</dd></div>
+                @if($pesanan->total_denda > 0)
+                    <div><dt>Denda keterlambatan</dt><dd class="text-danger">Rp {{ number_format($pesanan->total_denda, 0, ',', '.') }}</dd></div>
+                @endif
+                <div class="summary-total"><dt>Total tagihan</dt><dd>Rp {{ number_format($pesanan->total_tagihan, 0, ',', '.') }}</dd></div>
             </dl>
 
             @if($pesanan->status === \App\Enums\StatusPesanan::Pending)

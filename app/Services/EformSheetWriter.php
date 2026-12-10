@@ -49,17 +49,11 @@ class EformSheetWriter
             return 0;
         }
 
-        $jatuhTempo = $pesanan->tanggal_selesai?->copy()->startOfDay();
-        $dikembalikan = ($pesanan->tanggal_dikembalikan ?? today())->copy()->startOfDay();
-        $telat = $jatuhTempo && $dikembalikan->gt($jatuhTempo)
-            ? (int) $jatuhTempo->diffInDays($dikembalikan)
-            : 0;
-
         $json = $this->kirim([
             'action' => 'kembali',
             'id' => $this->idPesanan($pesanan),
-            'telat' => $telat,
-            'denda' => 0,
+            'telat' => (int) $pesanan->hari_terlambat,
+            'denda' => (int) $pesanan->total_denda,
             'bayarKembali' => 0,
             'metodeKembali' => $pesanan->pembayaran?->metode?->label() ?? 'Cash',
         ]);
@@ -127,7 +121,7 @@ class EformSheetWriter
                     'bayar' => $dibayar > 0 ? 'Lunas' : 'DP 50%',
                     'dibayar' => $dibayar,
                     'metode' => $p->pembayaran?->metode?->label() ?? 'Cash',
-                    'denda' => 0,
+                    'denda' => (int) $p->total_denda,
                     'bayarKembali' => 0,
                     'metodeKembali' => '',
                     'fotoKtp' => '',

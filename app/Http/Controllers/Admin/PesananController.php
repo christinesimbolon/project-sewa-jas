@@ -9,6 +9,7 @@ use App\Models\Pesanan;
 use App\Services\EformSheetWriter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -55,22 +56,36 @@ class PesananController extends Controller
         return back()->with('sukses', 'Pesanan ditandai sedang disewa/dikirim.');
     }
 
-    public function selesai(Pesanan $pesanan, EformSheetWriter $writer): RedirectResponse
+    public function selesai(Request $request, Pesanan $pesanan, EformSheetWriter $writer): RedirectResponse
     {
-        $berhasil = DB::transaction(function () use ($pesanan) {
+        $request->validate([
+            'tanggal_dikembalikan' => [
+                'nullable',
+                'date',
+                'after_or_equal:'.$pesanan->tanggal_mulai->toDateString(),
+                'before_or_equal:today',
+            ],
+        ], [
+            'tanggal_dikembalikan.date' => 'Tanggal pengembalian tidak valid.',
+            'tanggal_dikembalikan.after_or_equal' => 'Tanggal pengembalian tidak boleh sebelum tanggal mulai sewa.',
+            'tanggal_dikembalikan.before_or_equal' => 'Tanggal pengembalian tidak boleh melewati hari ini.',
+        ]);
+
+        $tanggalKembali = $request->filled('tanggal_dikembalikan')
+            ? Carbon::parse($request->input('tanggal_dikembalikan'))
+            : today();
+
+        $berhasil = DB::transaction(function () use ($pesanan, $tanggalKembali) {
             $pesanan = Pesanan::whereKey($pesanan->id)
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if ($pesanan->status !== StatusPesanan::Dikirim) {
+            if ($pesanan->status !== StatusPesanan::Dikirim || $pesanan->denda_dihitung_pada !== null) {
                 return false;
             }
 
-            $pesanan->update([
-                'status' => StatusPesanan::Selesai,
-                'tanggal_dikembalikan' => today(),
-                'admin_id' => auth()->id(),
-            ]);
+            $pesanan->admin_id = auth()->id();
+            $pesanan->catatPengembalian($tanggalKembali);
 
             if (! $pesanan->jas->tanpaStok()) {
                 $pesanan->jas()->increment('stok', $pesanan->jumlah);
@@ -84,15 +99,20 @@ class PesananController extends Controller
         }
 
         $pesanan->refresh();
+        $denda = (int) $pesanan->total_denda;
+        $rincianDenda = $denda > 0
+            ? "Denda keterlambatan {$pesanan->hari_terlambat} hari: Rp ".number_format($denda, 0, ',', '.').'.'
+            : 'Dikembalikan tepat waktu, denda Rp 0.';
+
         try {
             $writer->kembali($pesanan);
         } catch (\Throwable $e) {
             return back()
-                ->with('sukses', 'Pesanan selesai dan stok jas sudah dikembalikan.')
+                ->with('sukses', 'Pesanan selesai, stok jas dikembalikan. '.$rincianDenda)
                 ->with('error', 'Gagal mencatat pengembalian ke spreadsheet: '.$e->getMessage());
         }
 
-        return back()->with('sukses', 'Pesanan selesai, stok jas dikembalikan, dan pengembalian sudah dicatat ke spreadsheet.');
+        return back()->with('sukses', 'Pesanan selesai, stok jas dikembalikan, dan pengembalian sudah dicatat ke spreadsheet. '.$rincianDenda);
     }
 
     public function batal(Pesanan $pesanan): RedirectResponse

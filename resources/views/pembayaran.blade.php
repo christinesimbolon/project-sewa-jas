@@ -19,7 +19,7 @@
             <span>Pembayaran</span>
         </nav>
         <h1>Pembayaran</h1>
-        <p>{{ $pesanan->kode_pesanan }} &middot; Total Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</p>
+        <p>{{ $pesanan->kode_pesanan }} &middot; Total Rp {{ number_format($pesanan->total_tagihan, 0, ',', '.') }}</p>
     </div>
 </section>
 
@@ -112,7 +112,7 @@
                             <ul class="check-list">
                                 <li>Alamat: Batu IX, Perumahan Rajawali Blok B Nomor 04, Tanjungpinang, Kepulauan Riau.</li>
                                 <li>Jam buka: Senin–Minggu, 09.00–20.00 WIB</li>
-                                <li>Nominal: <strong>Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</strong></li>
+                                <li>Nominal: <strong>Rp {{ number_format($pesanan->total_tagihan, 0, ',', '.') }}</strong></li>
                             </ul>
                         </div>
 
@@ -145,7 +145,10 @@
                 <div><dt>Durasi</dt><dd>{{ $pesanan->lama_sewa }} hari</dd></div>
                 <div><dt>Mulai</dt><dd>{{ $pesanan->tanggal_mulai->format('d M Y') }}</dd></div>
                 <div><dt>Selesai</dt><dd>{{ $pesanan->tanggal_selesai->format('d M Y') }}</dd></div>
-                <div class="summary-total"><dt>Total</dt><dd>Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</dd></div>
+                @if($pesanan->total_denda > 0)
+                    <div><dt>Denda keterlambatan</dt><dd class="text-danger">Rp {{ number_format($pesanan->total_denda, 0, ',', '.') }}</dd></div>
+                @endif
+                <div class="summary-total"><dt>{{ $pesanan->total_denda > 0 ? 'Total tagihan' : 'Total' }}</dt><dd>Rp {{ number_format($pesanan->total_tagihan, 0, ',', '.') }}</dd></div>
             </dl>
             <a class="btn btn-ghost btn-block" href="{{ route('pesanan.show', $pesanan) }}">Lihat Detail Pesanan</a>
         </aside>

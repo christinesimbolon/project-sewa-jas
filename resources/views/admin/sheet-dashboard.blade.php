@@ -61,6 +61,85 @@
     </article>
 </div>
 
+<section class="finance-panel" id="denda-keterlambatan">
+    <div class="panel-head">
+        <div>
+            <h2>Sistem Denda Keterlambatan</h2>
+            <p class="muted">Dihitung per item dari database pesanan: harga sewa item &times; 50% &times; hari terlambat.</p>
+        </div>
+    </div>
+
+    <div class="finance-cards finance-cards-3">
+        <article class="finance-card">
+            <span>Transaksi terlambat</span>
+            <strong>{{ $statistikDenda['transaksi'] }}</strong>
+            <small class="text-danger">termasuk yang belum dikembalikan</small>
+        </article>
+        <article class="finance-card">
+            <span>Item terlambat</span>
+            <strong>{{ $statistikDenda['item'] }} unit</strong>
+        </article>
+        <article class="finance-card finance-card-laba">
+            <span>Akumulasi denda (final)</span>
+            <strong>{{ $rupiah($statistikDenda['total_denda']) }}</strong>
+        </article>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table denda-table">
+            <thead>
+                <tr>
+                    <th>Kode</th>
+                    <th>Customer</th>
+                    <th>Item</th>
+                    <th>Jatuh tempo</th>
+                    <th>Dikembalikan</th>
+                    <th>Telat</th>
+                    <th>Denda/hari</th>
+                    <th>Total denda</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($pesananTerlambat as $item)
+                    @php
+                        $sudahKembali = (bool) $item->tanggal_dikembalikan;
+                        $hari = $sudahKembali ? (int) $item->hari_terlambat : (int) $item->hari_terlambat_aktual;
+                        $dendaPerHari = $sudahKembali
+                            ? (int) $item->denda_per_hari
+                            : (int) round(((int) $item->total_harga) * \App\Models\Pesanan::DENDA_PERSEN / 100);
+                    @endphp
+                    <tr>
+                        <td><a class="table-link" href="{{ route('admin.pesanan.show', $item) }}">{{ $item->kode_pesanan }}</a></td>
+                        <td>
+                            <strong>{{ $item->user->name }}</strong>
+                            <small class="table-sub">{{ $item->user->nomor_hp ?? '-' }}</small>
+                        </td>
+                        <td>
+                            {{ $item->jas->nama }}
+                            <small class="table-sub">{{ $item->ukuran }} &middot; {{ $item->jumlah }} unit</small>
+                        </td>
+                        <td>{{ $item->tanggal_selesai?->format('d/m/Y') ?? '-' }}</td>
+                        <td>{{ $sudahKembali ? $item->tanggal_dikembalikan->format('d/m/Y') : '-' }}</td>
+                        <td><strong class="text-danger">{{ $hari }} hari</strong></td>
+                        <td>{{ $rupiah($dendaPerHari) }}</td>
+                        <td>
+                            @if($sudahKembali)
+                                <strong class="text-danger">{{ $rupiah($item->total_denda) }}</strong>
+                            @else
+                                <span class="muted">Belum final</span>
+                            @endif
+                        </td>
+                        <td><span class="badge badge-{{ $item->badge_pengembalian }}">{{ $item->status_pengembalian }}</span></td>
+                    </tr>
+                @empty
+                    <tr><td colspan="9" class="table-empty">Tidak ada transaksi yang terlambat.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</section>
+
 <div class="finance-grid">
     <section class="finance-panel panel-best">
         <h2>Best seller</h2>

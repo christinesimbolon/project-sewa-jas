@@ -35,6 +35,7 @@ class EksporData
             'Jas', 'Kategori', 'Ukuran', 'Jumlah', 'Tanggal Mulai', 'Tanggal Selesai',
             'Lama Sewa (hari)', 'Total Harga', 'Status Pesanan', 'Metode Pembayaran',
             'Status Pembayaran', 'Tanggal Bayar', 'Tanggal Verifikasi', 'Catatan',
+            'Tanggal Dikembalikan', 'Hari Terlambat', 'Denda per Hari', 'Total Denda', 'Total Tagihan',
         ];
 
         $baris = $query->lazy(200)->map(fn (Pesanan $p) => [
@@ -57,6 +58,11 @@ class EksporData
             $p->pembayaran?->tanggal_bayar?->format('d/m/Y H:i') ?? '-',
             $p->pembayaran?->tanggal_verifikasi?->format('d/m/Y H:i') ?? '-',
             $p->catatan ?? '-',
+            $p->tanggal_dikembalikan?->format('d/m/Y') ?? '-',
+            (int) $p->hari_terlambat,
+            (int) $p->denda_per_hari,
+            (int) $p->total_denda,
+            $p->total_tagihan,
         ]);
 
         return compact('kolom', 'baris');
@@ -192,7 +198,7 @@ class EksporData
                 '-',
                 $p->jas->nama,
                 (int) $p->total_harga,
-                0,
+                (int) $p->total_denda,
                 strtolower($p->pembayaran?->metode?->label() ?? '-'),
             ]);
 

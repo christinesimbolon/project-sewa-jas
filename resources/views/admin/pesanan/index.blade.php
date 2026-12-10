@@ -60,8 +60,19 @@
                             <small class="table-sub">{{ $item->ukuran }} &middot; {{ $item->jumlah }} unit</small>
                         </td>
                         <td>{{ $item->tanggal_mulai->format('d/m/Y') }} – {{ $item->tanggal_selesai->format('d/m/Y') }}</td>
-                        <td>Rp {{ number_format($item->total_harga, 0, ',', '.') }}</td>
-                        <td><span class="badge badge-{{ $item->badge_tampil }}">{{ $item->status_tampil }}</span></td>
+                        <td>
+                            Rp {{ number_format($item->total_harga, 0, ',', '.') }}
+                            @if($item->total_denda > 0)
+                                <small class="table-sub text-danger">+ Denda Rp {{ number_format($item->total_denda, 0, ',', '.') }}</small>
+                                <small class="table-sub">Tagihan Rp {{ number_format($item->total_tagihan, 0, ',', '.') }}</small>
+                            @endif
+                        </td>
+                        <td>
+                            <span class="badge badge-{{ $item->badge_tampil }}">{{ $item->status_tampil }}</span>
+                            <small class="table-sub">
+                                <span class="badge badge-{{ $item->badge_pengembalian }}">{{ $item->status_pengembalian }}</span>
+                            </small>
+                        </td>
                         <td>
                             @if($item->pembayaran)
                                 <span class="badge badge-{{ $item->pembayaran->status->badge() }}">{{ $item->pembayaran->status->label() }}</span>
@@ -79,9 +90,14 @@
                                         <button class="btn btn-primary btn-xs" type="submit">Kirim</button>
                                     </form>
                                 @elseif($item->status === \App\Enums\StatusPesanan::Dikirim)
-                                    <form method="POST" action="{{ route('admin.pesanan.selesai', $item) }}" onsubmit="return confirm('Tandai jas sudah dikembalikan dan selesaikan pesanan?')">
+                                    <form class="denda-form denda-form-sm" method="POST" action="{{ route('admin.pesanan.selesai', $item) }}" onsubmit="return confirm('Catat pengembalian jas ini dan hitung denda?')">
                                         @csrf
-                                        <button class="btn btn-primary btn-xs" type="submit">Selesai</button>
+                                        <input type="date" name="tanggal_dikembalikan"
+                                               value="{{ today()->toDateString() }}"
+                                               min="{{ $item->tanggal_mulai->toDateString() }}"
+                                               max="{{ today()->toDateString() }}" required
+                                               aria-label="Tanggal pengembalian {{ $item->kode_pesanan }}">
+                                        <button class="btn btn-primary btn-xs" type="submit">Kembali</button>
                                     </form>
                                 @endif
 

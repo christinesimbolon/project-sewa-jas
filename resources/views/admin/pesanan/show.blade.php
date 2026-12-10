@@ -19,9 +19,14 @@
                 <button class="btn btn-primary btn-sm" type="submit">Tandai Dikirim / Disewa</button>
             </form>
         @elseif($pesanan->status === \App\Enums\StatusPesanan::Dikirim)
-            <form method="POST" action="{{ route('admin.pesanan.selesai', $pesanan) }}">
+            <form class="denda-form" method="POST" action="{{ route('admin.pesanan.selesai', $pesanan) }}">
                 @csrf
-                <button class="btn btn-primary btn-sm" type="submit">Tandai Selesai</button>
+                <label class="sr-only" for="tanggal_dikembalikan">Tanggal pengembalian aktual</label>
+                <input id="tanggal_dikembalikan" type="date" name="tanggal_dikembalikan"
+                       value="{{ old('tanggal_dikembalikan', today()->toDateString()) }}"
+                       min="{{ $pesanan->tanggal_mulai->toDateString() }}"
+                       max="{{ today()->toDateString() }}" required>
+                <button class="btn btn-primary btn-sm" type="submit">Catat Pengembalian</button>
             </form>
         @endif
         @if($pesanan->status->bisaDibatalkan())
@@ -50,10 +55,17 @@
             <div><dt>Jas</dt><dd>{{ $pesanan->jas->nama }} ({{ $pesanan->ukuran }}, {{ $pesanan->jumlah }} unit)</dd></div>
             <div><dt>Kategori</dt><dd>{{ $pesanan->jas->kategori->nama }}</dd></div>
             <div><dt>Jadwal</dt><dd>{{ $pesanan->tanggal_mulai->format('d M Y') }} – {{ $pesanan->tanggal_selesai->format('d M Y') }} ({{ $pesanan->lama_sewa }} hari)</dd></div>
+            <div>
+                <dt>Status pengembalian</dt>
+                <dd><span class="badge badge-{{ $pesanan->badge_pengembalian }}">{{ $pesanan->status_pengembalian }}</span></dd>
+            </div>
             @if($pesanan->tanggal_dikembalikan)
                 <div><dt>Dikembalikan</dt><dd>{{ $pesanan->tanggal_dikembalikan->format('d M Y') }}</dd></div>
             @endif
-            <div><dt>Total</dt><dd><strong>Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</strong></dd></div>
+            <div><dt>Total harga sewa</dt><dd><strong>Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</strong></dd></div>
+            @if($pesanan->total_denda > 0)
+                <div><dt>Total tagihan</dt><dd><strong>Rp {{ number_format($pesanan->total_tagihan, 0, ',', '.') }}</strong></dd></div>
+            @endif
             @if($pesanan->catatan)
                 <div><dt>Catatan</dt><dd>{{ $pesanan->catatan }}</dd></div>
             @endif
@@ -92,6 +104,8 @@
         @endif
     </section>
 </div>
+
+@include('partials.rincian-denda', ['pesanan' => $pesanan])
 
 <section class="panel">
     <div class="panel-head">

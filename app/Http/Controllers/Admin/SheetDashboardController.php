@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Jas;
 use App\Models\Pengeluaran;
+use App\Models\Pesanan;
 use App\Services\EformSheetReader;
 use App\Services\EformSheetWriter;
 use Illuminate\Http\RedirectResponse;
@@ -79,6 +80,19 @@ class SheetDashboardController extends Controller
 
         $harga = Jas::aktif()->orderBy('nama')->get();
 
+        // Statistik denda keterlambatan dari database pesanan website.
+        $pesananTerlambat = Pesanan::with(['user', 'jas', 'pembayaran'])
+            ->terlambat()
+            ->orderByDesc('tanggal_selesai')
+            ->orderBy('id')
+            ->get();
+
+        $statistikDenda = [
+            'transaksi' => $pesananTerlambat->count(),
+            'item' => (int) $pesananTerlambat->sum('jumlah'),
+            'total_denda' => (int) Pesanan::sum('total_denda'),
+        ];
+
         return view('admin.sheet-dashboard', compact(
             'rows',
             'difilter',
@@ -92,6 +106,8 @@ class SheetDashboardController extends Controller
             'bestSeller',
             'waUrl',
             'harga',
+            'pesananTerlambat',
+            'statistikDenda',
         ));
     }
 

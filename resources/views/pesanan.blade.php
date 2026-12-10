@@ -42,12 +42,17 @@
                                     <strong>{{ $item->jas->nama }}</strong>
                                     <small>Ukuran {{ $item->ukuran }} &middot; {{ $item->jumlah }} unit &middot; {{ $item->lama_sewa }} hari</small>
                                     <small>{{ $item->tanggal_mulai->format('d M Y') }} &ndash; {{ $item->tanggal_selesai->format('d M Y') }}</small>
+                                    <small><span class="badge badge-{{ $item->badge_pengembalian }}">{{ $item->status_pengembalian }}</span></small>
                                 </div>
                             </div>
 
                             <div class="order-payment">
                                 <span>Total</span>
                                 <strong>Rp {{ number_format($item->total_harga, 0, ',', '.') }}</strong>
+                                @if($item->total_denda > 0)
+                                    <small class="text-danger">Denda Rp {{ number_format($item->total_denda, 0, ',', '.') }}</small>
+                                    <small>Tagihan Rp {{ number_format($item->total_tagihan, 0, ',', '.') }}</small>
+                                @endif
                                 @if($item->pembayaran)
                                     <small class="badge badge-{{ $item->pembayaran->status->badge() }}">{{ $item->pembayaran->status->label() }}</small>
                                 @else
