@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends FormRequest
@@ -10,6 +11,19 @@ class RegisterRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    /**
+     * Normalisasi input sebelum validasi unique, agar email "Nama@Email.com"
+     * tidak bisa mendaftar dua kali sebagai "nama@email.com".
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'name' => trim((string) $this->input('name')),
+            'email' => Str::lower(trim((string) $this->input('email'))),
+            'nomor_hp' => trim((string) $this->input('nomor_hp')),
+        ]);
     }
 
     public function rules(): array

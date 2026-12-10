@@ -41,7 +41,10 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request): RedirectResponse
     {
-        $key = Str::transliterate(Str::lower($request->string('email')).'|'.$request->ip());
+        // Email selalu dinormalisasi (huruf kecil + trim) agar cocok dengan
+        // data yang disimpan saat registrasi.
+        $email = Str::lower($request->string('email')->trim()->toString());
+        $key = Str::transliterate($email.'|'.$request->ip());
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
             throw ValidationException::withMessages([
@@ -49,7 +52,10 @@ class AuthController extends Controller
             ]);
         }
 
-        if (! Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
+        if (! Auth::attempt([
+            'email' => $email,
+            'password' => $request->string('password')->toString(),
+        ], $request->boolean('remember'))) {
             RateLimiter::hit($key, 60);
 
             throw ValidationException::withMessages([
