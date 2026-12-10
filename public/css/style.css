@@ -1715,6 +1715,17 @@ a.stat-card:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md);
 .finance-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
 .finance-row strong { color: var(--maroon-700); }
 .finance-row-grow strong { color: var(--red-600); }
+.growth-list { gap: 10px; }
+.growth-item { display: block; }
+.growth-label { display: block; font-size: 11px; color: var(--ink-500); }
+.growth-track { position: relative; height: 18px; margin-top: 5px; border-radius: 4px; background: var(--cream-100); }
+.growth-bar { height: 100%; border-radius: 4px; }
+.growth-bar-in { background: var(--red-600); }
+.growth-bar-out { background: #d98a8a; }
+.growth-bar-total { background: var(--maroon-800); }
+.growth-track-total { background: #e5c9d6; }
+.growth-nilai { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--maroon-800); }
+.growth-nilai-plain { position: static; display: block; margin-top: 4px; transform: none; font-size: 13px; }
 .finance-row-total { padding-top: 12px; border-top: 2px solid var(--maroon-700); font-weight: 700; }
 .finance-chart { display: flex; align-items: flex-end; gap: 10px; height: 190px; }
 .finance-chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; }

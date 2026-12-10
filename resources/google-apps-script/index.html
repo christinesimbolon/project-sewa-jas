@@ -233,6 +233,14 @@ function telat(r, now){ const ms = (now||new Date()) - deadline(r); return ms > 
 function denda(r, now){ return telat(r, now) * Math.round((r.hargaHari||0) * (S.cfg.dendaPct/100)); }
 const itemsTxt = r => r.itemsTxt || (r.items||[]).map(i => `${i.n}${i.q>1?" ×"+i.q:""}`).join(", ");
 const store = { get(k){ try { return localStorage.getItem(k) || ""; } catch(_) { return ""; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(_) {} } };
+const idBaru = () => {
+  const d = new Date();
+  const ymd = String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+  const k = "sj_id_" + ymd;
+  const n = (parseInt(store.get(k) || "0", 10) || 0) + 1;
+  store.set(k, String(n));
+  return "SJ-" + ymd + "-" + String(n).padStart(3, "0");
+};
 
 const pendingRows = () => S.queue.map(q => Object.assign({}, q.p, {id:q.tmp, status:"disewa", pending:true, fotoLocal:q.p.fotoAmbil}));
 const allRows = () => pendingRows().concat(S.rows);
@@ -407,7 +415,7 @@ $("f").addEventListener("submit", async e => {
   err.textContent = ""; btn.disabled = true; btn.textContent = "Menyimpan…";
   try {
     const [fk, fa] = await Promise.all([toDataUrl(S.ktp), toDataUrl(S.ambilFoto)]);
-    const tmp = "T" + Date.now() + Math.floor(Math.random()*1000);
+    const tmp = idBaru();
     S.queue.push({tmp, p:{reqId:tmp, nama, hp, itemsTxt:itemsTxt({items:h.items}), ukuran:$("ukuran").value, ambil:a, kembali:k, jam, hari:h.hari, hargaHari:h.hargaHari, total:h.total, bayar:S.bayar, dibayar:h.dibayar, metode:S.metode, fotoKtp:fk, fotoAmbil:fa, dibuat:new Date().toISOString()}});
     saveQueue();
     toast("Tersimpan! Sedang dikirim ke spreadsheet…"); resetForm(); setTab("hari"); kirimAntrian();

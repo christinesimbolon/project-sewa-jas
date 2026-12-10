@@ -6,6 +6,7 @@ use App\Enums\StatusPembayaran;
 use App\Enums\StatusPesanan;
 use App\Http\Controllers\Controller;
 use App\Models\Pesanan;
+use App\Services\EformSheetWriter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -54,7 +55,7 @@ class PesananController extends Controller
         return back()->with('sukses', 'Pesanan ditandai sedang disewa/dikirim.');
     }
 
-    public function selesai(Pesanan $pesanan): RedirectResponse
+    public function selesai(Pesanan $pesanan, EformSheetWriter $writer): RedirectResponse
     {
         $berhasil = DB::transaction(function () use ($pesanan) {
             $pesanan = Pesanan::whereKey($pesanan->id)
@@ -82,7 +83,16 @@ class PesananController extends Controller
             return back()->with('error', 'Pesanan ini sudah diproses atau belum bisa diselesaikan.');
         }
 
-        return back()->with('sukses', 'Pesanan selesai dan stok jas sudah dikembalikan.');
+        $pesanan->refresh();
+        try {
+            $writer->kembali($pesanan);
+        } catch (\Throwable $e) {
+            return back()
+                ->with('sukses', 'Pesanan selesai dan stok jas sudah dikembalikan.')
+                ->with('error', 'Gagal mencatat pengembalian ke spreadsheet: '.$e->getMessage());
+        }
+
+        return back()->with('sukses', 'Pesanan selesai, stok jas dikembalikan, dan pengembalian sudah dicatat ke spreadsheet.');
     }
 
     public function batal(Pesanan $pesanan): RedirectResponse
