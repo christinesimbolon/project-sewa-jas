@@ -41,7 +41,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; font-family: var(--font-body); }
 
 body {
     margin: 0;
@@ -270,7 +270,7 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .brand-logo {
     flex: 0 0 auto;
     width: auto;
-    height: 46px;
+    height: 48px;
     padding: 0;
     border-radius: 0;
     background: transparent;
@@ -293,9 +293,14 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-text strong { font-size: .95rem; letter-spacing: .07em; }
 .brand-text small { font-size: .64rem; font-weight: 500; color: var(--ink-500); letter-spacing: .08em; text-transform: uppercase; }
-.brand-light { color: var(--cream-50); }
-.brand-light:hover { color: #fff; }
-.brand-light .brand-logo { height: 40px; padding: 5px 7px; border-radius: 10px; background: #fff; }
+.brand-light {
+    color: var(--cream-50);
+    background: #fff;
+    border-radius: 0 999px 999px 0;
+    padding: 4px 32px 4px 18px;
+}
+.brand-light:hover { color: var(--maroon-800); }
+.brand-light .brand-logo { height: 44px; }
 .brand-light .brand-text small { color: rgba(253, 250, 243, .62); }
 
 .main-nav {
@@ -767,6 +772,24 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .avatar-lg { flex-basis: 52px; width: 52px; height: 52px; font-size: 1rem; }
 .testimonial-card footer strong { display: block; font-size: .8rem; color: var(--maroon-800); }
 .testimonial-card footer small { font-size: .68rem; color: var(--ink-500); }
+.testimonial-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.testimonial-source { padding: 3px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--cream-50); color: var(--maroon-700); font-size: .62rem; font-weight: 600; letter-spacing: .02em; }
+.testimoni-google {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 24px;
+    margin-top: 26px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+.testimoni-map { overflow: hidden; min-height: 250px; border-radius: var(--radius-sm); }
+.testimoni-map iframe { display: block; width: 100%; height: 100%; min-height: 250px; border: 0; }
+.testimoni-google-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 10px 14px; }
+.testimoni-google-copy h3 { margin: 0; font-family: var(--font-body); font-size: 1.1rem; color: var(--maroon-800); }
+.testimoni-google-copy p { margin: 0 0 8px; font-size: .84rem; color: var(--ink-500); }
 
 .btn-wa { display: inline-flex; align-items: center; gap: 8px; }
 
@@ -1310,7 +1333,8 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .admin-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 22px; border-bottom: 1px solid rgba(253, 250, 243, .1); }
 .admin-brand .brand-text strong { font-family: var(--font-display); font-size: .86rem; font-weight: 600; letter-spacing: .03em; }
 .admin-brand .brand-text small { font-family: var(--font-display); font-size: .6rem; font-weight: 500; letter-spacing: .05em; text-transform: none; }
-.admin-brand .brand-logo { height: 38px; padding: 4px 6px; }
+.admin-brand .brand-logo { height: 44px; }
+.admin-brand .brand-light { margin-left: -22px; }
 .sidebar-close { display: none; border: 0; background: transparent; color: var(--cream-100); font-size: 1.5rem; cursor: pointer; }
 .admin-nav { display: grid; gap: 4px; margin-top: 18px; }
 .admin-nav a {
@@ -1383,6 +1407,7 @@ a.stat-card:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md);
 
 .admin-grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 16px; }
 .admin-grid-sidebar { display: grid; grid-template-columns: 1.5fr .8fr; gap: 16px; align-items: start; }
+.admin-grid-2 > *, .admin-grid-sidebar > * { min-width: 0; }
 .admin-grid-2 > .panel, .admin-grid-sidebar > .panel { margin-bottom: 0; }
 
 .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 210px; padding-top: 20px; }
@@ -1467,6 +1492,7 @@ a.stat-card:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md);
     .accessory-grid { grid-template-columns: 1fr; }
     .price-layout { grid-template-columns: 1fr; }
     .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimoni-google { grid-template-columns: 1fr; }
     .testimoni-form-grid { grid-template-columns: 1fr 1fr; }
     .steps { grid-template-columns: repeat(2, 1fr); }
     .feature-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1588,6 +1614,7 @@ a.stat-card:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md);
 
 @media (max-width: 480px) {
     .container { padding: 0 16px; }
+    .brand-logo { height: 40px; }
     .nav-actions .btn-primary { display: none; }
     .hero-actions .btn { width: 100%; }
     .moment-grid { grid-template-columns: 1fr; }
@@ -1626,28 +1653,30 @@ a.stat-card:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 7px 14px;
-    margin-bottom: 8px;
-    border-radius: var(--radius-md);
-    background: var(--maroon-900);
-    color: #fff;
+    gap: 14px;
+    padding: 12px 22px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--maroon-800);
+    box-shadow: var(--shadow-sm);
 }
 .finance-head-title { flex: 0 0 auto; }
-.finance-head h1 { margin: 0; color: #fff; font-family: var(--font-display); font-size: 15px; }
-.finance-head p { margin: 1px 0 0; font-size: 9px; opacity: .8; }
-.finance-filter { display: flex; flex-wrap: nowrap; align-items: center; gap: 7px; font-size: 11px; }
+.finance-head h1 { margin: 0; font-family: var(--font-body); font-size: var(--admin-lg); font-weight: 600; color: var(--maroon-800); }
+.finance-head p { margin: 1px 0 0; font-size: var(--admin-xs); color: var(--ink-500); opacity: 1; }
+.finance-filter { display: flex; flex-wrap: nowrap; align-items: center; gap: 9px; font-size: var(--admin-sm); color: var(--maroon-800); }
 .finance-filter select, .finance-filter input {
-    padding: 5px 7px;
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 6px;
-    background: rgba(255,255,255,.12);
-    color: #fff;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--cream-50);
+    color: var(--maroon-800);
     width: auto;
 }
-.finance-filter input[type="date"] { width: 122px; }
-.finance-filter label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-.finance-filter .btn { padding: 6px 12px; font-size: 11px; }
+.finance-filter input[type="date"] { width: 132px; }
+.finance-filter label { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; color: var(--maroon-800); font-weight: 500; }
+.finance-filter .btn { padding: 7px 16px; font-size: var(--admin-sm); }
 .finance-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
 .finance-card {
     padding: 20px;
@@ -1705,6 +1734,128 @@ a.stat-card:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md);
 @media (max-width: 1100px) {
     .finance-cards { grid-template-columns: repeat(2, 1fr); }
     .finance-grid { grid-template-columns: 1fr; }
-    .finance-head { flex-wrap: wrap; }
+    .finance-head { flex-wrap: wrap; border-radius: var(--radius-md); }
     .finance-filter { flex-wrap: wrap; }
 }
+
+/* ==========================================================================
+   Admin typography — Poppins + skala ukuran konsisten
+   Skala: 12 / 13 / 14 / 16 / 18 / 24 px
+   ========================================================================== */
+
+.admin-body {
+    --admin-xs: .75rem;     /* 12px — label, caption, header tabel */
+    --admin-sm: .8125rem;   /* 13px — isi tabel, form, teks pendukung */
+    --admin-md: .875rem;    /* 14px — teks utama, navigasi, tombol */
+    --admin-lg: 1rem;       /* 16px — judul panel */
+    --admin-xl: 1.125rem;   /* 18px — judul halaman */
+    --admin-2xl: 1.5rem;    /* 24px — angka besar */
+
+    font-family: var(--font-body);
+    font-size: var(--admin-md);
+}
+
+/* Semua judul dan angka admin memakai Poppins, bukan serif */
+.admin-body h1,
+.admin-body h2,
+.admin-body h3,
+.admin-body h4,
+.admin-body h5,
+.admin-body h6,
+.admin-body .stat-value,
+.admin-body .finance-head h1,
+.admin-body .print-header h1,
+.admin-body .empty-state strong,
+.admin-body .table-thumb span,
+.admin-body .admin-brand .brand-text strong,
+.admin-body .admin-brand .brand-text small {
+    font-family: var(--font-body);
+}
+
+/* Topbar */
+.admin-heading h1 { font-size: var(--admin-xl); font-weight: 600; letter-spacing: -.01em; }
+.admin-heading p { font-size: var(--admin-sm); }
+.admin-user-text strong { font-size: var(--admin-sm); font-weight: 600; }
+.admin-user-text small { font-size: var(--admin-xs); }
+.admin-avatar { font-size: var(--admin-sm); }
+
+/* Sidebar */
+.admin-nav a { font-size: var(--admin-md); }
+.nav-badge { font-size: var(--admin-xs); }
+.sidebar-footer .btn { font-size: var(--admin-sm); }
+
+/* Tombol */
+.admin-body .btn { font-size: var(--admin-md); }
+.admin-body .btn-sm { font-size: var(--admin-sm); }
+.admin-body .btn-xs { font-size: var(--admin-xs); }
+
+/* Panel, kartu, empty state */
+.admin-body .panel h2 { font-size: var(--admin-lg); }
+.admin-body .panel-head p { font-size: var(--admin-sm); }
+.admin-body .export-group h3 { font-size: var(--admin-lg); }
+.admin-body .empty-state strong { font-size: var(--admin-lg); }
+.admin-body .empty-state p,
+.admin-body .empty-inline { font-size: var(--admin-sm); }
+
+/* Dashboard keuangan */
+.admin-body .finance-head h1 { font-size: var(--admin-lg); font-weight: 600; }
+.admin-body .finance-head p { font-size: var(--admin-xs); }
+.admin-body .finance-filter,
+.admin-body .finance-filter .btn { font-size: var(--admin-sm); }
+.admin-body .finance-card span { font-size: var(--admin-sm); }
+.admin-body .finance-card strong { font-size: var(--admin-2xl); font-weight: 600; }
+.admin-body .finance-panel h2 { font-size: var(--admin-lg); }
+.admin-body .finance-row { font-size: var(--admin-md); }
+.admin-body .finance-chart-col > span { font-size: var(--admin-xs); }
+.admin-body .finance-legend { font-size: var(--admin-xs); }
+.admin-body .finance-seller { font-size: var(--admin-sm); }
+
+/* Kartu statistik */
+.admin-body .stat-label { font-size: var(--admin-xs); }
+.admin-body .stat-value { font-size: var(--admin-2xl); font-weight: 600; }
+.admin-body .stat-value-sm { font-size: var(--admin-lg); }
+.admin-body .stat-card small { font-size: var(--admin-xs); }
+
+/* Tabel */
+.admin-body .data-table { font-size: var(--admin-sm); }
+.admin-body .data-table thead th { font-size: var(--admin-xs); }
+.admin-body .data-table tfoot th { font-size: var(--admin-sm); }
+.admin-body .table-sub { font-size: var(--admin-xs); }
+.admin-body .table-empty { font-size: var(--admin-md); }
+.admin-body .table-link,
+.admin-body .text-link { font-size: var(--admin-sm); }
+
+/* Form */
+.admin-body input,
+.admin-body select,
+.admin-body textarea { font-size: var(--admin-md); }
+.admin-body .field label,
+.admin-body .field > label { font-size: var(--admin-sm); }
+.admin-body .field-help { font-size: var(--admin-xs); }
+.admin-body .checkbox { font-size: var(--admin-sm); }
+.admin-body .toolbar-filters input,
+.admin-body .toolbar-filters select,
+.admin-body .reject-form input { font-size: var(--admin-sm); }
+.admin-body .chips-admin a { font-size: var(--admin-xs); }
+
+/* Detail, status, verifikasi */
+.admin-body .detail-list > div { font-size: var(--admin-sm); }
+.admin-body .status-summary span { font-size: var(--admin-xs); }
+.admin-body .status-summary strong { font-size: var(--admin-lg); }
+.admin-body .verify-head small { font-size: var(--admin-xs); }
+.admin-body .verify-head-right strong { font-size: var(--admin-lg); }
+.admin-body .proof-preview span { font-size: var(--admin-xs); }
+.admin-body .timeline strong { font-size: var(--admin-sm); }
+.admin-body .timeline small,
+.admin-body .timeline-horizontal strong { font-size: var(--admin-xs); }
+.admin-body .timeline-dot { font-size: var(--admin-xs); }
+.admin-body .user-cell h2 { font-size: var(--admin-md); }
+.admin-body .badge { font-size: var(--admin-xs); }
+.admin-body .badge-lg { font-size: var(--admin-sm); }
+.admin-body .muted { font-size: var(--admin-sm); }
+.admin-body .alert { font-size: var(--admin-sm); }
+
+/* Pagination, pratinjau gambar, ikon statistik */
+.admin-body .page-link { font-size: var(--admin-sm); }
+.admin-body .image-preview { font-size: var(--admin-sm); }
+.admin-body .stat-icon { font-size: var(--admin-lg); }

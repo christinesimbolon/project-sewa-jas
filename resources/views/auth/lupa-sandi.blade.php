@@ -9,7 +9,7 @@
             <div class="auth-visual">
                 <span class="eyebrow eyebrow-light">Sewajas.tanjungpinang</span>
                 <h2>Lupa kata sandi?</h2>
-                <p>Masukkan email akunmu. Kami akan mengirimkan link untuk membuat kata sandi baru.</p>
+                <p>Masukkan email akunmu. MinJas akan mengirimkan link untuk membuat kata sandi baru.</p>
                 <ul class="auth-benefits">
                     <li>Link berlaku selama 60 menit</li>
                     <li>Kata sandi baru minimal 8 karakter</li>

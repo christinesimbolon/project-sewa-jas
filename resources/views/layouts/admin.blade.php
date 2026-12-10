@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ filemtime(public_path('css/style.css')) }}">
     @stack('head')
 </head>
 <body class="admin-body @yield('body_class')">
@@ -33,8 +33,7 @@
     <aside class="admin-sidebar" id="adminSidebar">
         <div class="admin-brand">
             <a class="brand brand-light" href="{{ route('admin.dashboard') }}">
-                <img class="brand-logo" src="{{ asset('img/logo-sewa-jas.png') }}?v={{ filemtime(public_path('img/logo-sewa-jas.png')) }}" alt="Logo Sewa Jas Tanjungpinang">
-                <span class="brand-text"><strong>Sewa Jas</strong><small>Tanjungpinang</small></span>
+                <img class="brand-logo" src="{{ asset('img/logo-sewa-jas.png') }}?v={{ filemtime(public_path('img/logo-sewa-jas.png')) }}" alt="Logo Sewajas Tanjungpinang">
             </a>
             <button class="sidebar-close" type="button" aria-label="Tutup menu" id="sidebarClose">&times;</button>
         </div>

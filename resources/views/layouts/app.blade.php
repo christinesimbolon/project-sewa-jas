@@ -24,12 +24,8 @@
 
 <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
-        <a class="brand" href="{{ route('beranda') }}" aria-label="Sewa Jas Tanjungpinang - Beranda">
-            <img class="brand-logo" src="{{ asset('img/logo-sewa-jas.png') }}?v={{ filemtime(public_path('img/logo-sewa-jas.png')) }}" alt="Logo Sewa Jas Tanjungpinang">
-            <span class="brand-text">
-                <strong>Sewa Jas</strong>
-                <small>Tanjungpinang</small>
-            </span>
+        <a class="brand" href="{{ route('beranda') }}" aria-label="Sewajas Tanjungpinang - Beranda">
+            <img class="brand-logo" src="{{ asset('img/logo-sewa-jas.png') }}?v={{ filemtime(public_path('img/logo-sewa-jas.png')) }}" alt="Logo Sewajas Tanjungpinang">
         </a>
 
         <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav" id="navToggle">
@@ -46,7 +42,6 @@
             @endauth
             <a href="{{ route('beranda') }}#best-seller">Best Seller</a>
             <a href="{{ route('beranda') }}#momen">Momen</a>
-            <a href="{{ route('katalog') }}">Vest &amp; Dasi</a>
             <a href="{{ route('beranda') }}#testimoni">Testimoni</a>
         </nav>
 
@@ -85,8 +80,7 @@
     <div class="container footer-grid">
         <div class="footer-brand">
             <a class="brand brand-light" href="{{ route('beranda') }}">
-                <img class="brand-logo" src="{{ asset('img/logo-sewa-jas.png') }}?v={{ filemtime(public_path('img/logo-sewa-jas.png')) }}" alt="Logo Sewa Jas Tanjungpinang">
-                <span class="brand-text"><strong>Sewa Jas</strong><small>Tanjungpinang</small></span>
+                <img class="brand-logo" src="{{ asset('img/logo-sewa-jas.png') }}?v={{ filemtime(public_path('img/logo-sewa-jas.png')) }}" alt="Logo Sewajas Tanjungpinang">
             </a>
             <p>Sewa jas online tanpa ribet. Koleksi bersih, wangi, dan disetrika rapi sebelum kamu pakai.</p>
             <div class="footer-social">
@@ -102,7 +96,6 @@
                 <li><a href="{{ route('beranda') }}">Beranda</a></li>
                 <li><a href="{{ route('katalog') }}">Katalog Jas</a></li>
                 <li><a href="{{ route('beranda') }}#momen">Momen Spesial</a></li>
-                <li><a href="{{ route('katalog') }}">Vest &amp; Dasi</a></li>
                 <li><a href="{{ route('beranda') }}#testimoni">Testimoni</a></li>
             </ul>
         </div>
@@ -116,7 +109,7 @@
                 @else
                     <li><a href="{{ route('login') }}">Masuk / Daftar</a></li>
                 @endauth
-                <li><a href="{{ route('beranda') }}#kontak">Hubungi Kami</a></li>
+                <li><a href="{{ route('beranda') }}#kontak">Hubungi MinJas</a></li>
                 <li><a href="{{ route('beranda') }}#faq">Pertanyaan Umum</a></li>
             </ul>
         </div>

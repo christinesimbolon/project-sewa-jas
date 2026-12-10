@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Jas;
 use App\Models\Kategori;
-use App\Models\Testimoni;
+use App\Models\TestimoniManual;
+use App\Services\GoogleMapsReviews;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -32,39 +33,26 @@ class KatalogController extends Controller
             ->sortBy(fn (Jas $jas) => $urutanBestSeller[$jas->nama] ?? 99)
             ->values();
 
-        $testimoniWeb = Testimoni::with(['user', 'jas'])
-            ->latest()
-            ->take(6)
-            ->get()
-            ->map(fn (Testimoni $item) => [
-                'nama' => $item->user->name ?? 'Pelanggan',
-                'jas' => $item->jas->nama ?? null,
-                'rating' => (int) $item->rating,
-                'komentar' => $item->komentar,
-                'tanggal' => $item->created_at,
-            ]);
+        $testimoni = app(GoogleMapsReviews::class)->reviews(6);
 
-        $testimoniManual = \App\Models\TestimoniManual::query()
-            ->orderByDesc('tanggal')
-            ->orderByDesc('id')
-            ->get()
-            ->map(fn (\App\Models\TestimoniManual $item) => [
-                'nama' => $item->nama,
-                'jas' => $item->jas,
-                'rating' => (int) $item->rating,
-                'komentar' => $item->komentar,
-                'tanggal' => $item->tanggal ?? $item->created_at,
-            ]);
+        if ($testimoni->isEmpty()) {
+            $testimoni = TestimoniManual::query()
+                ->where('rating', '>=', 4)
+                ->orderByDesc('tanggal')
+                ->orderByDesc('id')
+                ->take(6)
+                ->get()
+                ->map(fn (TestimoniManual $item) => [
+                    'nama' => $item->nama,
+                    'jas' => $item->jas,
+                    'rating' => (int) $item->rating,
+                    'komentar' => $item->komentar,
+                    'tanggal' => $item->tanggal ?? $item->created_at,
+                    'sumber' => 'Pelanggan MinJas',
+                ]);
+        }
 
-        $testimoni = $testimoniWeb
-            ->concat($testimoniManual)
-            ->sortByDesc('tanggal')
-            ->take(6)
-            ->values();
-
-        $daftarJas = Jas::aktif()->orderBy('nama')->pluck('nama');
-
-        return view('beranda', compact('kategori', 'populer', 'testimoni', 'daftarJas'));
+        return view('beranda', compact('kategori', 'populer', 'testimoni'));
     }
 
     public function katalog(Request $request): View

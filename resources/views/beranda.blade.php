@@ -85,6 +85,74 @@
     </div>
 </section>
 
+<section class="section section-cream" id="testimoni">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Ulasan Google Maps</span>
+                <h2>Apa Kata Pelanggan MinJas?</h2>
+                <p class="section-sub">Ulasan asli pelanggan MinJas di Google Maps. MinJas hanya menampilkan ulasan bintang 4 ke atas.</p>
+            </div>
+            <a class="text-link" href="{{ config('sewajas.google_maps_review') }}" target="_blank" rel="noopener">Lihat di Google Maps &rarr;</a>
+        </div>
+
+        <div class="testimonial-grid">
+            @forelse($testimoni as $item)
+                @php($rating = (int) ($item['rating'] ?? 5))
+                <article class="testimonial-card">
+                    <div class="testimonial-head">
+                        <div class="stars" aria-label="Rating {{ $rating }} dari 5">
+                            @for($i = 1; $i <= 5; $i++)
+                                <span class="{{ $i <= $rating ? 'filled' : '' }}">&#9733;</span>
+                            @endfor
+                        </div>
+                        <span class="testimonial-source">{{ $item['sumber'] ?? 'MinJas' }}</span>
+                    </div>
+                    <p>&ldquo;{{ $item['komentar'] }}&rdquo;</p>
+                    <footer>
+                        <span class="avatar">{{ strtoupper(substr($item['nama'], 0, 1)) }}</span>
+                        <div>
+                            <strong>{{ $item['nama'] }}</strong>
+                            <small>
+                                @if(! empty($item['jas']))
+                                    {{ $item['jas'] }} &middot;
+                                @endif
+                                @if(! empty($item['tanggal']))
+                                    {{ $item['tanggal']->format('d/m/Y') }}
+                                @else
+                                    Pelanggan MinJas
+                                @endif
+                            </small>
+                        </div>
+                    </footer>
+                </article>
+            @empty
+                <div class="empty-state">
+                    <strong>Belum ada ulasan bintang 4 ke atas.</strong>
+                    <p>Ulasan pelanggan akan tampil otomatis dari Google Maps.</p>
+                </div>
+            @endforelse
+        </div>
+
+        <div class="testimoni-google">
+            <div class="testimoni-map">
+                <iframe
+                    title="Lokasi MinJas Sewa Jas Tanjungpinang di Google Maps"
+                    src="{{ config('sewajas.google_maps_embed') }}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="testimoni-google-copy">
+                <span class="eyebrow">Kunjungi toko</span>
+                <h3>Sewa Jas Tanjungpinang</h3>
+                <p>Baca ulasan lengkap dan tinggalkan penilaianmu langsung di Google Maps.</p>
+                <a class="btn btn-primary" href="{{ config('sewajas.google_maps_review') }}" target="_blank" rel="noopener">Buka Ulasan Google Maps</a>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="section section-cream" id="best-seller">
     <div class="container">
         <div class="section-head">
@@ -184,99 +252,6 @@
     </div>
 </section>
 
-<section class="section section-cream" id="testimoni">
-    <div class="container">
-        <div class="section-head">
-            <div>
-                <span class="eyebrow">Kata pelanggan</span>
-                <h2>Testimoni</h2>
-                <p class="section-sub">Pengalaman nyata pelanggan yang sudah menyewa di Sewa Jas Tanjungpinang.</p>
-            </div>
-            @auth
-                @if(auth()->user()->isCustomer())
-                    <a class="text-link" href="{{ route('pesanan.index') }}">Pesanan saya &rarr;</a>
-                @endif
-            @endauth
-        </div>
-
-        @include('layouts.pesan')
-
-        <form class="form testimoni-form" method="POST" action="{{ route('testimoni.publik') }}">
-            @csrf
-            <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-            <div class="testimoni-form-head">
-                <span class="eyebrow">Bagikan pengalamanmu</span>
-                <h3>Tulis Testimoni</h3>
-                <p class="muted">Sudah pernah menyewa? Tulis testimoni di sini — langsung tampil di halaman ini.</p>
-            </div>
-
-            <div class="testimoni-form-grid">
-                <div class="field">
-                    <label for="testimoni-nama">Nama <span class="required">*</span></label>
-                    <input id="testimoni-nama" name="nama" value="{{ old('nama') }}" maxlength="60" placeholder="Nama kamu" required>
-                </div>
-
-                <div class="field">
-                    <label for="testimoni-jas">Jas yang disewa</label>
-                    <select id="testimoni-jas" name="jas">
-                        <option value="">&mdash; Pilih jas (opsional) &mdash;</option>
-                        @foreach($daftarJas as $namaJas)
-                            <option value="{{ $namaJas }}" @selected(old('jas') === $namaJas)>{{ $namaJas }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="testimoni-rating">Rating <span class="required">*</span></label>
-                    <select id="testimoni-rating" name="rating" required>
-                        @for($i = 5; $i >= 1; $i--)
-                            <option value="{{ $i }}" @selected((int) old('rating', 5) === $i)>{{ $i }} bintang</option>
-                        @endfor
-                    </select>
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="testimoni-komentar">Testimoni <span class="required">*</span></label>
-                <textarea id="testimoni-komentar" name="komentar" rows="4" maxlength="600" placeholder="Ceritakan pengalamanmu menyewa di Sewa Jas Tanjungpinang..." required>{{ old('komentar') }}</textarea>
-            </div>
-
-            <button class="btn btn-primary" type="submit">Kirim Testimoni</button>
-        </form>
-
-        <div class="testimonial-grid">
-            @forelse($testimoni as $item)
-                @php($rating = (int) ($item['rating'] ?? 5))
-                <article class="testimonial-card">
-                    <div class="stars" aria-label="Rating {{ $rating }} dari 5">
-                        @for($i = 1; $i <= 5; $i++)
-                            <span class="{{ $i <= $rating ? 'filled' : '' }}">&#9733;</span>
-                        @endfor
-                    </div>
-                    <p>&ldquo;{{ $item['komentar'] }}&rdquo;</p>
-                    <footer>
-                        <span class="avatar">{{ strtoupper(substr($item['nama'], 0, 1)) }}</span>
-                        <div>
-                            <strong>{{ $item['nama'] }}</strong>
-                            <small>
-                                {{ $item['jas'] ?? 'Sewa Jas Tanjungpinang' }} &middot;
-                                {{ $item['tanggal'] ? $item['tanggal']->format('d/m/Y') : 'Baru saja' }}
-                            </small>
-                        </div>
-                    </footer>
-                </article>
-            @empty
-                <div class="empty-state">
-                    <strong>Belum ada testimoni.</strong>
-                    <p>Testimoni dapat ditulis setelah pesananmu selesai.</p>
-                </div>
-            @endforelse
-        </div>
-
-    </div>
-</section>
-
 <section class="section" id="faq">
     <div class="container faq-grid">
         <div>
@@ -291,20 +266,16 @@
                 <p>Bisa. Minimal sewa adalah satu hari dan dihitung per tanggal mulai sampai tanggal selesai.</p>
             </details>
             <details>
-                <summary>Apakah vest dan dasi bisa disewa tanpa jas?</summary>
-                <p>Bisa. Vest dan dasi tersedia sebagai item satuan di katalog, jadi kamu bisa menyewanya tanpa mengambil jas.</p>
-            </details>
-            <details>
                 <summary>Bagaimana cara membayar?</summary>
-                <p>Kami menerima QRIS dan cash di toko. Untuk QRIS, unggah bukti pembayaran melalui halaman pesanan.</p>
+                <p>MinJas menerima QRIS dan cash di toko. Untuk QRIS, unggah bukti pembayaran melalui halaman pesanan.</p>
             </details>
             <details>
                 <summary>Apakah jas sudah bersih?</summary>
                 <p>Ya. Setiap jas dicuci dan disetrika setelah dikembalikan, lalu diperiksa kembali sebelum diserahkan ke pelanggan berikutnya.</p>
             </details>
             <details>
-                <summary>Apakah bisa memesan untuk acara besok?</summary>
-                <p>Bisa, selama stok tersedia. Kami menyarankan memesan minimal 1–2 hari sebelum acara agar ukuran pilihan masih lengkap.</p>
+                <summary>Apakah bisa booking untuk acara besok?</summary>
+                <p>MinJas sarankan segera fitting H-7 hari sebelum acara agar pilihan masih lengkap.</p>
             </details>
         </div>
     </div>

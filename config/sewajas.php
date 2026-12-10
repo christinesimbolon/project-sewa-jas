@@ -45,4 +45,21 @@ return [
         'SEWAJAS_GOOGLE_MAPS_EMBED',
         'https://maps.google.com/maps?q=Batu%20IX%2C%20Perumahan%20Rajawali%20Blok%20B%20Nomor%2004%2C%20Tanjungpinang%2C%20Kepulauan%20Riau&t=&z=16&ie=UTF8&iwloc=&output=embed'
     ),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Google Places API — ulasan otomatis
+    |--------------------------------------------------------------------------
+    | Isi API key dan Place ID agar ulasan Google Maps diambil otomatis oleh
+    | website. Bila keduanya kosong, website memakai testimoni manual dengan
+    | rating 4 ke atas supaya bagian testimoni tidak kosong.
+    */
+    'google_places_api_key' => env('SEWAJAS_GOOGLE_PLACES_API_KEY'),
+
+    'google_place_id' => env('SEWAJAS_GOOGLE_PLACE_ID'),
+
+    'google_place_query' => env(
+        'SEWAJAS_GOOGLE_PLACE_QUERY',
+        'Sewa Jas Tanjungpinang, Batu IX, Perumahan Rajawali Blok B Nomor 04, Tanjungpinang'
+    ),
 ];
