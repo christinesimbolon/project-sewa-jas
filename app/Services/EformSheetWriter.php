@@ -17,6 +17,59 @@ class EformSheetWriter
             return 0;
         }
 
+        $json = $this->kirim([
+            'action' => 'import',
+            'rows' => $this->barisPesanan(),
+            'pengeluaran' => Pengeluaran::orderBy('tanggal')->orderBy('id')->get()
+                ->map(fn (Pengeluaran $p) => [
+                    $p->tanggal->format('d/m/Y'),
+                    $p->kategori,
+                    $p->keterangan ?? '-',
+                    (int) $p->jumlah,
+                ])
+                ->values()
+                ->all(),
+            'cfg' => [
+                'items' => Jas::aktif()->orderBy('nama')->get()
+                    ->map(fn (Jas $j) => ['n' => $j->nama, 'h' => (int) $j->harga_sewa])
+                    ->values()
+                    ->all(),
+                'jam' => '20:00',
+                'dendaPct' => 50,
+            ],
+        ]);
+
+        return (int) ($json['imported'] ?? 0);
+    }
+
+    /** Catat pengembalian dari website ke tab Pengembalian spreadsheet. */
+    public function kembali(Pesanan $pesanan): int
+    {
+        if (app()->runningUnitTests()) {
+            return 0;
+        }
+
+        $jatuhTempo = $pesanan->tanggal_selesai?->copy()->startOfDay();
+        $dikembalikan = ($pesanan->tanggal_dikembalikan ?? today())->copy()->startOfDay();
+        $telat = $jatuhTempo && $dikembalikan->gt($jatuhTempo)
+            ? (int) $jatuhTempo->diffInDays($dikembalikan)
+            : 0;
+
+        $json = $this->kirim([
+            'action' => 'kembali',
+            'id' => $this->idPesanan($pesanan),
+            'telat' => $telat,
+            'denda' => 0,
+            'bayarKembali' => 0,
+            'metodeKembali' => $pesanan->pembayaran?->metode?->label() ?? 'Cash',
+        ]);
+
+        return (int) ($json['updated'] ?? 0);
+    }
+
+    /** @return array<string, mixed> */
+    private function kirim(array $payload): array
+    {
         $url = (string) config('sewajas.eform_api_url');
         if ($url === '') {
             throw new \RuntimeException('SEWAJAS_EFORM_API belum diisi di .env.');
@@ -27,28 +80,9 @@ class EformSheetWriter
             ->withOptions(['curl' => [CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4]])
             ->acceptJson()
             ->asJson()
-            ->post($url, [
-                'action' => 'import',
+            ->post($url, array_merge([
                 'pin' => (string) config('sewajas.eform_pin', '1234'),
-                'rows' => $this->barisPesanan(),
-                'pengeluaran' => Pengeluaran::orderBy('tanggal')->orderBy('id')->get()
-                    ->map(fn (Pengeluaran $p) => [
-                        $p->tanggal->format('d/m/Y'),
-                        $p->kategori,
-                        $p->keterangan ?? '-',
-                        (int) $p->jumlah,
-                    ])
-                    ->values()
-                    ->all(),
-                'cfg' => [
-                    'items' => Jas::aktif()->orderBy('nama')->get()
-                        ->map(fn (Jas $j) => ['n' => $j->nama, 'h' => (int) $j->harga_sewa])
-                        ->values()
-                        ->all(),
-                    'jam' => '20:00',
-                    'dendaPct' => 50,
-                ],
-            ]);
+            ], $payload));
 
         if (! $response->successful()) {
             throw new \RuntimeException('Web App e-form merespons HTTP '.$response->status());
@@ -56,10 +90,15 @@ class EformSheetWriter
 
         $json = $response->json();
         if (! is_array($json) || empty($json['ok'])) {
-            throw new \RuntimeException('Gagal import: '.($json['error'] ?? 'respons tidak dikenal'));
+            throw new \RuntimeException('Gagal '.($payload['action'] ?? 'mengirim').': '.($json['error'] ?? 'respons tidak dikenal'));
         }
 
-        return (int) ($json['imported'] ?? 0);
+        return $json;
+    }
+
+    private function idPesanan(Pesanan $p): string
+    {
+        return 'SJ-'.($p->created_at ?? today())->format('ymd').'-'.str_pad((string) $p->id, 3, '0', STR_PAD_LEFT);
     }
 
     /** @return array<int, array<string, mixed>> */
@@ -72,7 +111,7 @@ class EformSheetWriter
                 $dibayar = (int) ($p->pembayaran?->status?->value === 'diverifikasi' ? $p->total_harga : 0);
 
                 return [
-                    'id' => 'DB-'.$p->id,
+                    'id' => $this->idPesanan($p),
                     'dibuat' => $p->created_at?->format('Y-m-d H:i') ?? '',
                     'status' => $p->status === StatusPesanan::Dikirim ? 'disewa' : ($p->status === StatusPesanan::Selesai ? 'kembali' : 'disewa'),
                     'nama' => $p->user->name,

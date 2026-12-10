@@ -49,11 +49,28 @@
 <div class="finance-grid">
     <section class="finance-panel">
         <h2>Pertumbuhan bisnis</h2>
-        <div class="finance-rows">
-            <div class="finance-row"><span>Modal awal (20 juli)</span><strong>{{ $rupiah($modalAwal) }}</strong></div>
-            <div class="finance-row finance-row-grow"><span>Pemasukan</span><strong>{{ $rupiah($pemasukan) }}</strong></div>
-            <div class="finance-row finance-row-grow"><span>Pengeluaran inventory &amp; aset</span><strong>{{ $rupiah($pengeluaranAset) }}</strong></div>
-            <div class="finance-row finance-row-total"><span>Total aset ini</span><strong>{{ $rupiah($modalAwal + $pemasukan - $pengeluaranAset) }}</strong></div>
+        @php
+            $totalAset = $modalAwal + $pemasukan - $pengeluaranAset;
+            $skala = max(1, $modalAwal, $pemasukan, $pengeluaranAset, $totalAset);
+            $pct = fn ($n) => max(0, min(100, round(((int) $n / $skala) * 100)));
+        @endphp
+        <div class="finance-rows growth-list">
+            <div class="growth-item">
+                <span class="growth-label">Modal awal (20 jas)</span>
+                <strong class="growth-nilai growth-nilai-plain">{{ $rupiah($modalAwal) }}</strong>
+            </div>
+            <div class="growth-item">
+                <span class="growth-label">Pemasukan</span>
+                <div class="growth-track"><div class="growth-bar growth-bar-in" style="width: {{ $pct($pemasukan) }}%"></div><strong class="growth-nilai">{{ $rupiah($pemasukan) }}</strong></div>
+            </div>
+            <div class="growth-item">
+                <span class="growth-label">Pengeluaran inventory &amp; aset</span>
+                <div class="growth-track"><div class="growth-bar growth-bar-out" style="width: {{ $pct($pengeluaranAset) }}%"></div><strong class="growth-nilai">{{ $rupiah($pengeluaranAset) }}</strong></div>
+            </div>
+            <div class="growth-item">
+                <span class="growth-label">Total aset ini</span>
+                <div class="growth-track growth-track-total"><div class="growth-bar growth-bar-total" style="width: {{ $pct($totalAset) }}%"></div><strong class="growth-nilai">{{ $rupiah($totalAset) }}</strong></div>
+            </div>
         </div>
     </section>
 
