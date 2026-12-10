@@ -10,7 +10,7 @@ class CelanaRokSeeder extends Seeder
 {
     /**
      * Katalog celana & rok hitam: Rp 35.000 per hari.
-     * Total stok celana 10 buah dan rok 15 buah.
+     * Ketersediaan dikonfirmasi via WhatsApp saat checkout.
      * Foto ada di public/img/celana-rok/.
      */
     public function run(): void
@@ -20,19 +20,19 @@ class CelanaRokSeeder extends Seeder
         $daftar = [
             'Celana Hitam Pria' => [
                 'gambar' => 'img/celana-rok/celana-hitam-pria.webp',
-                'stok' => 5,
+                'stok' => 0,
             ],
             'Celana Hitam Wanita' => [
                 'gambar' => 'img/celana-rok/celana-hitam-wanita.webp',
-                'stok' => 5,
+                'stok' => 0,
             ],
             'Rok Pendek Wanita' => [
                 'gambar' => 'img/celana-rok/rok-pendek-wanita.webp',
-                'stok' => 7,
+                'stok' => 0,
             ],
             'Rok Panjang Wanita' => [
                 'gambar' => 'img/celana-rok/rok-panjang-wanita.webp',
-                'stok' => 8,
+                'stok' => 0,
             ],
         ];
 

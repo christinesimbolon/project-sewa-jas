@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class BrossSeeder extends Seeder
 {
     /**
-     * Katalog bross: Rp 10.000 per hari, dengan stok 5 buah.
+     * Katalog bross: Rp 10.000 per hari. Ketersediaan dikonfirmasi via WhatsApp.
      * Foto ada di public/img/bross/bross1.webp.
      */
     public function run(): void
@@ -24,7 +24,7 @@ class BrossSeeder extends Seeder
                 'deskripsi' => 'Bross untuk mempercantik lapel jas. Bersih dan siap pakai. Sewa Rp 10.000 per hari.',
                 'ukuran' => 'All Size',
                 'harga_sewa' => 10000,
-                'stok' => 5,
+                'stok' => 0,
                 'gambar' => file_exists(public_path($gambar)) ? $gambar : null,
                 'is_aktif' => true,
             ],

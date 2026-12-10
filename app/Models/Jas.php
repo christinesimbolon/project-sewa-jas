@@ -19,7 +19,7 @@ class Jas extends Model
      * Kategori yang disewa langsung tanpa pengelolaan stok.
      * Ketersediaan semua kategori dikonfirmasi lewat WhatsApp saat checkout.
      */
-    public const KATEGORI_TANPA_STOK = ['jas-formal', 'vest', 'dasi', 'kemeja', 'pantofel'];
+    public const KATEGORI_TANPA_STOK = ['jas-formal', 'vest', 'dasi', 'kemeja', 'pantofel', 'celanarok', 'bross'];
 
     /** Kategori yang fotonya ditampilkan utuh agar tidak terpotong. */
     public const KATEGORI_FOTO_UTUH = ['kemeja', 'pantofel'];
