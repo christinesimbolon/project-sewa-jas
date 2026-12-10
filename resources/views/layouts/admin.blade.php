@@ -9,7 +9,7 @@
         ['route' => 'admin.pengguna.index', 'aktif' => 'admin.pengguna.*', 'label' => 'Data Pengguna', 'ikon' => 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'],
         ['route' => 'admin.testimoni.index', 'aktif' => 'admin.testimoni.*', 'label' => 'Testimoni', 'ikon' => 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5'],
         ['route' => 'admin.pengeluaran.index', 'aktif' => 'admin.pengeluaran.*', 'label' => 'Pengeluaran', 'ikon' => 'M12 3v18m6-15H9a3 3 0 000 6h6a3 3 0 010 6H5'],
-        ['route' => 'admin.laporan', 'aktif' => 'admin.laporan', 'label' => 'Laporan Transaksi', 'ikon' => 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h4'],
+        ['route' => 'admin.laporan', 'aktif' => 'admin.laporan', 'label' => 'Laporan', 'ikon' => 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h4'],
         ['route' => 'admin.ekspor.index', 'aktif' => 'admin.ekspor.*', 'label' => 'Ekspor Harian', 'ikon' => 'M12 3v12m0 0l-4-4m4 4l4-4M5 21h14'],
     ];
 @endphp
@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     @stack('head')
 </head>
-<body class="admin-body">
+<body class="admin-body @yield('body_class')">
 <a class="skip-link" href="#konten-admin">Lewati ke konten</a>
 
 <div class="admin-shell">
@@ -95,17 +95,25 @@
         const overlay = document.getElementById('adminOverlay');
 
         const setOpen = (open) => body.classList.toggle('sidebar-open', open);
+        const layarBesar = () => window.matchMedia('(min-width: 961px)').matches;
+        const tutupSidebar = () => {
+            if (layarBesar()) body.classList.remove('sidebar-closed');
+            else setOpen(false);
+        };
 
-        openBtn?.addEventListener('click', () => setOpen(!body.classList.contains('sidebar-open')));
-        closeBtn?.addEventListener('click', () => setOpen(false));
-        overlay?.addEventListener('click', () => setOpen(false));
+        openBtn?.addEventListener('click', () => {
+            if (layarBesar()) body.classList.toggle('sidebar-closed');
+            else setOpen(!body.classList.contains('sidebar-open'));
+        });
+        closeBtn?.addEventListener('click', tutupSidebar);
+        overlay?.addEventListener('click', tutupSidebar);
 
         document.querySelectorAll('.admin-nav a').forEach((link) => {
-            link.addEventListener('click', () => setOpen(false));
+            link.addEventListener('click', tutupSidebar);
         });
 
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') setOpen(false);
+            if (event.key === 'Escape') tutupSidebar();
         });
     })();
 </script>

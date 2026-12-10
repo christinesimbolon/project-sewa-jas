@@ -1,0 +1,109 @@
+@extends('layouts.admin')
+
+@section('body_class', 'sheet-page')
+@section('judul', 'Laporan')
+@section('subjudul', 'Laporan operasional Sewa Jas Tanjungpinang.')
+
+@section('isi')
+@php
+    $rupiah = fn ($n) => 'Rp '.number_format((int) $n, 0, ',', '.');
+    $wa = function ($hp, $nama, $produk) {
+        $nomor = preg_replace('/\D+/', '', (string) $hp) ?: '';
+        if (str_starts_with($nomor, '0')) { $nomor = '62'.substr($nomor, 1); }
+        elseif (str_starts_with($nomor, '8')) { $nomor = '62'.$nomor; }
+        $pesan = 'Halo Kak '.$nama.', MinJas mengingatkan pengembalian '.$produk.'. Mohon konfirmasinya ya. Terima kasih!';
+        return 'https://wa.me/'.$nomor.'?text='.rawurlencode($pesan);
+    };
+    $maks = max(1, (int) $chart->max(fn ($c) => max($c['pendapatan'], $c['pengeluaran'])));
+@endphp
+
+@if($error)
+    <div class="alert alert-warning"><strong>Gagal memuat spreadsheet:</strong> {{ $error }}</div>
+@endif
+
+<header class="finance-head">
+    <div class="finance-head-title">
+        <h1>Sewa Jas Tanjungpinang</h1>
+        <p>Diperbarui {{ now()->format('d/m/Y H:i') }}</p>
+    </div>
+    <form class="finance-filter" method="GET" action="{{ route('admin.laporan') }}">
+        <span class="badge badge-info">Bulan lalu</span>
+        <label>Dari <input type="date" name="dari" value="{{ $awal->toDateString() }}"></label>
+        <label>Sampai <input type="date" name="sampai" value="{{ $akhir->toDateString() }}"></label>
+        <button class="btn btn-primary btn-sm" type="submit">Mutakhirkan data</button>
+    </form>
+</header>
+
+<div class="finance-cards">
+    <article class="finance-card"><span>Pendapatan</span><strong>{{ $rupiah($pendapatan) }}</strong></article>
+    <article class="finance-card"><span>Pengeluaran</span><strong>{{ $rupiah($pengeluaran) }}</strong></article>
+    <article class="finance-card {{ $laba < 0 ? 'finance-card-laba' : '' }}"><span>Laba</span><strong>{{ $rupiah($laba) }}</strong></article>
+    <article class="finance-card"><span>Belum dikembalikan</span><strong>{{ $belum->count() }} orang</strong></article>
+</div>
+
+<div class="finance-grid">
+    <section class="finance-panel">
+        <h2>Pertumbuhan bisnis</h2>
+        <div class="finance-rows">
+            <div class="finance-row"><span>Modal awal (20 jas)</span><strong>{{ $rupiah($modal) }}</strong></div>
+            <div class="finance-row"><span>Pemasukan</span><strong>{{ $rupiah($pemasukan) }}</strong></div>
+            <div class="finance-row"><span>Pengeluaran inventory &amp; aset</span><strong>{{ $rupiah($pengeluaranSemua) }}</strong></div>
+            <div class="finance-row finance-row-total"><span>Total aset ini</span><strong>{{ $rupiah($modal + $pemasukan - $pengeluaranSemua) }}</strong></div>
+        </div>
+    </section>
+
+    <section class="finance-panel">
+        <h2>Pendapatan &amp; pengeluaran (6 bulan terakhir)</h2>
+        <div class="finance-chart">
+            @foreach($chart as $item)
+                <div class="finance-chart-col">
+                    <div class="finance-chart-bars">
+                        <div class="finance-chart-bar finance-chart-bar-in" style="height: {{ max(4, round($item['pendapatan'] / $maks * 100)) }}%" title="Pendapatan {{ $rupiah($item['pendapatan']) }}"></div>
+                        <div class="finance-chart-bar finance-chart-bar-out" style="height: {{ max(4, round($item['pengeluaran'] / $maks * 100)) }}%" title="Pengeluaran {{ $rupiah($item['pengeluaran']) }}"></div>
+                    </div>
+                    <span>{{ $item['label'] }}</span>
+                </div>
+            @endforeach
+        </div>
+        <div class="finance-legend">
+            <span><i class="legend-in"></i> Pendapatan</span>
+            <span><i class="legend-out"></i> Pengeluaran</span>
+        </div>
+    </section>
+
+    <section class="finance-panel panel-best">
+        <h2>Best seller</h2>
+        @forelse($bestSeller as $nama => $jumlah)
+            <div class="finance-seller">
+                <span>{{ $nama }}</span>
+                <div class="finance-seller-track"><div style="width: {{ max(8, round($jumlah / max(1, $bestSeller->max()) * 100)) }}%"></div></div>
+                <strong>{{ $jumlah }}x</strong>
+            </div>
+        @empty
+            <p class="muted">Belum ada sewa pada rentang ini.</p>
+        @endforelse
+    </section>
+</div>
+
+<section class="finance-panel">
+    <h2>Belum mengembalikan</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead><tr><th>Customer</th><th>Produk</th><th>Jatuh tempo</th><th>Reminder</th></tr></thead>
+            <tbody>
+                @forelse($belum as $r)
+                    <tr>
+                        <td><strong>{{ $r['nama'] ?? '-' }}</strong></td>
+                        <td>{{ $r['itemsTxt'] ?? '-' }} · {{ $r['ukuran'] ?? '-' }}</td>
+                        <td>{{ $r['kembali_fmt'] ?? ($r['kembali'] ?? '-') }}</td>
+                        <td><a class="btn btn-primary btn-xs" target="_blank" rel="noopener" href="{{ $wa($r['hp'] ?? '', $r['nama'] ?? '', $r['itemsTxt'] ?? '') }}">Kirim WA</a></td>
+                    </tr>
+                @empty
+                    <tr><td colspan="4" class="table-empty">Semua jas sudah kembali.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@endsection

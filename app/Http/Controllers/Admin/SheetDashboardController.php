@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Jas;
+use App\Models\Pengeluaran;
 use App\Services\EformSheetReader;
 use App\Services\EformSheetWriter;
 use Illuminate\Http\RedirectResponse;
@@ -72,6 +74,8 @@ class SheetDashboardController extends Controller
             return 'https://wa.me/'.$nomor.'?text='.rawurlencode($pesan);
         };
 
+        $harga = Jas::aktif()->orderBy('nama')->get();
+
         return view('admin.sheet-dashboard', compact(
             'rows',
             'difilter',
@@ -83,6 +87,7 @@ class SheetDashboardController extends Controller
             'belum',
             'bestSeller',
             'waUrl',
+            'harga',
         ));
     }
 
@@ -111,6 +116,92 @@ class SheetDashboardController extends Controller
         $waktu = strtotime($teks);
 
         return $waktu ? Carbon::createFromTimestamp($waktu) : null;
+    }
+
+    public function laporan(Request $request, EformSheetReader $reader): View
+    {
+        $error = null;
+        $rows = collect();
+
+        try {
+            $rows = $reader->ambil()['rows']->map(function ($r) {
+                $kembali = $this->parseTanggal($r['kembali'] ?? $r['tanggal_selesai'] ?? null);
+                $r['kembali_fmt'] = $kembali?->locale('id')->translatedFormat('l, d F Y') ?: '-';
+                $r['jam_fmt'] = $this->jam($r['jam'] ?? null);
+
+                return $r;
+            });
+        } catch (\Throwable $e) {
+            $error = $e->getMessage();
+        }
+
+        $awal = $request->filled('dari')
+            ? Carbon::parse($request->input('dari'))->startOfDay()
+            : now()->subMonth()->startOfMonth();
+        $akhir = $request->filled('sampai')
+            ? Carbon::parse($request->input('sampai'))->endOfDay()
+            : now()->subMonth()->endOfMonth();
+
+        $difilter = $rows->filter(function ($r) use ($awal, $akhir) {
+            $tgl = $this->parseTanggal($r['ambil'] ?? $r['dibuat'] ?? null);
+            if (! $tgl) {
+                return false;
+            }
+            if ($tgl->lt($awal)) {
+                return false;
+            }
+
+            return $tgl->lte($akhir);
+        });
+
+        $pendapatan = (int) $difilter->sum(fn ($r) => (int) ($r['total'] ?? 0));
+        $pengeluaran = (int) Pengeluaran::whereBetween('tanggal', [$awal->toDateString(), $akhir->toDateString()])->sum('jumlah');
+        $laba = $pendapatan - $pengeluaran;
+        $belum = $rows->filter(fn ($r) => ($r['status'] ?? 'disewa') === 'disewa');
+
+        $pemasukan = (int) $rows->sum(fn ($r) => (int) ($r['total'] ?? 0));
+        $pengeluaranSemua = (int) Pengeluaran::sum('jumlah');
+        $modal = (int) config('sewajas.modal_awal', 1500000);
+
+        $labelBulanan = collect(range(5, 0))
+            ->map(fn ($i) => $akhir->copy()->startOfMonth()->subMonths($i))
+            ->mapWithKeys(fn ($b) => [$b->format('Y-m') => $b->translatedFormat('M')]);
+
+        $chart = $labelBulanan->map(function ($label, $key) use ($rows) {
+            return [
+                'label' => $label,
+                'pendapatan' => (int) $rows->filter(function ($r) use ($key) {
+                    $t = $this->parseTanggal($r['ambil'] ?? $r['dibuat'] ?? null);
+
+                    return $t && $t->format('Y-m') === $key;
+                })->sum(fn ($r) => (int) ($r['total'] ?? 0)),
+                'pengeluaran' => (int) Pengeluaran::whereYear('tanggal', substr($key, 0, 4))
+                    ->whereMonth('tanggal', substr($key, 5, 2))
+                    ->sum('jumlah'),
+            ];
+        });
+
+        $bestSeller = $difilter
+            ->flatMap(fn ($r) => array_map('trim', explode(',', (string) ($r['itemsTxt'] ?? ''))))
+            ->filter()
+            ->countBy()
+            ->sortDesc()
+            ->take(6);
+
+        $stok = Jas::aktif()->with('kategori')->get()
+            ->map(fn (Jas $j) => [
+                'nama' => $j->nama,
+                'stok' => (int) $j->stok,
+                'disewa' => (int) $belum->filter(fn ($r) => str_contains((string) ($r['itemsTxt'] ?? ''), $j->nama))->count(),
+            ]);
+
+        $harga = Jas::aktif()->orderBy('nama')->get();
+
+        return view('admin.laporan-dashboard', compact(
+            'rows', 'difilter', 'error', 'awal', 'akhir', 'pendapatan', 'pengeluaran',
+            'laba', 'belum', 'pemasukan', 'pengeluaranSemua', 'modal', 'labelBulanan',
+            'chart', 'bestSeller', 'stok', 'harga',
+        ));
     }
 
     public function sinkron(EformSheetWriter $writer): RedirectResponse
