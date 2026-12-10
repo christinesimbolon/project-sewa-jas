@@ -55,7 +55,7 @@
 </div>
 
 <div class="finance-grid">
-    <section class="finance-panel">
+    <section class="finance-panel panel-growth">
         <h2>Pertumbuhan bisnis</h2>
         @php
             $totalAset = $modal + $pemasukan - $pengeluaranSemua;
@@ -82,7 +82,7 @@
         </div>
     </section>
 
-    <section class="finance-panel">
+    <section class="finance-panel panel-chart">
         <h2>Pendapatan &amp; pengeluaran (6 bulan terakhir)</h2>
         <div class="finance-chart">
             @foreach($chart as $item)

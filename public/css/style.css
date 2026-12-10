@@ -1738,6 +1738,36 @@ a.stat-card:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md);
 .finance-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; }
 .legend-in { background: var(--maroon-700); }
 .legend-out { background: #111827; }
+
+/* Card Pertumbuhan bisnis & grafik dibuat lebih tinggi ke bawah.
+   Lebar/kolom tidak diubah; hanya tinggi dan ruang konten. */
+.finance-panel.panel-growth,
+.finance-panel.panel-chart {
+    min-height: 360px;
+}
+body.sheet-page .finance-grid .finance-panel.panel-growth,
+body.sheet-page .finance-grid .finance-panel.panel-chart {
+    height: auto;
+    min-height: 360px;
+}
+.finance-panel.panel-chart .finance-chart {
+    flex: 1;
+    height: auto;
+    min-height: 190px;
+}
+.finance-panel.panel-growth .growth-list {
+    flex: 1;
+    align-content: space-between;
+}
+@media (max-width: 700px) {
+    .finance-panel.panel-growth,
+    .finance-panel.panel-chart,
+    body.sheet-page .finance-grid .finance-panel.panel-growth,
+    body.sheet-page .finance-grid .finance-panel.panel-chart {
+        min-height: 300px;
+    }
+}
+
 .finance-seller { display: grid; grid-template-columns: 1fr 2fr 35px; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; }
 .finance-seller-track { height: 8px; border-radius: 99px; background: var(--cream-200); overflow: hidden; }
 .finance-seller-track div { height: 100%; border-radius: 99px; background: var(--maroon-700); }
