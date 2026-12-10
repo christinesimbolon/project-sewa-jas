@@ -19,7 +19,7 @@
             <a class="text-link" href="{{ route('admin.pengeluaran.index') }}">Reset</a>
         @endif
     </form>
-    <a class="btn btn-outline btn-sm" href="{{ route('admin.ekspor.keuangan', array_filter(request()->only('dari', 'sampai'))) }}">Ekspor Spreadsheet</a>
+    <a class="btn btn-outline btn-sm" href="{{ route('admin.ekspor.pengeluaran', array_filter(request()->only('dari', 'sampai'))) }}">Ekspor Excel</a>
 </div>
 
 <section class="panel">

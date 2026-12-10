@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\StatusPesanan;
 use App\Models\Jas;
+use App\Models\Pengeluaran;
 use App\Models\Pesanan;
 use Illuminate\Support\Facades\Http;
 
@@ -30,6 +31,15 @@ class EformSheetWriter
                 'action' => 'import',
                 'pin' => (string) config('sewajas.eform_pin', '1234'),
                 'rows' => $this->barisPesanan(),
+                'pengeluaran' => Pengeluaran::orderBy('tanggal')->orderBy('id')->get()
+                    ->map(fn (Pengeluaran $p) => [
+                        $p->tanggal->format('d/m/Y'),
+                        $p->kategori,
+                        $p->keterangan ?? '-',
+                        (int) $p->jumlah,
+                    ])
+                    ->values()
+                    ->all(),
                 'cfg' => [
                     'items' => Jas::aktif()->orderBy('nama')->get()
                         ->map(fn (Jas $j) => ['n' => $j->nama, 'h' => (int) $j->harga_sewa])

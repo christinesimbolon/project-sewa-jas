@@ -176,6 +176,26 @@ class EksporController extends Controller
         );
     }
 
+    public function pengeluaran(Request $request): BinaryFileResponse
+    {
+        $awal = $request->filled('dari')
+            ? Carbon::parse($request->input('dari'))->startOfDay()
+            : now()->startOfMonth();
+
+        $akhir = $request->filled('sampai')
+            ? Carbon::parse($request->input('sampai'))->endOfDay()
+            : now()->endOfMonth();
+
+        $data = $this->eksporData->pengeluaran($awal, $akhir);
+
+        return XlsxExporter::unduh(
+            'data-pengeluaran-'.$awal->format('Ymd').'-'.$akhir->format('Ymd'),
+            $data['kolom'],
+            $data['baris'],
+            'Data Pengeluaran',
+        );
+    }
+
     public function google(Request $request): RedirectResponse
     {
         $awal = $request->filled('dari')

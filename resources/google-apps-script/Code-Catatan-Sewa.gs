@@ -8,6 +8,7 @@ const SHEET_SEWA = 'Data Sewa';
 const SHEET_CFG = 'Pengaturan';
 const SHEET_KEMBALI = 'Pengembalian';
 const SHEET_WEBDB = 'WebDB';
+const SHEET_WEB_PENGELUARAN = 'Web_Pengeluaran';
 const SHEET_MASTER = 'Master';
 const PIN_DEFAULT = '1234';
 
@@ -35,7 +36,7 @@ function doPost(e) {
     else if (action === 'add') hasil = { ok: true, id: tambahSewa(req) };
     else if (action === 'kembali') hasil = { ok: true, updated: tandaiKembali(req) };
     else if (action === 'saveCfg') hasil = { ok: true, cfg: simpanCfg(req.cfg || {}) };
-    else if (action === 'import') hasil = { ok: true, imported: imporDariWebsite(req.rows || [], req.cfg || {}) };
+    else if (action === 'import') hasil = { ok: true, imported: imporDariWebsite(req.rows || [], req.cfg || {}, req.pengeluaran || []) };
     else hasil = { ok: false, error: 'Action tidak dikenal: ' + action };
 
     return balas(hasil);
@@ -218,7 +219,7 @@ function simpanCfg(cfg) {
 
 /* ---------- import dari database website ---------- */
 
-function imporDariWebsite(rows, cfg) {
+function imporDariWebsite(rows, cfg, pengeluaran) {
   const sheet = pastikanSheet(SHEET_WEBDB, HEADER_SEWA);
   let jumlah = 0;
 
@@ -240,7 +241,18 @@ function imporDariWebsite(rows, cfg) {
   });
 
   if (cfg && Array.isArray(cfg.items)) simpanCfg(cfg);
+  imporPengeluaran(pengeluaran || []);
   return jumlah;
+}
+
+function imporPengeluaran(rows) {
+  const sheet = pastikanSheet(SHEET_WEB_PENGELUARAN, ['Tanggal', 'Kategori', 'Keterangan', 'Jumlah (Rp)']);
+  sheet.getRange(2, 1, Math.max(1, sheet.getLastRow() - 1), 4).clearContent();
+  rows.forEach(function (r) {
+    sheet.appendRow([
+      String(r[0] || ''), String(r[1] || ''), String(r[2] || ''), angka(r[3]),
+    ]);
+  });
 }
 
 /* ---------- Master (QUERY gabungan) ---------- */

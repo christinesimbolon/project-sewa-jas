@@ -127,7 +127,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::delete('/pengeluaran/{pengeluaran}', [Admin\PengeluaranController::class, 'destroy'])->name('pengeluaran.destroy');
 
     // Laporan
-    Route::get('/laporan', [Admin\LaporanController::class, 'index'])->name('laporan');
+    Route::get('/laporan', [Admin\SheetDashboardController::class, 'laporan'])->name('laporan');
 
     // Ekspor Excel (.xlsx)
     Route::get('/ekspor', [Admin\EksporController::class, 'index'])->name('ekspor.index');
@@ -138,6 +138,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/ekspor/pembayaran', [Admin\EksporController::class, 'pembayaran'])->name('ekspor.pembayaran');
     Route::get('/ekspor/laporan', [Admin\EksporController::class, 'laporan'])->name('ekspor.laporan');
     Route::get('/ekspor/keuangan', [Admin\EksporController::class, 'keuangan'])->name('ekspor.keuangan');
+    Route::get('/ekspor/pengeluaran', [Admin\EksporController::class, 'pengeluaran'])->name('ekspor.pengeluaran');
     Route::post('/ekspor/google', [Admin\EksporController::class, 'google'])->name('ekspor.google');
     Route::post('/ekspor/google-owner', [Admin\EksporController::class, 'googleOwner'])->name('ekspor.google-owner');
 });

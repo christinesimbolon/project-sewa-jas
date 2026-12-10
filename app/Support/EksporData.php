@@ -217,4 +217,24 @@ class EksporData
             'baris_pengeluaran' => $pengeluaran,
         ];
     }
+
+    /** Ekspor pengeluaran saja, sesuai format Tanggal | Kategori | Keterangan | Jumlah (Rp). */
+    public function pengeluaran(Carbon $awal, Carbon $akhir): array
+    {
+        $baris = Pengeluaran::whereBetween('tanggal', [$awal->toDateString(), $akhir->toDateString()])
+            ->orderBy('tanggal')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Pengeluaran $p) => [
+                $p->tanggal->format('d/m/Y'),
+                $p->kategori,
+                $p->keterangan ?: '-',
+                (int) $p->jumlah,
+            ]);
+
+        return [
+            'kolom' => ['Tanggal', 'Kategori', 'Keterangan', 'Jumlah (Rp)'],
+            'baris' => $baris,
+        ];
+    }
 }
