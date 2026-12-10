@@ -32,6 +32,13 @@
     </div>
 @endif
 
+@if($terlambat->isNotEmpty())
+    <div class="alert alert-warning">
+        <strong>Perhatian:</strong> {{ $terlambat->count() }} customer terlambat mengembalikan jas.
+        <a href="#belum-mengembalikan">Lihat daftar keterlambatan &rarr;</a>
+    </div>
+@endif
+
 <div class="finance-cards">
     <article class="finance-card">
         <span>Pendapatan (periode ini)</span>
@@ -44,6 +51,9 @@
     <article class="finance-card">
         <span>Belum dikembalikan</span>
         <strong>{{ $belum->count() }} orang</strong>
+        @if($terlambat->isNotEmpty())
+            <small class="text-danger">{{ $terlambat->count() }} di antaranya terlambat</small>
+        @endif
     </article>
     <article class="finance-card finance-card-laba">
         <span>Item terlaris</span>
@@ -82,7 +92,7 @@
     </section>
 </div>
 
-<section class="finance-panel">
+<section class="finance-panel" id="belum-mengembalikan">
     <h2>Belum mengembalikan</h2>
     <div class="table-wrap">
         <table class="data-table">
@@ -92,17 +102,25 @@
                     <th>Produk</th>
                     <th>Ambil</th>
                     <th>Jatuh tempo</th>
+                    <th>Telat</th>
                     <th>Total</th>
                     <th>Reminder</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse($belum as $r)
+                @forelse($belum->sortByDesc('telat') as $r)
                     <tr>
                         <td><strong>{{ $r['nama'] ?? '-' }}</strong></td>
                         <td>{{ $r['itemsTxt'] ?? '-' }} · {{ $r['ukuran'] ?? '-' }}</td>
                         <td>{{ $r['ambil_fmt'] ?? '-' }}</td>
                         <td>{{ $r['kembali_fmt'] ?? '-' }} · jam {{ $r['jam_fmt'] ?? '-' }}</td>
+                        <td>
+                            @if(($r['telat'] ?? 0) > 0)
+                                <strong class="text-danger">{{ $r['telat'] }} hari</strong>
+                            @else
+                                <span class="muted">-</span>
+                            @endif
+                        </td>
                         <td>{{ $rupiah($r['total'] ?? 0) }}</td>
                         <td>
                             <a class="btn btn-primary btn-xs" target="_blank" rel="noopener"
@@ -110,7 +128,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="table-empty">Semua jas sudah kembali.</td></tr>
+                    <tr><td colspan="7" class="table-empty">Semua jas sudah kembali.</td></tr>
                 @endforelse
             </tbody>
         </table>

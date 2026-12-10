@@ -21,6 +21,13 @@
     <div class="alert alert-warning"><strong>Gagal memuat spreadsheet:</strong> {{ $error }}</div>
 @endif
 
+@if($terlambat->isNotEmpty())
+    <div class="alert alert-warning">
+        <strong>Perhatian:</strong> {{ $terlambat->count() }} customer terlambat mengembalikan jas.
+        <a href="#belum-mengembalikan">Lihat daftar keterlambatan &rarr;</a>
+    </div>
+@endif
+
 <header class="finance-head">
     <div class="finance-head-title">
         <h1>Sewa Jas Tanjungpinang</h1>
@@ -38,7 +45,13 @@
     <article class="finance-card"><span>Pendapatan</span><strong>{{ $rupiah($pendapatan) }}</strong></article>
     <article class="finance-card"><span>Pengeluaran</span><strong>{{ $rupiah($pengeluaran) }}</strong></article>
     <article class="finance-card {{ $laba < 0 ? 'finance-card-laba' : '' }}"><span>Laba</span><strong>{{ $rupiah($laba) }}</strong></article>
-    <article class="finance-card"><span>Belum dikembalikan</span><strong>{{ $belum->count() }} orang</strong></article>
+    <article class="finance-card">
+        <span>Belum dikembalikan</span>
+        <strong>{{ $belum->count() }} orang</strong>
+        @if($terlambat->isNotEmpty())
+            <small class="text-danger">{{ $terlambat->count() }} di antaranya terlambat</small>
+        @endif
+    </article>
 </div>
 
 <div class="finance-grid">
@@ -85,21 +98,28 @@
     </section>
 </div>
 
-<section class="finance-panel">
+<section class="finance-panel" id="belum-mengembalikan">
     <h2>Belum mengembalikan</h2>
     <div class="table-wrap">
         <table class="data-table">
-            <thead><tr><th>Customer</th><th>Produk</th><th>Jatuh tempo</th><th>Reminder</th></tr></thead>
+            <thead><tr><th>Customer</th><th>Produk</th><th>Jatuh tempo</th><th>Telat</th><th>Reminder</th></tr></thead>
             <tbody>
-                @forelse($belum as $r)
+                @forelse($belum->sortByDesc('telat') as $r)
                     <tr>
                         <td><strong>{{ $r['nama'] ?? '-' }}</strong></td>
                         <td>{{ $r['itemsTxt'] ?? '-' }} · {{ $r['ukuran'] ?? '-' }}</td>
                         <td>{{ $r['kembali_fmt'] ?? ($r['kembali'] ?? '-') }}</td>
+                        <td>
+                            @if(($r['telat'] ?? 0) > 0)
+                                <strong class="text-danger">{{ $r['telat'] }} hari</strong>
+                            @else
+                                <span class="muted">-</span>
+                            @endif
+                        </td>
                         <td><a class="btn btn-primary btn-xs" target="_blank" rel="noopener" href="{{ $wa($r['hp'] ?? '', $r['nama'] ?? '', $r['itemsTxt'] ?? '') }}">Kirim WA</a></td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="table-empty">Semua jas sudah kembali.</td></tr>
+                    <tr><td colspan="5" class="table-empty">Semua jas sudah kembali.</td></tr>
                 @endforelse
             </tbody>
         </table>

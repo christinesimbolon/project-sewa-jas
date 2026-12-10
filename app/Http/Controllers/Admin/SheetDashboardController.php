@@ -19,16 +19,18 @@ class SheetDashboardController extends Controller
         $error = null;
         $rows = collect();
         $cfg = [];
+        $hariIni = now()->startOfDay();
 
         try {
             $data = $reader->ambil();
-            $rows = $data['rows']->map(function ($r) {
+            $rows = $data['rows']->map(function ($r) use ($hariIni) {
                 $ambil = $this->parseTanggal($r['ambil'] ?? null);
-                $kembali = $this->parseTanggal($r['kembali'] ?? null);
+                $kembali = $this->parseTanggal($r['kembali'] ?? $r['tanggal_selesai'] ?? null);
 
                 $r['ambil_fmt'] = $ambil?->locale('id')->translatedFormat('l, d F Y') ?: '-';
                 $r['kembali_fmt'] = $kembali?->locale('id')->translatedFormat('l, d F Y') ?: '-';
                 $r['jam_fmt'] = $this->jam($r['jam'] ?? null);
+                $r['telat'] = $this->hariTerlambat($kembali, $r['status'] ?? 'disewa', $hariIni);
 
                 return $r;
             });
@@ -54,6 +56,7 @@ class SheetDashboardController extends Controller
 
         $pendapatan = (int) $difilter->sum(fn ($r) => (int) ($r['total'] ?? 0));
         $belum = $rows->filter(fn ($r) => ($r['status'] ?? '') !== 'kembali');
+        $terlambat = $rows->filter(fn ($r) => ($r['telat'] ?? 0) > 0);
 
         $bestSeller = $difilter
             ->flatMap(fn ($r) => array_map('trim', explode(',', (string) ($r['itemsTxt'] ?? ''))))
@@ -85,6 +88,7 @@ class SheetDashboardController extends Controller
             'akhir',
             'pendapatan',
             'belum',
+            'terlambat',
             'bestSeller',
             'waUrl',
             'harga',
@@ -101,6 +105,15 @@ class SheetDashboardController extends Controller
         $waktu = strtotime($teks);
 
         return $waktu ? date('H:i', $waktu) : '-';
+    }
+
+    private function hariTerlambat(?Carbon $jatuhTempo, string $status, Carbon $hariIni): int
+    {
+        if (! $jatuhTempo || $status === 'kembali' || ! $jatuhTempo->lt($hariIni)) {
+            return 0;
+        }
+
+        return (int) $jatuhTempo->copy()->startOfDay()->diffInDays($hariIni);
     }
 
     private function parseTanggal(mixed $nilai): ?Carbon
@@ -122,12 +135,14 @@ class SheetDashboardController extends Controller
     {
         $error = null;
         $rows = collect();
+        $hariIni = now()->startOfDay();
 
         try {
-            $rows = $reader->ambil()['rows']->map(function ($r) {
+            $rows = $reader->ambil()['rows']->map(function ($r) use ($hariIni) {
                 $kembali = $this->parseTanggal($r['kembali'] ?? $r['tanggal_selesai'] ?? null);
                 $r['kembali_fmt'] = $kembali?->locale('id')->translatedFormat('l, d F Y') ?: '-';
                 $r['jam_fmt'] = $this->jam($r['jam'] ?? null);
+                $r['telat'] = $this->hariTerlambat($kembali, $r['status'] ?? 'disewa', $hariIni);
 
                 return $r;
             });
@@ -158,6 +173,7 @@ class SheetDashboardController extends Controller
         $pengeluaran = (int) Pengeluaran::whereBetween('tanggal', [$awal->toDateString(), $akhir->toDateString()])->sum('jumlah');
         $laba = $pendapatan - $pengeluaran;
         $belum = $rows->filter(fn ($r) => ($r['status'] ?? 'disewa') === 'disewa');
+        $terlambat = $rows->filter(fn ($r) => ($r['telat'] ?? 0) > 0);
 
         $pemasukan = (int) $rows->sum(fn ($r) => (int) ($r['total'] ?? 0));
         $pengeluaranSemua = (int) Pengeluaran::sum('jumlah');
@@ -199,7 +215,7 @@ class SheetDashboardController extends Controller
 
         return view('admin.laporan-dashboard', compact(
             'rows', 'difilter', 'error', 'awal', 'akhir', 'pendapatan', 'pengeluaran',
-            'laba', 'belum', 'pemasukan', 'pengeluaranSemua', 'modal', 'labelBulanan',
+            'laba', 'belum', 'terlambat', 'pemasukan', 'pengeluaranSemua', 'modal', 'labelBulanan',
             'chart', 'bestSeller', 'stok', 'harga',
         ));
     }

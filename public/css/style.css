@@ -1657,6 +1657,7 @@ a.stat-card:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md);
 }
 .finance-card span { display: block; font-size: 12px; color: var(--ink-500); }
 .finance-card strong { display: block; margin-top: 8px; font-size: 22px; color: var(--maroon-700); }
+.finance-card small { display: block; margin-top: 4px; font-size: 11px; }
 .finance-card-laba { background: var(--maroon-800); border-color: var(--maroon-800); }
 .finance-card-laba span, .finance-card-laba strong { color: #fff; }
 .finance-grid { display: grid; grid-template-columns: 1fr 1.2fr .9fr; gap: 16px; margin-bottom: 18px; }
