@@ -198,11 +198,22 @@ function tandaiKembali(d) {
 
 /* ---------- konfigurasi ---------- */
 
+function jamTeks(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'HH:mm');
+  const s = String(v === null || v === undefined ? '' : v);
+  const m = s.match(/^(\d{1,2}):(\d{2})/);
+  return m ? m[1].padStart(2, '0') + ':' + m[2] : '20:00';
+}
+
 function ambilCfg() {
   const cfg = ambilCfgMentah();
+  let items = cfg.items;
+  if (typeof items === 'string') {
+    try { items = JSON.parse(items); } catch (err) { items = []; }
+  }
   return {
-    items: cfg.items || [],
-    jam: cfg.jam || '20:00',
+    items: Array.isArray(items) ? items : [],
+    jam: jamTeks(cfg.jam),
     dendaPct: angka(cfg.dendaPct) || 50,
   };
 }
@@ -224,9 +235,12 @@ function ambilCfgMentah() {
 
 function setCfg(kunci, nilai) {
   const sheet = pastikanCfgInternal();
-  const baris = cariBaris(sheet, kunci);
-  if (baris < 0) sheet.appendRow([kunci, nilai]);
-  else sheet.getRange(baris, 2).setValue(nilai);
+  let baris = cariBaris(sheet, kunci);
+  if (baris < 0) {
+    sheet.appendRow([kunci, '']);
+    baris = sheet.getLastRow();
+  }
+  sheet.getRange(baris, 2).setNumberFormat('@').setValue(String(nilai));
 }
 
 function getPin() {
