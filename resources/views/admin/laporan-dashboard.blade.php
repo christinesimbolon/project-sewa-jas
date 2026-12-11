@@ -7,11 +7,16 @@
 @section('isi')
 @php
     $rupiah = fn ($n) => 'Rp '.number_format((int) $n, 0, ',', '.');
-    $wa = function ($hp, $nama, $produk) {
+    $wa = function ($hp, $nama, $produk, $jatuhTempo, $telat) {
         $nomor = preg_replace('/\D+/', '', (string) $hp) ?: '';
         if (str_starts_with($nomor, '0')) { $nomor = '62'.substr($nomor, 1); }
         elseif (str_starts_with($nomor, '8')) { $nomor = '62'.$nomor; }
-        $pesan = 'Halo Kak '.$nama.', MinJas mengingatkan pengembalian '.$produk.'. Mohon konfirmasinya ya. Terima kasih!';
+        $pesan = \App\Support\PesanWhatsApp::pengembalian(
+            (string) $nama,
+            (string) $produk,
+            (string) ($jatuhTempo ?: '-'),
+            (int) $telat,
+        );
         return 'https://wa.me/'.$nomor.'?text='.rawurlencode($pesan);
     };
     $maks = max(1, (int) $chart->max(fn ($c) => max($c['pendapatan'], $c['pengeluaran'])));
@@ -133,7 +138,7 @@
                                 <span class="muted">-</span>
                             @endif
                         </td>
-                        <td><a class="btn btn-primary btn-xs" target="_blank" rel="noopener" href="{{ $wa($r['hp'] ?? '', $r['nama'] ?? '', $r['itemsTxt'] ?? '') }}">Kirim WA</a></td>
+                        <td><a class="btn btn-primary btn-xs" target="_blank" rel="noopener" href="{{ $wa($r['hp'] ?? '', $r['nama'] ?? '', $r['itemsTxt'] ?? '', $r['kembali_fmt'] ?? '', $r['telat'] ?? 0) }}">Kirim WA</a></td>
                     </tr>
                 @empty
                     <tr><td colspan="5" class="table-empty">Semua jas sudah kembali.</td></tr>

@@ -107,7 +107,7 @@ class AlurPenyewaanTest extends TestCase
 
         $response->assertRedirect();
         $this->assertStringStartsWith('https://wa.me/'.config('sewajas.whatsapp'), $response->headers->get('Location'));
-        $this->assertStringContainsString('Apakah%20pesanan%20di%20atas%20masih%20tersedia', $response->headers->get('Location'));
+        $this->assertStringContainsString('Apakah%20pesanannya%20masih%20tersedia%20Min', $response->headers->get('Location'));
 
         $this->assertDatabaseHas('pesanan', [
             'user_id' => $customer->id,

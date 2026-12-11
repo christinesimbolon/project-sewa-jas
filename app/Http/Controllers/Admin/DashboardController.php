@@ -132,8 +132,15 @@ class DashboardController extends Controller
             $nomor = '62'.substr($nomor, 1);
         }
 
-        $pesan = 'Halo '.$pesanan->user->name.', pesanan '.$pesanan->kode_pesanan.' ('.
-            $pesanan->jas->nama.') sudah jatuh tempo. Mohon dikembalikan ke Sewa Jas Tanjungpinang. Terima kasih.';
+        $jatuhTempo = $pesanan->tanggal_selesai
+            ? $pesanan->tanggal_selesai->locale('id')->translatedFormat('l, d F Y')
+            : '-';
+        $pesan = \App\Support\PesanWhatsApp::pengembalian(
+            (string) $pesanan->user->name,
+            (string) $pesanan->jas->nama,
+            $jatuhTempo,
+            (int) ($pesanan->telat ?? 0),
+        );
 
         return 'https://wa.me/'.$nomor.'?text='.rawurlencode($pesan);
     }

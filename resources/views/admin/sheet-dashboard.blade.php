@@ -203,7 +203,7 @@
                         <td>{{ $rupiah($r['total'] ?? 0) }}</td>
                         <td>
                             <a class="btn btn-primary btn-xs" target="_blank" rel="noopener"
-                               href="{{ $waUrl($r['hp'] ?? '', $r['nama'] ?? '', $r['itemsTxt'] ?? '') }}">Kirim WA</a>
+                               href="{{ $waUrl($r['hp'] ?? '', $r['nama'] ?? '', $r['itemsTxt'] ?? '', $r['kembali_fmt'] ?? '', $r['telat'] ?? 0) }}">Kirim WA</a>
                         </td>
                     </tr>
                 @empty

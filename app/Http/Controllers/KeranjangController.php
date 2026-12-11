@@ -131,24 +131,7 @@ class KeranjangController extends Controller
      */
     private function tautanWhatsAppCheckout(array $daftarPesanan, ?string $catatan): string
     {
-        $pesan = "Halo Admin Sewa Jas Tanjungpinang, saya baru melakukan checkout dan ingin menanyakan ketersediaan pesanan berikut:\n\n";
-
-        foreach ($daftarPesanan as $index => $pesanan) {
-            $pesanan->loadMissing('jas');
-
-            $pesan .= ($index + 1).". Kode: {$pesanan->kode_pesanan}\n";
-            $pesan .= "   Jas: {$pesanan->jas->nama}\n";
-            $pesan .= "   Ukuran: {$pesanan->ukuran}\n";
-            $pesan .= "   Jumlah: {$pesanan->jumlah} unit\n";
-            $pesan .= '   Tanggal sewa: '.$pesanan->tanggal_mulai->format('d/m/Y').' - '.$pesanan->tanggal_selesai->format('d/m/Y')."\n";
-            $pesan .= '   Total: Rp '.number_format($pesanan->total_harga, 0, ',', '.')."\n\n";
-        }
-
-        if (filled($catatan)) {
-            $pesan .= "Catatan: {$catatan}\n\n";
-        }
-
-        $pesan .= 'Apakah pesanan di atas masih tersedia? Mohon konfirmasinya. Terima kasih.';
+        $pesan = \App\Support\PesanWhatsApp::pemesanan();
 
         return 'https://wa.me/'.config('sewajas.whatsapp').'?text='.rawurlencode($pesan);
     }

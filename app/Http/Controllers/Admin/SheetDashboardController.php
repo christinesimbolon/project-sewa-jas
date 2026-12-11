@@ -66,14 +66,19 @@ class SheetDashboardController extends Controller
             ->sortDesc()
             ->take(6);
 
-        $waUrl = function ($hp, $nama, $produk) {
+        $waUrl = function ($hp, $nama, $produk, $jatuhTempo, $telat) {
             $nomor = preg_replace('/\D+/', '', (string) $hp) ?: '';
             if (str_starts_with($nomor, '0')) {
                 $nomor = '62'.substr($nomor, 1);
             } elseif (str_starts_with($nomor, '8')) {
                 $nomor = '62'.$nomor;
             }
-            $pesan = 'Halo Kak '.$nama.', ini MinJas Sewa Jas Tanjungpinang. Pesanan '.$produk.' mohon dikonfirmasi ya.';
+            $pesan = \App\Support\PesanWhatsApp::pengembalian(
+                (string) $nama,
+                (string) $produk,
+                (string) ($jatuhTempo ?: '-'),
+                (int) $telat,
+            );
 
             return 'https://wa.me/'.$nomor.'?text='.rawurlencode($pesan);
         };
@@ -213,7 +218,7 @@ class SheetDashboardController extends Controller
             ];
         });
 
-        $bestSeller = $difilter
+        $bestSeller = $rows
             ->flatMap(fn ($r) => array_map('trim', explode(',', (string) ($r['itemsTxt'] ?? ''))))
             ->filter()
             ->countBy()
