@@ -82,7 +82,7 @@
             <a class="brand brand-light" href="{{ route('beranda') }}">
                 <img class="brand-logo" src="{{ asset('img/logo-sewa-jas.png') }}?v={{ filemtime(public_path('img/logo-sewa-jas.png')) }}" alt="Logo Sewajas Tanjungpinang">
             </a>
-            <p>Sewa jas online tanpa ribet. Koleksi bersih, wangi, dan disetrika rapi sebelum kamu pakai.</p>
+            <p>Sewa jas secara online tanpa ribet. Koleksi bersih, wangi, dan disetrika rapi. Jas bisa langsung dipakai dan dikembalikan tanpa perlu dicuci.</p>
             <div class="footer-social">
                 <a href="https://www.instagram.com/sewajas.tanjungpinang?cnvx=MTZwMm1hNGgwamF5bA==" target="_blank" rel="noopener">Instagram</a>
                 <a href="https://www.tiktok.com/@sewajas.tanjungpinang" target="_blank" rel="noopener">TikTok</a>
