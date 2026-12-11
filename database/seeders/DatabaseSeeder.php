@@ -6,21 +6,25 @@ use App\Enums\Role;
 use App\Models\TestimoniManual;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Membuat akun admin
+        // Akun admin resmi Sewa Jas Tanjungpinang
         User::updateOrCreate(
-            ['email' => 'admin@sewajas.test'],
+            ['email' => 'sewajas.tanjungpinang@gmail.com'],
             [
                 'name' => 'Admin Sewa Jas',
-                'password' => 'admin12345',
+                'password' => Hash::make('@dminwebsite123'),
                 'role' => Role::Admin,
                 'nomor_hp' => '081234567890',
             ]
         );
+
+        // Hapus akun admin demo lama supaya tidak bisa dipakai.
+        User::where('email', 'admin@sewajas.test')->delete();
 
         // Menjalankan seluruh seeder katalog
         $this->call([

@@ -85,7 +85,13 @@ Route::middleware(['auth', 'customer'])->group(function () {
 | Area admin (wajib login & role admin)
 |--------------------------------------------------------------------------
 */
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin', '2fa'])->group(function () {
+    Route::get('/2fa/setup', [Admin\TwoFactorController::class, 'setup'])->name('2fa.setup');
+    Route::post('/2fa/enable', [Admin\TwoFactorController::class, 'enable'])->name('2fa.enable');
+    Route::get('/2fa/verify', [Admin\TwoFactorController::class, 'verify'])->name('2fa.verify');
+    Route::post('/2fa/verify', [Admin\TwoFactorController::class, 'verifyPost'])->name('2fa.verify.post');
+    Route::post('/2fa/disable', [Admin\TwoFactorController::class, 'disable'])->name('2fa.disable');
+
     Route::get('/', [Admin\SheetDashboardController::class, 'index'])->name('dashboard');
     Route::get('/database', [Admin\DashboardController::class, 'index'])->name('dashboard.database');
     Route::get('/sheet-dashboard', [Admin\SheetDashboardController::class, 'index'])->name('sheet-dashboard');

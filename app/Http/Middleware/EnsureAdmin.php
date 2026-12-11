@@ -18,6 +18,11 @@ class EnsureAdmin
             abort(403, 'Halaman ini hanya dapat diakses admin.');
         }
 
+        $emailResmi = config('sewajas.admin_email');
+        if ($emailResmi && strtolower((string) $request->user()->email) !== strtolower((string) $emailResmi)) {
+            abort(403, 'Akun ini tidak termasuk admin resmi Sewa Jas Tanjungpinang.');
+        }
+
         return $next($request);
     }
 }

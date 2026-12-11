@@ -139,13 +139,13 @@ class AutentikasiCustomerTest extends TestCase
     public function test_admin_tetap_diarahkan_ke_dashboard(): void
     {
         $admin = User::factory()->admin()->create([
-            'email' => 'admin@sewajas.test',
-            'password' => 'admin12345',
+            'email' => 'sewajas.tanjungpinang@gmail.com',
+            'password' => '@dminwebsite123',
         ]);
 
         $this->post('/masuk', [
-            'email' => 'admin@sewajas.test',
-            'password' => 'admin12345',
+            'email' => 'sewajas.tanjungpinang@gmail.com',
+            'password' => '@dminwebsite123',
         ])->assertRedirect(route('admin.dashboard'));
 
         $this->assertAuthenticatedAs($admin);

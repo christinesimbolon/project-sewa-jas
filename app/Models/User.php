@@ -19,11 +19,14 @@ class User extends Authenticatable
         'password',
         'role',
         'nomor_hp',
+        'two_factor_secret',
+        'two_factor_confirmed_at',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
+        'two_factor_secret',
     ];
 
     protected function casts(): array
@@ -32,6 +35,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'role' => Role::class,
+            'two_factor_confirmed_at' => 'datetime',
         ];
     }
 

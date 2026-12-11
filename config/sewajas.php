@@ -9,6 +9,9 @@ return [
     */
     'whatsapp' => env('SEWAJAS_WHATSAPP', '628139786718'),
 
+    /** Email admin resmi yang boleh mengakses dashboard (kosong = tidak dibatasi). */
+    'admin_email' => env('SEWAJAS_ADMIN_EMAIL'),
+
     'modal_awal' => env('SEWAJAS_MODAL_AWAL', 1500000),
 
     'google_sheet_id' => env('GOOGLE_SHEET_ID'),
