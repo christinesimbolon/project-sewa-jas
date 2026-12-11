@@ -58,6 +58,38 @@
     </div>
 </section>
 
+@if($promo->isNotEmpty())
+<section class="section promo-section" id="promo">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Penawaran spesial</span>
+                <h2>Promo Bulan Ini</h2>
+            </div>
+        </div>
+
+        <div class="promo-list promo-count-{{ min($promo->count(), 3) }}">
+            @foreach($promo as $item)
+                <article class="promo-card">
+                    <div class="promo-media">
+                        <img src="{{ $item->gambar_url }}" alt="Banner promo {{ $item->judul }}" loading="lazy">
+                    </div>
+                    <div class="promo-body">
+                        <h3>{{ $item->judul }}</h3>
+                        @if($item->deskripsi)
+                            <p>{{ $item->deskripsi }}</p>
+                        @endif
+                        @if($item->tanggal_selesai)
+                            <small class="promo-periode">Berlaku sampai {{ $item->tanggal_selesai->format('d/m/Y') }}</small>
+                        @endif
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 <section class="section" id="kategori">
     <div class="container">
         <div class="section-head">

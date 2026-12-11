@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Jas;
 use App\Models\Kategori;
+use App\Models\Promo;
 use App\Models\TestimoniManual;
 use App\Services\GoogleMapsReviews;
 use Illuminate\Http\Request;
@@ -33,6 +34,8 @@ class KatalogController extends Controller
             ->sortBy(fn (Jas $jas) => $urutanBestSeller[$jas->nama] ?? 99)
             ->values();
 
+        $promo = Promo::berlaku()->latest()->get();
+
         $testimoni = app(GoogleMapsReviews::class)->reviews(6);
 
         if ($testimoni->isEmpty()) {
@@ -52,7 +55,7 @@ class KatalogController extends Controller
                 ]);
         }
 
-        return view('beranda', compact('kategori', 'populer', 'testimoni'));
+        return view('beranda', compact('kategori', 'populer', 'testimoni', 'promo'));
     }
 
     public function katalog(Request $request): View

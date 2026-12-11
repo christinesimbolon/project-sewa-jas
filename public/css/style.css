@@ -1937,3 +1937,47 @@ body.sheet-page .finance-grid .finance-panel.panel-chart {
 /* Tabel denda dashboard admin */
 .denda-table { min-width: 1000px; }
 .denda-table .table-link { white-space: nowrap; }
+
+/* ==========================================================================
+   Promo Bulan Ini (beranda) + kelola promo (admin)
+   ========================================================================== */
+
+.promo-list { display: grid; gap: 22px; }
+.promo-count-1 { grid-template-columns: 1fr; }
+.promo-count-2 { grid-template-columns: repeat(2, 1fr); }
+.promo-count-3 { grid-template-columns: repeat(3, 1fr); }
+
+.promo-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.promo-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.promo-media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--cream-200); }
+.promo-media img { width: 100%; height: 100%; object-fit: cover; }
+/* Satu promo: banner tampil utuh sesuai rasio aslinya (tidak dipotong). */
+.promo-count-1 .promo-media { aspect-ratio: auto; }
+.promo-count-1 .promo-media img { height: auto; }
+
+.promo-body { padding: 18px 22px 20px; }
+.promo-body h3 { margin: 0 0 6px; font-size: 1.2rem; color: var(--maroon-800); }
+.promo-body p { margin: 0 0 8px; font-size: .86rem; color: var(--ink-500); }
+.promo-periode { display: inline-block; font-size: .74rem; font-weight: 600; color: var(--maroon-700); }
+
+/* Admin: thumbnail dan pratinjau banner berbentuk lebar */
+.table-thumb.promo-thumb { width: 84px; height: 48px; }
+.image-preview.promo-preview { aspect-ratio: 16 / 9; }
+
+@media (max-width: 1080px) {
+    .promo-count-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+    .promo-count-2, .promo-count-3 { grid-template-columns: 1fr; }
+    .promo-body { padding: 16px 18px 18px; }
+}

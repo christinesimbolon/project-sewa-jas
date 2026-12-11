@@ -125,6 +125,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin', '2fa'])->gr
     Route::post('/testimoni', [Admin\TestimoniController::class, 'store'])->name('testimoni.store');
     Route::delete('/testimoni/{testimoni}', [Admin\TestimoniController::class, 'destroy'])->name('testimoni.destroy');
 
+    // Promo Bulan Ini (banner beranda yang bisa diganti admin tanpa ubah kode)
+    Route::resource('promo', Admin\PromoController::class)->only(['index', 'store', 'update', 'destroy']);
+
     // Pengeluaran
     Route::get('/pengeluaran', [Admin\PengeluaranController::class, 'index'])->name('pengeluaran.index');
     Route::post('/pengeluaran', [Admin\PengeluaranController::class, 'store'])->name('pengeluaran.store');
