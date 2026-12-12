@@ -8,7 +8,7 @@
 | 2 | **Domain** | `sewajastanjungpinang.com` (tanpa spasi). Cek ketersediaannya di kolom pencarian domain Rumahweb. |
 | 3 | **cPanel login** | URL cPanel, username, password. Dipakai untuk File Manager, MySQL Database, Email Account, PHP selector. |
 | 4 | **Database MySQL** | Nama DB, DB user, DB password (buat di *cPanel → MySQL Databases*). User harus di-*Add* ke DB dengan *All Privileges*. |
-| 5 | **Email admin** | Tetap `sewajas.tanjungpinang@gmail.com` — dipakai untuk login, OTP 2FA, dan pengirim email. **Tidak perlu** buat email bisnis `admin@...`. |
+| 5 | **Email admin** | Tetap `sewajas.tanjungpinang@gmail.com` — dipakai untuk login dan pengirim email. **Tidak perlu** buat email bisnis `admin@...`. |
 | 6 | **SSL** | Aktifkan **Let's Encrypt** gratis di cPanel, lalu pakai `https://` di `APP_URL`. |
 | 7 | **QRIS asli** | Ganti file `public/img/qris-sewajas.jpg` dengan QRIS asli Sewa Jas (file saat ini masih placeholder). |
 | 8 | **PHP 8.2** | Di cPanel → *Select PHP Version*, pilih 8.2. Centang ekstensi: `openssl`, `pdo_mysql`, `mbstring`, `xml`, `curl`, `zip`, `gd`, `intl`, `fileinfo`. |
@@ -16,9 +16,9 @@
 ## B. Yang sudah siap dari sisi kode
 
 - ✅ Kode Laravel lengkap, sudah di GitHub (`origin/main`, commit `c7372ed`)
-- ✅ Migration lengkap (termasuk denda keterlambatan & 2FA)
+- ✅ Migration lengkap (termasuk denda keterlambatan)
 - ✅ Seeder: admin `sewajas.tanjungpinang@gmail.com` / `@dminwebsite123`, katalog 36 produk, pengeluaran
-- ✅ 2FA admin: **OTP email saja** (tanpa QR/barcode)
+- ✅ Keamanan admin: **PIN rahasia** setelah login (tanpa QR/barcode, tanpa email) — isi `SEWAJAS_ADMIN_PIN` di `.env`
 - ✅ SMTP Gmail sudah teruji (App Password sudah aktif)
 - ✅ Apps Script Web App versi 6 + e-form GitHub Pages sudah aktif
 - ✅ `PANDUAN-HOSTING.md` berisi langkah teknis lengkap
@@ -59,6 +59,7 @@ MAIL_PASSWORD=<app_password_16_karakter>
 MAIL_FROM_ADDRESS="sewajas.tanjungpinang@gmail.com"
 MAIL_FROM_NAME="Sewa Jas Tanjungpinang"
 
+SEWAJAS_ADMIN_PIN=2568910
 SEWAJAS_WHATSAPP=628139786718
 SEWAJAS_ADMIN_EMAIL=sewajas.tanjungpinang@gmail.com
 SEWAJAS_EFORM_URL=https://sewajastanjungpinang.github.io/sewajastanjungpinang/
@@ -87,8 +88,8 @@ php artisan view:cache
 
 1. `https://sewajastanjungpinang.com/` → beranda tampil
 2. `https://sewajastanjungpinang.com/masuk` → login admin
-3. `/admin` → muncul halaman **Kode OTP Email**
-4. Klik **Kirim kode ke email** → kode sampai ke Gmail, masukkan → dashboard terbuka
+3. `/admin` → muncul halaman **Masukkan PIN Admin**
+4. Masukkan PIN `2568910` → dashboard terbuka
 5. Klik **Sinkron DB → Spreadsheet** → “data berhasil masuk ke spreadsheet”
 6. Coba **Lupa kata sandi** dengan email customer → link reset sampai
 7. Cek `storage/logs/laravel.log` kalau ada error 500

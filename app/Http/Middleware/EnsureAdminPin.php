@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class EnsureTwoFactor
+class EnsureAdminPin
 {
     public function handle(Request $request, Closure $next): Response
     {
@@ -19,16 +19,12 @@ class EnsureTwoFactor
             return $next($request);
         }
 
-        if ($request->routeIs('admin.2fa.*')) {
+        if ($request->routeIs('admin.pin.*')) {
             return $next($request);
         }
 
-        if (! $user->two_factor_confirmed_at) {
-            return redirect()->route('admin.2fa.setup');
-        }
-
-        if (! $request->session()->get('2fa_verified')) {
-            return redirect()->route('admin.2fa.verify');
+        if (! $request->session()->get('admin_pin_verified')) {
+            return redirect()->route('admin.pin.verify');
         }
 
         return $next($request);
