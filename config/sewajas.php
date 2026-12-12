@@ -12,6 +12,9 @@ return [
     /** Email admin resmi yang boleh mengakses dashboard (kosong = tidak dibatasi). */
     'admin_email' => env('SEWAJAS_ADMIN_EMAIL'),
 
+    /** PIN rahasia pemilik, dimasukkan setelah login admin. */
+    'admin_pin' => env('SEWAJAS_ADMIN_PIN'),
+
     'modal_awal' => env('SEWAJAS_MODAL_AWAL', 1500000),
 
     'google_sheet_id' => env('GOOGLE_SHEET_ID'),

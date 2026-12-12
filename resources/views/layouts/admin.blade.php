@@ -12,7 +12,7 @@
         ['route' => 'admin.pengeluaran.index', 'aktif' => 'admin.pengeluaran.*', 'label' => 'Pengeluaran', 'ikon' => 'M12 3v18m6-15H9a3 3 0 000 6h6a3 3 0 010 6H5'],
         ['route' => 'admin.laporan', 'aktif' => 'admin.laporan', 'label' => 'Laporan', 'ikon' => 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h4'],
         ['route' => 'admin.ekspor.index', 'aktif' => 'admin.ekspor.*', 'label' => 'Ekspor Harian', 'ikon' => 'M12 3v12m0 0l-4-4m4 4l4-4M5 21h14'],
-        ['route' => 'admin.2fa.setup', 'aktif' => 'admin.2fa.*', 'label' => 'Keamanan 2FA', 'ikon' => 'M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6zM9 12l2 2 4-4'],
+        ['route' => 'admin.pin.verify', 'aktif' => 'admin.pin.*', 'label' => 'Keamanan PIN', 'ikon' => 'M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6zM9 12l2 2 4-4'],
     ];
 @endphp
 <!DOCTYPE html>
