@@ -38,7 +38,7 @@ function doPost(e) {
     else if (action === 'add') hasil = { ok: true, id: tambahSewa(req) };
     else if (action === 'kembali') hasil = { ok: true, updated: tandaiKembali(req) };
     else if (action === 'saveCfg') hasil = { ok: true, cfg: simpanCfg(req.cfg || {}) };
-    else if (action === 'import') hasil = { ok: true, imported: imporDariWebsite(req.rows || [], req.cfg || {}, req.pengeluaran || []) };
+    else if (action === 'import') hasil = { ok: true, imported: imporDariWebsite(req.rows || [], req.cfg || {}, req.pengeluaran || [], req.bukti || []) };
     else hasil = { ok: false, error: 'Action tidak dikenal: ' + action };
 
     return balas(hasil);
@@ -283,7 +283,7 @@ function rapikanPengaturan(items, jam, dendaPct) {
 
 /* ---------- import dari database website ---------- */
 
-function imporDariWebsite(rows, cfg, pengeluaran) {
+function imporDariWebsite(rows, cfg, pengeluaran, bukti) {
   const sheet = pastikanSheet(SHEET_WEBDB, HEADER_SEWA);
   let jumlah = 0;
 
@@ -312,7 +312,21 @@ function imporDariWebsite(rows, cfg, pengeluaran) {
 
   if (cfg && Array.isArray(cfg.items)) simpanCfg(cfg);
   imporPengeluaran(pengeluaran || []);
+  imporBuktiBayar(bukti || []);
   return jumlah;
+}
+
+/** Simpan bukti pembayaran ke folder "Bukti Pembayaran" di Drive utama. */
+function imporBuktiBayar(rows) {
+  if (!rows.length) return;
+  const folder = folderFoto('Bukti Pembayaran');
+  rows.forEach(function (r) {
+    const id = String(r.id || '').replace(/[^\w\-]/g, '_') || 'tanpa-id';
+    const nama = 'BuktiBayar-' + id + '.jpg';
+    const sudah = folder.getFilesByName(nama);
+    if (sudah.hasNext()) return;
+    simpanFoto(r.dataUrl, 'BuktiBayar-' + id, 'Bukti Pembayaran');
+  });
 }
 
 function imporPengeluaran(rows) {

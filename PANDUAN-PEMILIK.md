@@ -14,6 +14,18 @@ Kalau email tidak muncul, cek folder **Spam**.
 
 > PIN `2568910` hanya dipakai admin untuk masuk dashboard. Customer tidak perlu PIN.
 
+## Bukti pembayaran di Google Drive
+
+Bukti bayar customer ikut tersimpan otomatis ke folder Drive yang sama dengan foto KTP/SIM:
+
+```
+Pendataan E-Form Sewa Jas Tanjungpinang
+└── Bukti Pembayaran/
+    └── BuktiBayar-SJ-XXXXXX-XXX.jpg
+```
+
+File dikirim saat tombol **Sinkron DB → Spreadsheet** atau otomatis setelah aksi admin (Kirim/Kembali/Batal/Verifikasi). Nama file memakai ID pesanan, jadi mudah dicari. Tidak perlu memasang link di sheet — cukup buka folder Drive tersebut.
+
 ## 2. Cara serahkan ke kakak (yang urus hosting)
 
 Berikan 4 hal ini:

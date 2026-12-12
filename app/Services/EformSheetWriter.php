@@ -7,6 +7,7 @@ use App\Models\Jas;
 use App\Models\Pengeluaran;
 use App\Models\Pesanan;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 
 class EformSheetWriter
 {
@@ -37,6 +38,7 @@ class EformSheetWriter
                 'jam' => '20:00',
                 'dendaPct' => 50,
             ],
+            'bukti' => $this->buktiPembayaran(),
         ]);
 
         return (int) ($json['imported'] ?? 0);
@@ -93,6 +95,26 @@ class EformSheetWriter
     private function idPesanan(Pesanan $p): string
     {
         return 'SJ-'.($p->created_at ?? today())->format('ymd').'-'.str_pad((string) $p->id, 3, '0', STR_PAD_LEFT);
+    }
+
+    /** Kirim bukti pembayaran ke Drive melalui Apps Script. */
+    private function buktiPembayaran(): array
+    {
+        return \App\Models\Pembayaran::whereNotNull('bukti_pembayaran')
+            ->get()
+            ->filter(fn ($p) => Storage::disk('public')->exists($p->bukti_pembayaran))
+            ->map(function ($p) {
+                $path = Storage::disk('public')->path($p->bukti_pembayaran);
+                $jenis = mime_content_type($path) ?: 'image/jpeg';
+                $isi = base64_encode((string) file_get_contents($path));
+
+                return [
+                    'id' => $this->idPesanan($p->pesanan),
+                    'dataUrl' => 'data:'.$jenis.';base64,'.$isi,
+                ];
+            })
+            ->values()
+            ->all();
     }
 
     /** @return array<int, array<string, mixed>> */
