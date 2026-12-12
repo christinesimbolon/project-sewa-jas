@@ -103,11 +103,25 @@ class AlurPenyewaanTest extends TestCase
             'jumlah' => 2,
         ]);
 
-        $response = $this->actingAs($customer)->post('/checkout', ['catatan' => 'Tolong disiapkan']);
+        $itemKeranjang = $customer->keranjang()->firstOrFail();
+
+        $response = $this->actingAs($customer)->post('/checkout', [
+            'catatan' => 'Tolong disiapkan',
+            'item_ids' => [$itemKeranjang->id],
+        ]);
 
         $response->assertRedirect();
         $this->assertStringStartsWith('https://wa.me/'.config('sewajas.whatsapp'), $response->headers->get('Location'));
-        $this->assertStringContainsString('Apakah%20pesanannya%20masih%20tersedia%20Min', $response->headers->get('Location'));
+
+        $pesan = rawurldecode($response->headers->get('Location'));
+        $this->assertStringContainsString('Halo Admin Sewa Jas Tanjungpinang, saya mau tanya soal sewa jas.Haloo MinJas!', $pesan);
+        $this->assertStringContainsString('Saya baru melakukan checkout di website dan ingin menanyakan terkait:', $pesan);
+        $this->assertStringContainsString('1. Jas Uji', $pesan);
+        $this->assertStringContainsString('Jumlah: 2 barang', $pesan);
+        $this->assertStringContainsString('Harga sewa: Rp 200.000', $pesan);
+        $this->assertStringContainsString('Apakah pesanannya masih tersedia Min? Mohon konfirmasinya, terima kasih.', $pesan);
+        $this->assertStringNotContainsString('Total sewa:', $pesan);
+        $this->assertStringNotContainsString('Catatan:', $pesan);
 
         $this->assertDatabaseHas('pesanan', [
             'user_id' => $customer->id,

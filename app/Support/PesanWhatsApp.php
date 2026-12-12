@@ -12,12 +12,29 @@ class PesanWhatsApp
             .'Mohon konfirmasinya ya, Kak. Terima kasih sudah menggunakan layanan MinJas!';
     }
 
-    /** Pesan konfirmasi pesanan setelah checkout. */
-    public static function pemesanan(): string
+    /**
+     * Pesan checkout mempertahankan template lama. Hanya daftar barang
+     * yang diisi otomatis sesuai item yang dipilih customer.
+     *
+     * @param  array<int, \App\Models\Pesanan>  $daftarPesanan
+     */
+    public static function checkout(array $daftarPesanan): string
     {
-        return "Haloo MinJas!\n"
-            ."Saya baru melakukan checkout di website dan ingin menanyakan terkait:\n"
-            ."1.\n2.\n3.\ndst\n\n"
+        $baris = [];
+
+        foreach ($daftarPesanan as $index => $pesanan) {
+            $baris[] = ($index + 1).'. '.$pesanan->jas->nama
+                .' | Ukuran: '.($pesanan->ukuran ?: '-')
+                .' | Sewa: '.$pesanan->tanggal_mulai->format('d/m/Y').' s.d. '.$pesanan->tanggal_selesai->format('d/m/Y')
+                .' ('.$pesanan->lama_sewa.' hari)'
+                .' | Jumlah: '.$pesanan->jumlah.' barang'
+                .' | Harga sewa: Rp '.number_format((int) $pesanan->total_harga, 0, ',', '.');
+        }
+
+        return config('sewajas.whatsapp_text')
+            ."Haloo MinJas!\n\n"
+            ."Saya baru melakukan checkout di website dan ingin menanyakan terkait:\n\n"
+            .implode("\n", $baris)."\n\n"
             .'Apakah pesanannya masih tersedia Min? Mohon konfirmasinya, terima kasih.';
     }
 }

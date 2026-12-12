@@ -1193,6 +1193,21 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .summary-contact { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: .76rem; }
 .summary-contact strong { display: block; color: var(--maroon-800); margin-bottom: 2px; }
 
+/* Pemilihan barang di keranjang */
+.halaman-keranjang .wa-float { display: none; }
+.cart-select-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--cream-100); }
+.cart-check { display: inline-flex; align-items: center; gap: 10px; color: var(--maroon-800); font-size: .82rem; font-weight: 600; cursor: pointer; user-select: none; }
+.cart-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--maroon-700); cursor: pointer; }
+.cart-check-all { font-size: .86rem; }
+.cart-check-item { align-self: center; }
+.cart-select-hint { color: var(--ink-500); font-size: .74rem; }
+.cart-select-hint strong { color: var(--maroon-800); }
+.cart-item { grid-template-columns: auto 112px 1fr auto; transition: border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.cart-item.is-selected { border-color: var(--maroon-700); background: var(--cream-50); box-shadow: 0 4px 16px rgba(184, 29, 56, .10); }
+.cart-item.is-selected .cart-subtotal strong { color: var(--maroon-700); }
+.summary-empty { margin: 0 0 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--warning-bg); color: var(--warning); font-size: .74rem; font-weight: 500; }
+.summary-empty[hidden] { display: none; }
+
 /* ==========================================================================
    Pesanan customer
    ========================================================================== */
@@ -1584,7 +1599,7 @@ a.stat-card:hover { border-color: var(--gold-400); box-shadow: var(--shadow-md);
     .testimoni-form .btn { width: 100%; }
     .detail-facts { grid-template-columns: 1fr; }
     .field-row { grid-template-columns: 1fr; gap: 0; }
-    .cart-item { grid-template-columns: 88px 1fr; gap: 13px; }
+    .cart-item { grid-template-columns: auto 88px 1fr; gap: 13px; }
     .cart-thumb img, .cart-placeholder { width: 88px; height: 104px; }
     .cart-subtotal { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px dashed var(--border); text-align: left; }
     .order-body { flex-direction: column; align-items: flex-start; }
