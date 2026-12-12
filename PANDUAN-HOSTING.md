@@ -12,7 +12,12 @@ composer install --no-dev --optimize-autoloader
 
 Pastikan `.env` **tidak** ikut ter-upload. Yang di-upload adalah `.env.example` lalu diisi di hosting.
 
-## 2. Upload file
+## 2. Pengaturan PHP di cPanel
+
+Pilih **PHP 8.2** (sesuai requirement `composer.json`). Aktifkan ekstensi:
+`openssl`, `pdo_mysql`, `mbstring`, `xml`, `curl`, `zip`, `gd`, `intl`, `fileinfo`.
+
+## 3. Upload file
 
 - Upload **seluruh isi folder project**, kecuali: `node_modules`, `.git`, `tests`, `storage/framework/cache/*`, `storage/logs/*`.
 - **Document Root diarahkan ke folder `public`**.
@@ -22,7 +27,7 @@ Pastikan `.env` **tidak** ikut ter-upload. Yang di-upload adalah `.env.example` 
     require __DIR__.'/../project/public/index.php';
     ```
 
-## 3. Isi `.env` di hosting
+## 4. Isi `.env` di hosting
 
 ```dotenv
 APP_NAME="Sewa Jas Tanjungpinang"
@@ -55,7 +60,7 @@ SEWAJAS_EFORM_API=https://script.google.com/macros/s/AKfycbyR3CwYHgBfM1TyzL6ETAC
 SEWAJAS_EFORM_PIN=1234
 ```
 
-## 4. Jalankan di hosting
+## 5. Jalankan di hosting
 
 Lewat *Terminal/cPanel SSH* (atau file `deploy.php` sementara):
 
@@ -69,14 +74,14 @@ php artisan route:cache
 php artisan view:cache
 ```
 
-## 5. Izin folder
+## 6. Izin folder
 
 Pastikan **writable (755 / 775)**:
 - `storage/framework/`
 - `storage/logs/`
 - `bootstrap/cache/`
 
-## 6. Gmail App Password
+## 7. Gmail App Password
 
 Gmail menolak password akun biasa untuk SMTP. Cara dapat App Password:
 1. https://myaccount.google.com/security → aktifkan **2-Step Verification**
@@ -84,7 +89,7 @@ Gmail menolak password akun biasa untuk SMTP. Cara dapat App Password:
 3. Pilih *Mail* + *Other (Custom name)* → misal `SewaJas Website`
 4. Salin 16 karakter (tanpa spasi) ke `MAIL_PASSWORD`
 
-## 7. Cek setelah upload
+## 8. Cek setelah upload
 
 - `/` → beranda tampil
 - `/masuk` → login admin
@@ -92,9 +97,11 @@ Gmail menolak password akun biasa untuk SMTP. Cara dapat App Password:
 - Klik **Sinkron DB → Spreadsheet** → harus muncul “data berhasil masuk”
 - Lupa kata sandi → email reset harus benar-benar sampai
 
-## 8. Penting
+## 9. Penting
 
 - Jangan jalankan `migrate:fresh` setelah ada data pelanggan (sessions & pesanan ikut hilang).
 - Jangan ganti `APP_KEY` setelah aplikasi dipakai (semua sesi & data terenkripsi tidak bisa dibaca).
 - Pakai HTTPS dan konsisten `www` / tanpa `www`.
 - Simpan backup database sebelum update besar.
+- Paket **Medium ke atas** dengan periode **1 tahun** mendapat **domain `.com` gratis tahun pertama** (perpanjangan harga normal). Kalau beli domain terpisah, promo `.com` sekitar Rp 137rb–163rb/tahun pertama, perpanjangan Rp 219rb–225rb/tahun.
+- Ganti QRIS placeholder di `public/img/qris-sewajas.jpg` dengan QRIS asli sebelum live.

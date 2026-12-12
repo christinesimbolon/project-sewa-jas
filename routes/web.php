@@ -87,6 +87,7 @@ Route::middleware(['auth', 'customer'])->group(function () {
 */
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin', '2fa'])->group(function () {
     Route::get('/2fa/setup', [Admin\TwoFactorController::class, 'setup'])->name('2fa.setup');
+    Route::post('/2fa/kirim-otp', [Admin\TwoFactorController::class, 'kirimOtp'])->name('2fa.kirim-otp');
     Route::post('/2fa/enable', [Admin\TwoFactorController::class, 'enable'])->name('2fa.enable');
     Route::get('/2fa/verify', [Admin\TwoFactorController::class, 'verify'])->name('2fa.verify');
     Route::post('/2fa/verify', [Admin\TwoFactorController::class, 'verifyPost'])->name('2fa.verify.post');
