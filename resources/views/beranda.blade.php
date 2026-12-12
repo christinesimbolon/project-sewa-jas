@@ -103,7 +103,13 @@
         <div class="category-grid">
             @forelse($kategori as $item)
                 <a class="category-card" href="{{ route('katalog', ['kategori' => $item->slug]) }}">
-                    <span class="category-icon" aria-hidden="true">{{ strtoupper(substr($item->nama, 0, 1)) }}</span>
+                    <span class="category-icon" aria-hidden="true">
+                        @if($item->gambar)
+                            <img src="{{ asset($item->gambar) }}" alt="" width="48" height="48" loading="lazy" decoding="async">
+                        @else
+                            {{ strtoupper(substr($item->nama, 0, 1)) }}
+                        @endif
+                    </span>
                     <span class="category-info">
                         <strong>{{ $item->nama }}</strong>
                         <small>{{ $item->jas_count }} koleksi tersedia</small>
