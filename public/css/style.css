@@ -227,6 +227,33 @@ textarea { resize: vertical; min-height: 90px; }
 input[type="file"] { padding: 9px; background: var(--cream-50); }
 input[readonly] { background: var(--cream-100); color: var(--ink-500); }
 
+/* Kolom kata sandi dengan tombol lihat/sembunyikan */
+.password-field { position: relative; display: flex; align-items: center; }
+.password-field input { padding-right: 48px; }
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-500);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color .15s ease, background .15s ease;
+}
+.password-toggle:hover { color: var(--maroon-700); background: var(--cream-100); }
+.password-toggle svg { width: 20px; height: 20px; }
+.password-toggle .icon-eye-off { display: none; }
+.password-toggle[aria-pressed="true"] .icon-eye { display: none; }
+.password-toggle[aria-pressed="true"] .icon-eye-off { display: block; }
+
 .checkbox {
     display: flex;
     align-items: center;
@@ -981,6 +1008,10 @@ legend { font-size: .82rem; font-weight: 600; color: var(--ink-700); margin-bott
 .auth-form-panel { padding: 42px 44px; }
 .auth-form-panel h1 { font-size: 1.7rem; margin-bottom: 4px; }
 .auth-form-panel .muted { font-size: .82rem; margin-bottom: 18px; }
+/* Tombol WhatsApp melayang disembunyikan di halaman login pada layar sempit agar tidak menutupi ikon lihat kata sandi. */
+@media (max-width: 960px) {
+    .halaman-auth .wa-float { display: none; }
+}
 .auth-switch { margin: 18px 0 0; text-align: center; font-size: .8rem; color: var(--ink-500); }
 .link-button { border: 0; background: transparent; color: var(--maroon-600); font-weight: 600; cursor: pointer; padding: 0; }
 .link-button:hover { color: var(--red-600); text-decoration: underline; }

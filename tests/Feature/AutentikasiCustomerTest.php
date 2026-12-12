@@ -150,4 +150,14 @@ class AutentikasiCustomerTest extends TestCase
 
         $this->assertAuthenticatedAs($admin);
     }
+
+    public function test_halaman_login_punya_tombol_lihat_sandi_dengan_input_password_awal(): void
+    {
+        $response = $this->get('/masuk');
+
+        $response->assertOk();
+        $response->assertSee('id="login-password" type="password" name="password"', false);
+        $response->assertSee('class="password-toggle" data-password-toggle aria-controls="login-password" aria-pressed="false"', false);
+        $response->assertSee('aria-label="Lihat kata sandi"', false);
+    }
 }
