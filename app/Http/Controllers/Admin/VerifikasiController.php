@@ -8,6 +8,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TolakPembayaranRequest;
 use App\Models\Pembayaran;
 use App\Models\Pesanan;
+use App\Services\EformSheetWriter;
+use App\Services\SinkronOtomatis;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +17,8 @@ use Illuminate\View\View;
 
 class VerifikasiController extends Controller
 {
+    use SinkronOtomatis;
+
     public function index(Request $request): View
     {
         $pembayaran = Pembayaran::with(['pesanan.user', 'pesanan.jas'])
@@ -27,7 +31,7 @@ class VerifikasiController extends Controller
         return view('admin.verifikasi', compact('pembayaran'));
     }
 
-    public function setujui(Pembayaran $pembayaran): RedirectResponse
+    public function setujui(Pembayaran $pembayaran, EformSheetWriter $writer): RedirectResponse
     {
         $berhasil = DB::transaction(function () use ($pembayaran) {
             $pembayaran = Pembayaran::whereKey($pembayaran->id)
@@ -64,10 +68,10 @@ class VerifikasiController extends Controller
             return back()->with('error', 'Pembayaran atau pesanan ini sudah diproses.');
         }
 
-        return back()->with('sukses', 'Pembayaran berhasil diverifikasi. Pesanan siap diserahkan.');
+        return $this->sinkronKeSheet($writer, 'Pembayaran berhasil diverifikasi. Pesanan siap diserahkan.');
     }
 
-    public function tolak(TolakPembayaranRequest $request, Pembayaran $pembayaran): RedirectResponse
+    public function tolak(TolakPembayaranRequest $request, Pembayaran $pembayaran, EformSheetWriter $writer): RedirectResponse
     {
         $berhasil = DB::transaction(function () use ($request, $pembayaran) {
             $pembayaran = Pembayaran::whereKey($pembayaran->id)
@@ -104,6 +108,6 @@ class VerifikasiController extends Controller
             return back()->with('error', 'Pembayaran atau pesanan ini sudah diproses.');
         }
 
-        return back()->with('sukses', 'Pembayaran ditolak. Customer dapat mengunggah bukti baru.');
+        return $this->sinkronKeSheet($writer, 'Pembayaran ditolak. Customer dapat mengunggah bukti baru.');
     }
 }

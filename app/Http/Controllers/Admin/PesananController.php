@@ -7,6 +7,7 @@ use App\Enums\StatusPesanan;
 use App\Http\Controllers\Controller;
 use App\Models\Pesanan;
 use App\Services\EformSheetWriter;
+use App\Services\SinkronOtomatis;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -15,6 +16,8 @@ use Illuminate\View\View;
 
 class PesananController extends Controller
 {
+    use SinkronOtomatis;
+
     public function index(Request $request): View
     {
         $status = $request->input('status');
@@ -42,7 +45,7 @@ class PesananController extends Controller
         return view('admin.pesanan.show', compact('pesanan'));
     }
 
-    public function kirim(Pesanan $pesanan): RedirectResponse
+    public function kirim(Pesanan $pesanan, EformSheetWriter $writer): RedirectResponse
     {
         if ($pesanan->status !== StatusPesanan::Disetujui) {
             return back()->with('error', 'Hanya pesanan yang pembayarannya sudah disetujui yang dapat dikirim.');
@@ -53,7 +56,7 @@ class PesananController extends Controller
             'admin_id' => auth()->id(),
         ]);
 
-        return back()->with('sukses', 'Pesanan ditandai sedang disewa/dikirim.');
+        return $this->sinkronKeSheet($writer, 'Pesanan ditandai sedang disewa/dikirim.');
     }
 
     public function selesai(Request $request, Pesanan $pesanan, EformSheetWriter $writer): RedirectResponse
@@ -106,6 +109,7 @@ class PesananController extends Controller
 
         try {
             $writer->kembali($pesanan);
+            $writer->sinkron();
         } catch (\Throwable $e) {
             return back()
                 ->with('sukses', 'Pesanan selesai, stok jas dikembalikan. '.$rincianDenda)
@@ -115,7 +119,7 @@ class PesananController extends Controller
         return back()->with('sukses', 'Pesanan selesai, stok jas dikembalikan, dan pengembalian sudah dicatat ke spreadsheet. '.$rincianDenda);
     }
 
-    public function batal(Pesanan $pesanan): RedirectResponse
+    public function batal(Pesanan $pesanan, EformSheetWriter $writer): RedirectResponse
     {
         $berhasil = DB::transaction(function () use ($pesanan) {
             $pesanan = Pesanan::whereKey($pesanan->id)
@@ -153,6 +157,6 @@ class PesananController extends Controller
             return back()->with('error', 'Pesanan ini sudah diproses dan tidak dapat dibatalkan.');
         }
 
-        return back()->with('sukses', 'Pesanan dibatalkan dan stok dikembalikan.');
+        return $this->sinkronKeSheet($writer, 'Pesanan dibatalkan dan stok dikembalikan.');
     }
 }
