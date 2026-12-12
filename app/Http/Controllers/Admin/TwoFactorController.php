@@ -8,13 +8,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
-use PragmaRX\Google2FA\Google2FA;
 
 class TwoFactorController extends Controller
 {
     private const EMAIL_METODE = 'email:';
 
-    public function setup(Request $request, Google2FA $google2fa): View|RedirectResponse
+    public function setup(): View|RedirectResponse
     {
         $user = auth()->user();
 
@@ -22,32 +21,11 @@ class TwoFactorController extends Controller
             return redirect()->route('admin.2fa.verify');
         }
 
-        $metode = $request->input('metode', 'authenticator');
-
-        if ($metode === 'email' && ! $user->two_factor_secret) {
+        if (! $user->two_factor_secret) {
             $user->update(['two_factor_secret' => self::EMAIL_METODE.'pending']);
-        } elseif ($metode === 'authenticator' && str_starts_with((string) $user->two_factor_secret, self::EMAIL_METODE)) {
-            $user->update(['two_factor_secret' => null]);
         }
 
-        $qr = null;
-        if ($metode !== 'email') {
-            if (! $user->two_factor_secret) {
-                $user->update(['two_factor_secret' => $google2fa->generateSecretKey()]);
-            }
-            $uri = $google2fa->getQRCodeUrl(
-                'Sewa Jas Tanjungpinang',
-                $user->email,
-                $user->two_factor_secret,
-            );
-            $qr = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='.rawurlencode($uri);
-        }
-
-        return view('admin.2fa.setup', [
-            'qr' => $qr,
-            'secret' => $user->two_factor_secret,
-            'metode' => $metode,
-        ]);
+        return view('admin.2fa.setup');
     }
 
     /** Kirim kode OTP 6 digit ke email admin. */
@@ -71,32 +49,24 @@ class TwoFactorController extends Controller
         return back()->with('sukses', 'Kode OTP sudah dikirim ke '.$user->email);
     }
 
-    public function enable(Request $request, Google2FA $google2fa): RedirectResponse
+    public function enable(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'code' => ['required', 'digits:6'],
-            'metode' => ['required', 'in:authenticator,email'],
         ], [
             'code.required' => 'Kode 6 digit wajib diisi.',
             'code.digits' => 'Kode harus 6 digit.',
         ]);
 
-        $user = auth()->user();
-
-        if ($data['metode'] === 'email') {
-            if (! $this->cekOtpEmail($request, $data['code'])) {
-                return back()->with('error', 'Kode OTP salah atau sudah kedaluwarsa.');
-            }
-            $user->update(['two_factor_secret' => self::EMAIL_METODE.'aktif']);
-        } else {
-            if (! $user->two_factor_secret
-                || str_starts_with((string) $user->two_factor_secret, self::EMAIL_METODE)
-                || ! $google2fa->verifyKey($user->two_factor_secret, $data['code'], 1)) {
-                return back()->with('error', 'Kode tidak valid. Pastikan waktu HP kamu sudah akurat.');
-            }
+        if (! $this->cekOtpEmail($request, $data['code'])) {
+            return back()->with('error', 'Kode OTP salah atau sudah kedaluwarsa.');
         }
 
-        $user->update(['two_factor_confirmed_at' => now()]);
+        $user = auth()->user();
+        $user->update([
+            'two_factor_secret' => self::EMAIL_METODE.'aktif',
+            'two_factor_confirmed_at' => now(),
+        ]);
         $request->session()->forget(['2fa_email_otp', '2fa_email_otp_expired']);
         $request->session()->put('2fa_verified', true);
 
@@ -111,12 +81,10 @@ class TwoFactorController extends Controller
             return redirect()->route('admin.2fa.setup');
         }
 
-        return view('admin.2fa.verify', [
-            'metodeEmail' => str_starts_with((string) $user->two_factor_secret, self::EMAIL_METODE),
-        ]);
+        return view('admin.2fa.verify');
     }
 
-    public function verifyPost(Request $request, Google2FA $google2fa): RedirectResponse
+    public function verifyPost(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'code' => ['required', 'digits:6'],
@@ -125,16 +93,7 @@ class TwoFactorController extends Controller
             'code.digits' => 'Kode harus 6 digit.',
         ]);
 
-        $user = auth()->user();
-
-        if (str_starts_with((string) $user->two_factor_secret, self::EMAIL_METODE)) {
-            $valid = $this->cekOtpEmail($request, $data['code']);
-        } else {
-            $valid = $user->two_factor_secret
-                && $google2fa->verifyKey($user->two_factor_secret, $data['code'], 1);
-        }
-
-        if (! $valid) {
+        if (! $this->cekOtpEmail($request, $data['code'])) {
             return back()->with('error', 'Kode salah atau sudah kedaluwarsa. Coba lagi.');
         }
 
@@ -144,7 +103,7 @@ class TwoFactorController extends Controller
         return redirect()->intended(route('admin.dashboard'));
     }
 
-    public function disable(Request $request, Google2FA $google2fa): RedirectResponse
+    public function disable(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'password' => ['required'],
@@ -157,15 +116,8 @@ class TwoFactorController extends Controller
             return back()->with('error', 'Password akun tidak benar.');
         }
 
-        if (str_starts_with((string) $user->two_factor_secret, self::EMAIL_METODE)) {
-            $valid = $this->cekOtpEmail($request, $data['code']);
-        } else {
-            $valid = $user->two_factor_secret
-                && $google2fa->verifyKey($user->two_factor_secret, $data['code'], 1);
-        }
-
-        if (! $valid) {
-            return back()->with('error', 'Kode 2FA tidak benar.');
+        if (! $this->cekOtpEmail($request, $data['code'])) {
+            return back()->with('error', 'Kode OTP tidak benar.');
         }
 
         $user->update(['two_factor_secret' => null, 'two_factor_confirmed_at' => null]);
