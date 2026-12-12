@@ -5,10 +5,10 @@
 | No | Item | Keterangan |
 |---|---|---|
 | 1 | **Paket hosting** | Rumahweb **Medium**, pilih periode **1 tahun** (promo Rp 29.900/bln tahun pertama). Medium ke atas dapat **domain `.com` gratis tahun pertama**. |
-| 2 | **Domain** | Misal `sewajastanjungpinang.com`. Kalau belum cek ketersediaannya di kolom pencarian domain Rumahweb. |
+| 2 | **Domain** | `sewajastanjungpinang.com` (tanpa spasi). Cek ketersediaannya di kolom pencarian domain Rumahweb. |
 | 3 | **cPanel login** | URL cPanel, username, password. Dipakai untuk File Manager, MySQL Database, Email Account, PHP selector. |
 | 4 | **Database MySQL** | Nama DB, DB user, DB password (buat di *cPanel → MySQL Databases*). User harus di-*Add* ke DB dengan *All Privileges*. |
-| 5 | **Email bisnis** | Buat di *cPanel → Email Accounts*, misal `admin@namadomain.com`. Dipakai untuk email lupa kata sandi & OTP 2FA. |
+| 5 | **Email bisnis** | Buat di *cPanel → Email Accounts*: `admin@sewajastanjungpinang.com`. Bisa dipakai untuk email lupa sandi & OTP 2FA (opsional — Gmail yang sekarang juga sudah jalan). |
 | 6 | **SSL** | Aktifkan **Let's Encrypt** gratis di cPanel, lalu pakai `https://` di `APP_URL`. |
 | 7 | **QRIS asli** | Ganti file `public/img/qris-sewajas.jpg` dengan QRIS asli Sewa Jas (file saat ini masih placeholder). |
 | 8 | **PHP 8.2** | Di cPanel → *Select PHP Version*, pilih 8.2. Centang ekstensi: `openssl`, `pdo_mysql`, `mbstring`, `xml`, `curl`, `zip`, `gd`, `intl`, `fileinfo`. |
@@ -33,7 +33,7 @@ APP_NAME="Sewa Jas Tanjungpinang"
 APP_ENV=production
 APP_KEY=
 APP_DEBUG=false
-APP_URL=https://<namadomain.com>
+APP_URL=https://sewajastanjungpinang.com
 
 APP_TIMEZONE=Asia/Jakarta
 APP_LOCALE=id
@@ -85,8 +85,8 @@ php artisan view:cache
 
 ## E. Verifikasi setelah live
 
-1. `https://namadomain.com/` → beranda tampil
-2. `https://namadomain.com/masuk` → login admin
+1. `https://sewajastanjungpinang.com/` → beranda tampil
+2. `https://sewajastanjungpinang.com/masuk` → login admin
 3. `/admin` → muncul halaman **Kode OTP Email**
 4. Klik **Kirim kode ke email** → kode sampai ke Gmail, masukkan → dashboard terbuka
 5. Klik **Sinkron DB → Spreadsheet** → “data berhasil masuk ke spreadsheet”
